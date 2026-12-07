@@ -254,6 +254,32 @@ html,body{max-width:100%;overflow-x:clip}
   .card,.calc-card,.result-box,.out-box,.kpi-box{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   input[type="number"],input[type="text"]{font-size:16px;max-width:100%}
 }
+/* JPA 360° Live-Filial-Autopsie & 12-Monats-Cashflow-Simulator */
+.autopsie-card{margin-top:26px;background:#121316;color:#F7F5F0;border:1px solid rgba(184,151,90,.42);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(18,19,22,.16)}
+.autopsie-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:1px solid rgba(247,245,240,.12);padding-bottom:18px;margin-bottom:20px}
+.autopsie-eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#d4b16a;font-weight:700;margin-bottom:6px}
+.autopsie-top h3{font-size:24px;line-height:1.2;color:#F7F5F0;margin:0}
+.autopsie-score-box{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(247,245,240,.14);border-radius:12px;padding:12px 18px}
+.autopsie-score-num{font-size:32px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.autopsie-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.badge-crit{background:rgba(220,38,38,.22);color:#fca5a5;border:1px solid rgba(220,38,38,.5)}
+.badge-warn{background:rgba(217,119,6,.22);color:#fcd34d;border:1px solid rgba(217,119,6,.5)}
+.badge-good{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.5)}
+.autopsie-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:stretch}
+.autopsie-panel{background:rgba(255,255,255,.04);border:1px solid rgba(247,245,240,.1);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.autopsie-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.autopsie-kpi{background:rgba(0,0,0,.28);border:1px solid rgba(247,245,240,.08);border-radius:10px;padding:12px}
+.autopsie-kpi span{display:block;font-size:11px;color:rgba(247,245,240,.68);margin-bottom:4px}
+.autopsie-kpi strong{font-size:18px;font-weight:800}
+.autopsie-svg-wrap{background:rgba(0,0,0,.28);border:1px solid rgba(247,245,240,.08);border-radius:10px;padding:12px}
+.autopsie-legend{display:flex;gap:16px;font-size:11.5px;color:rgba(247,245,240,.78);margin-bottom:8px;flex-wrap:wrap}
+.autopsie-plan{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.5;color:rgba(247,245,240,.9)}
+.autopsie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(247,245,240,.12)}
+.autopsie-btn{background:transparent;color:#F7F5F0;border:1px solid rgba(247,245,240,.28);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .18s}
+.autopsie-btn:hover{background:#F7F5F0;color:#121316}
+.autopsie-btn-gold{background:#d4b16a;color:#121316;border-color:#d4b16a}
+.autopsie-btn-gold:hover{background:#e5c685;color:#121316}
+@media (max-width:860px){.autopsie-grid{grid-template-columns:1fr}.autopsie-kpis{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -582,6 +608,75 @@ html,body{max-width:100%;overflow-x:clip}
         <div style="font-size:13.5px;color:#cbd5e1;line-height:1.5">Sichere dir alle 3 oben berechneten Kennzahlen (DB I, Mietquote &amp; Kabinen-UPT) als sauberes 1-Seiten-PDF für deine Unterlagen — inkl. der 3 praxiserprobten Flächen-Hebel ohne Rabattverlust. Kein Newsletter-Spam.</div>
       </div>
       <button type="button" id="openLeadModalBtn" class="btn-light" style="border:none;cursor:pointer;padding:13px 20px;border-radius:10px;font-weight:700;font-size:13.5px;background:#d4a853;color:#121316">PDF-Auswertung freischalten (0 €) →</button>
+    </div>
+
+    <div class="autopsie-card" id="autopsie-cockpit" aria-live="polite">
+      <div class="autopsie-top">
+        <div>
+          <div class="autopsie-eyebrow">Live-Diagnose-Engine · 100 % Lokal im Browser (0 Byte Cloud)</div>
+          <h3>JPA 360° Live-Filial-Autopsie &amp; 12-Monats-Cashflow-Simulator</h3>
+          <p style="margin:6px 0 0;font-size:13.5px;color:rgba(247,245,240,.72)">Verknüpft alle 3 Rechner automatisch in Echtzeit, identifiziert Ihren #1 größten Euro-Engpass und simuliert den 12-Monats-Cashflow-Hebel.</p>
+        </div>
+        <div class="autopsie-score-box">
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,245,240,.65)">Filial-Score</div>
+            <div class="autopsie-score-num" id="auScore">83 / 100</div>
+          </div>
+          <span class="autopsie-badge badge-good" id="auBadge">STABIL · AUSBAUFÄHIG</span>
+        </div>
+      </div>
+
+      <div class="autopsie-grid">
+        <div class="autopsie-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <label for="rPersonal" style="font-size:12.5px;font-weight:700;color:#d4b16a">Personalkostenquote (für echte DB-II-Rechnung)</label>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input id="rPersonal" type="range" min="10" max="35" step="1" value="18" style="width:130px" />
+              <input id="nPersonal" type="number" min="5" max="50" step="1" value="18" style="width:62px;background:#1e2026;color:#F7F5F0;border:1px solid rgba(247,245,240,.2);border-radius:6px;padding:4px 6px" />
+              <span id="vPersonal" style="font-size:13px;font-weight:700">18 %</span>
+            </div>
+          </div>
+
+          <div class="autopsie-kpis">
+            <div class="autopsie-kpi">
+              <span>12-Monats-Gewinn-Hebel</span>
+              <strong style="color:#6ee7b7" id="auJahresHebel">+0 €</strong>
+            </div>
+            <div class="autopsie-kpi">
+              <span>Verschenkter DB / Verkaufstag</span>
+              <strong style="color:#fca5a5" id="auTagVerlust">−0 € / Tag</strong>
+            </div>
+            <div class="autopsie-kpi">
+              <span>Aktueller DB II / Monat</span>
+              <strong style="color:#F7F5F0" id="auDb2Mo">0 €</strong>
+            </div>
+          </div>
+
+          <div class="autopsie-svg-wrap">
+            <div class="autopsie-legend">
+              <span><b style="color:#ef4444">━━</b> Weiter wie bisher (mit Rabatt)</span>
+              <span><b style="color:#10b981">━━</b> JPA 360° Kabinen-Hebel + Rabatt-Halbierung</span>
+            </div>
+            <svg id="auChart" viewBox="0 0 460 155" width="100%" height="155" role="img" aria-label="12-Monats-Cashflow-Vergleich"></svg>
+          </div>
+        </div>
+
+        <div class="autopsie-panel">
+          <div class="autopsie-eyebrow" style="margin-bottom:0">Automatische Engpass-Diagnose</div>
+          <div id="auBottleneck" style="font-size:15.5px;font-weight:700;line-height:1.4;color:#F7F5F0">Berechne Ihren größten Euro-Hebel...</div>
+          <div class="autopsie-eyebrow" style="margin-top:6px;margin-bottom:0">Ihr konkreter 30-Tage-Sofortplan</div>
+          <ol class="autopsie-plan" id="auPlan"></ol>
+          <div style="margin-top:auto;font-size:11.5px;color:rgba(247,245,240,.6)">
+            Berechnung rein deterministisch aus Ihren eigenen Eingaben (300 Verkaufstage/Jahr). Keine Datenübertragung an Server.
+          </div>
+        </div>
+      </div>
+
+      <div class="autopsie-actions">
+        <button type="button" class="autopsie-btn autopsie-btn-gold" id="auBtnPdf">Executive Autopsie als PDF sichern</button>
+        <button type="button" class="autopsie-btn" id="auBtnCopy">Diagnose-Bericht kopieren</button>
+        <a class="autopsie-btn" id="auBtnMail" href="mailto:info@jp-aring-advisory.de">15-Min-Gegencheck mit diesen Zahlen anfragen →</a>
+      </div>
     </div>
 
     <div class="legal-note">
@@ -1025,19 +1120,143 @@ html,body{max-width:100%;overflow-x:clip}
     document.getElementById('oUptNote').textContent = '+' + fmtDec(upt, 2) + ' UPT · bis 88 % EBITDA-Flow';
     document.getElementById('bUpt').style.width = Math.min(100, (upt / 0.8) * 100) + '%';
     updateDwellBoosters();
+    calcAutopsie();
   }
 
-  linkPair('rUmsatz', 'nUmsatz', 'vUmsatz', v => fmtEur(v), () => { touchedCalcs.r1 = true; calcR1(); });
-  linkPair('rRabatt', 'nRabatt', 'vRabatt', v => fmtDec(v, 0) + ' %', () => { touchedCalcs.r1 = true; calcR1(); });
-  linkPair('rMarge', 'nMarge', 'vMarge', v => fmtDec(v, 0) + ' %', () => { touchedCalcs.r1 = true; calcR1(); });
+  function calcAutopsie(){
+    if (!document.getElementById('auChart')) return;
+    const ums = Math.max(1, parseFloat(document.getElementById('nUmsatz').value) || 100000);
+    const rab = Math.max(0, parseFloat(document.getElementById('nRabatt').value) || 0);
+    const mar = Math.max(5, parseFloat(document.getElementById('nMarge').value) || 50);
+    const fl = Math.max(1, parseFloat(document.getElementById('nFlaeche').value) || 250);
+    const mi = Math.max(0, parseFloat(document.getElementById('nMiete').value) || 6500);
+    const um2 = Math.max(1, parseFloat(document.getElementById('nUmsatz2').value) || ums);
+    const bons = Math.max(0, parseFloat(document.getElementById('nBons').value) || 280);
+    const preis = Math.max(1, parseFloat(document.getElementById('nPreis').value) || 69);
+    const upt = Math.max(0, parseFloat(document.getElementById('nUpt').value) || 0.30);
+    const persPct = Math.max(0, parseFloat(document.getElementById('nPersonal').value) || 18);
 
-  linkPair('rFlaeche', 'nFlaeche', 'vFlaeche', v => fmtDec(v, 0) + ' m²', () => { touchedCalcs.r2 = true; calcR2(); });
-  linkPair('rMiete', 'nMiete', 'vMiete', v => fmtEur(v), () => { touchedCalcs.r2 = true; calcR2(); });
-  linkPair('rUmsatz2', 'nUmsatz2', 'vUmsatz2', v => fmtEur(v), () => { touchedCalcs.r2 = true; calcR2(); });
+    const dbVerlustMo = ums * (rab / 100);
+    const dbBaseMo = ums * (mar / 100);
+    const dbErosionPct = dbBaseMo > 0 ? (dbVerlustMo / dbBaseMo) * 100 : 0;
+    const mietQuote = (mi / um2) * 100;
+    const persKostenMo = ums * (persPct / 100);
+    const db2StatusQuoMo = (dbBaseMo - dbVerlustMo) - mi - persKostenMo;
+
+    const rabattErsparnisMo = dbVerlustMo * 0.5;
+    const kabinenDbMo = (bons * upt * preis * (52 / 12)) * (mar / 100) * 0.5;
+    const db2OptimizedMo = db2StatusQuoMo + rabattErsparnisMo + kabinenDbMo;
+    const jahresHebel = Math.max(0, (db2OptimizedMo - db2StatusQuoMo) * 12);
+    const tagVerlust = jahresHebel / 300;
+
+    let score = 100;
+    if (mietQuote > 8) score -= Math.min(30, (mietQuote - 8) * 4.5);
+    if (dbErosionPct > 10) score -= Math.min(35, (dbErosionPct - 10) * 1.4);
+    if (persPct > 18) score -= Math.min(20, (persPct - 18) * 2.0);
+    const flJahr = (um2 * 12) / fl;
+    if (flJahr < 3000) score -= 12;
+    score = Math.max(15, Math.min(100, Math.round(score)));
+
+    document.getElementById('auScore').textContent = score + ' / 100';
+    const badge = document.getElementById('auBadge');
+    if (score < 55) { badge.textContent = 'KRITISCH'; badge.className = 'autopsie-badge badge-crit'; }
+    else if (score < 78) { badge.textContent = 'MARGEN-LECK'; badge.className = 'autopsie-badge badge-warn'; }
+    else { badge.textContent = 'STABIL · AUSBAUFÄHIG'; badge.className = 'autopsie-badge badge-good'; }
+
+    document.getElementById('auJahresHebel').textContent = '+' + fmtEur(jahresHebel) + ' / J.';
+    document.getElementById('auTagVerlust').textContent = '−' + fmtEur(tagVerlust) + ' / Tag';
+    document.getElementById('auDb2Mo').textContent = fmtEur(db2StatusQuoMo) + ' / Mo.';
+
+    const mietExcessMo = Math.max(0, mi - (um2 * 0.08));
+    let bottleneck = '';
+    let steps = [];
+    if (dbVerlustMo >= kabinenDbMo && dbVerlustMo >= mietExcessMo) {
+      bottleneck = `Ihr #1 Engpass ist die Rabatt-Erosion: ${fmtDec(rab,0)} % Rabatt kosten Sie ${fmtEur(dbVerlustMo)} Rohertrag pro Monat (${fmtDec(dbErosionPct,1)} % Ihres DB I).`;
+      steps = [
+        `Sofort-Stopp für pauschale Prozent-Aktionen im Schaufenster — Umstellung auf gezielte Stammkunden-Events.`,
+        `Einführung der JPA 360° Kabinen-Zureichroutine (+${fmtDec(upt,2)} UPT) zur Kompensation ohne Preisverlust.`,
+        `Wöchentliches DB-I- statt reines Umsatz-Tracking je Warengruppe (Montags-Review in 15 Min.).`
+      ];
+    } else if (mietExcessMo > kabinenDbMo) {
+      bottleneck = `Ihr #1 Engpass ist die Mietbelastung (${fmtDec(mietQuote,1)} % statt Ziel ≤ 8,0 %): Sie tragen ${fmtEur(mietExcessMo)} strukturelle Übermiete pro Monat.`;
+      steps = [
+        `Flächen-Neuordnung: Top-3-Margenträger auf die ersten 6 Laufmeter hinter dem Eingang ziehen.`,
+        `Umsatz-Lücke von ${fmtEur(Math.max(0, (mi / 0.08) - um2))}/Mo. über Vollpreis-UPT (+${fmtDec(upt,2)} Teile/Bon) schließen.`,
+        `Nachverhandlung oder Umsatzmiet-Staffel auf Basis realer Flächenleistung (${fmtEur(flJahr)}/m²) vorbereiten.`
+      ];
+    } else {
+      bottleneck = `Ihr #1 ungenutzter Gewinn-Hebel liegt in der Umkleidekabine: Bereits 50 % Umsetzung Ihres +${fmtDec(upt,2)} UPT-Ziels bringen +${fmtEur(kabinenDbMo)} DB I pro Monat.`;
+      steps = [
+        `2-Teile-Zureichregel an der Kabine fest im Team verankern (Komplett-Outfit statt Einzelteil).`,
+        `Rabattquote schrittweise von ${fmtDec(rab,0)} % auf ${fmtDec(rab/2,1)} % halbieren (+${fmtEur(rabattErsparnisMo)}/Mo. Rohertrag).`,
+        `Tägliches Bon- & Teile-pro-Bon-Feedback am Abend (keine neue Software nötig).`
+      ];
+    }
+    document.getElementById('auBottleneck').textContent = bottleneck;
+    const planEl = document.getElementById('auPlan');
+    planEl.innerHTML = '';
+    steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; planEl.appendChild(li); });
+
+    const svg = document.getElementById('auChart');
+    const ptsRed = [], ptsGreen = [];
+    let minV = 0, maxV = 1;
+    for (let m = 1; m <= 12; m++) {
+      const vR = db2StatusQuoMo * m;
+      const vG = db2OptimizedMo * m;
+      ptsRed.push(vR); ptsGreen.push(vG);
+      minV = Math.min(minV, vR, vG);
+      maxV = Math.max(maxV, vR, vG);
+    }
+    const span = Math.max(1, maxV - minV);
+    const toX = i => 26 + (i / 11) * 412;
+    const toY = v => 130 - ((v - minV) / span) * 106;
+    const polyR = ptsRed.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
+    const polyG = ptsGreen.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
+    const yZero = toY(0).toFixed(1);
+    svg.innerHTML = `
+      <line x1="26" y1="${yZero}" x2="438" y2="${yZero}" stroke="rgba(247,245,240,.18)" stroke-dasharray="4 4"/>
+      <polyline fill="none" stroke="#ef4444" stroke-width="2.6" points="${polyR}"/>
+      <polyline fill="none" stroke="#10b981" stroke-width="3" points="${polyG}"/>
+      <circle cx="${toX(11).toFixed(1)}" cy="${toY(ptsRed[11]).toFixed(1)}" r="4" fill="#ef4444"/>
+      <circle cx="${toX(11).toFixed(1)}" cy="${toY(ptsGreen[11]).toFixed(1)}" r="4.5" fill="#10b981"/>
+      <text x="26" y="148" fill="rgba(247,245,240,.55)" font-size="10">Monat 1</text>
+      <text x="215" y="148" fill="rgba(247,245,240,.55)" font-size="10">Monat 6</text>
+      <text x="392" y="148" fill="rgba(247,245,240,.55)" font-size="10">Monat 12</text>
+      <text x="26" y="16" fill="#6ee7b7" font-size="11" font-weight="700">12-Monats-Differenz: +${fmtEur(jahresHebel)}</text>
+    `;
+
+    const mailSub = encodeURIComponent(`JPA 360° Filial-Autopsie (Score ${score}/100 · Hebel +${fmtEur(jahresHebel)}/J.)`);
+    const mailBody = encodeURIComponent(
+      `Hallo Herr Aring,\n\nich habe gerade die Live-Filial-Autopsie auf rechner.jp-aring-advisory.de durchgerechnet:\n` +
+      `- Filial-Score: ${score}/100 (${badge.textContent})\n` +
+      `- Monatsumsatz: ${fmtEur(ums)} | Rabatt: ${fmtDec(rab,0)} % | Mietquote: ${fmtDec(mietQuote,1)} % | Personalquote: ${fmtDec(persPct,0)} %\n` +
+      `- Berechneter 12-Monats-Hebel: +${fmtEur(jahresHebel)} (${fmtEur(tagVerlust)} / Verkaufstag)\n` +
+      `- Erkannter #1 Engpass: ${bottleneck}\n\nIch wünsche mir einen unverbindlichen 15-Minuten-Gegencheck.`
+    );
+    document.getElementById('auBtnMail').href = `mailto:info@jp-aring-advisory.de?subject=${mailSub}&body=${mailBody}`;
+  }
+
+  linkPair('rUmsatz', 'nUmsatz', 'vUmsatz', v => fmtEur(v), () => { touchedCalcs.r1 = true; calcR1(); calcAutopsie(); });
+  linkPair('rRabatt', 'nRabatt', 'vRabatt', v => fmtDec(v, 0) + ' %', () => { touchedCalcs.r1 = true; calcR1(); calcAutopsie(); });
+  linkPair('rMarge', 'nMarge', 'vMarge', v => fmtDec(v, 0) + ' %', () => { touchedCalcs.r1 = true; calcR1(); calcAutopsie(); });
+
+  linkPair('rFlaeche', 'nFlaeche', 'vFlaeche', v => fmtDec(v, 0) + ' m²', () => { touchedCalcs.r2 = true; calcR2(); calcAutopsie(); });
+  linkPair('rMiete', 'nMiete', 'vMiete', v => fmtEur(v), () => { touchedCalcs.r2 = true; calcR2(); calcAutopsie(); });
+  linkPair('rUmsatz2', 'nUmsatz2', 'vUmsatz2', v => fmtEur(v), () => { touchedCalcs.r2 = true; calcR2(); calcAutopsie(); });
 
   linkPair('rBons', 'nBons', 'vBons', v => fmtDec(v, 0) + ' Bons', () => { touchedCalcs.r3 = true; calcR3(); });
   linkPair('rPreis', 'nPreis', 'vPreis', v => fmtEur(v), () => { touchedCalcs.r3 = true; calcR3(); });
   linkPair('rUpt', 'nUpt', 'vUpt', v => '+' + fmtDec(v, 2) + ' Teile', () => { touchedCalcs.r3 = true; calcR3(); });
+  linkPair('rPersonal', 'nPersonal', 'vPersonal', v => fmtDec(v, 0) + ' %', () => { calcAutopsie(); });
+
+  document.getElementById('auBtnPdf').addEventListener('click', () => window.print());
+  document.getElementById('auBtnCopy').addEventListener('click', () => {
+    const txt = `JPA 360° Filial-Autopsie: Score ${document.getElementById('auScore').textContent} (${document.getElementById('auBadge').textContent}) | 12-Monats-Hebel: ${document.getElementById('auJahresHebel').textContent} | Tagesverlust: ${document.getElementById('auTagVerlust').textContent} | Engpass: ${document.getElementById('auBottleneck').textContent} (rechner.jp-aring-advisory.de)`;
+    navigator.clipboard && navigator.clipboard.writeText(txt).then(() => {
+      const b = document.getElementById('auBtnCopy');
+      const prev = b.textContent; b.textContent = 'Bericht kopiert ✓'; setTimeout(() => b.textContent = prev, 1600);
+    });
+  });
 
   document.querySelectorAll('.jpa-bench-btn').forEach(btn => {
     btn.addEventListener('click', () => {
