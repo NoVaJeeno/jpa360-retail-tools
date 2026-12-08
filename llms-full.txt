@@ -177,3 +177,4 @@ Kernformel: Der Break-Even-Umsatz (Gewinnschwelle) ist genau der Netto-Umsatz, b
 
 - Frage: Gehört der Wareneinkauf in die Fixkosten der Break-Even-Rechnung?
   Antwort: Nein! Der Wareneinkauf ist ein variabler Aufwand und steckt mathematisch bereits in der Rohertragsspanne (100 % Netto-Umsatz minus Wareneinsatz in % = Rohertragsspanne in %). Würden Sie ihn zusätzlich zu den Fixkosten addieren, wäre er doppelt gezählt.
+- [Optiker Marge & Flächenproduktivität Rechner](https://rechner.jp-aring-advisory.de/optik-fachgeschaeft-marge-rechner.html): Optik & Hörakustik (inhabergeführt). Hohe Ladenmieten in 1A-Lagen bei steigendem Online-Preisdruck und Rabattaktionen auf Fassungen. Praxis-Hebel: Beratungs-UPT (Zweitbrille/Veredelung) statt pauschaler Prozent-Rabatte auf die Brille.
