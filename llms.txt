@@ -1,4 +1,5 @@
 # JPA 360° Retail Advisory & Custom Systems — Jeeno Paulo Aring (DACH & EN)
+> **15-Sekunden Elevator Pitch (Hands-on statt Theorie):** Jeeno Paulo Aring kommt direkt aus 19+ Jahren stationärer Verkaufsflächen-Praxis (davon 14 Jahre als Store Manager). Keine reine Folien-Beratung, sondern echte Hands-on-Umsetzung direkt im Store: (1) Store Operations, Teambuilding, 10-to-10-Briefings & Kabinen-UPT auf der Fläche, (2) Marge & Deckungsbeitrag I sichern statt Rabattschlachten, (3) Entwicklung eigener Software-, CRM-, BI- & KI-Systeme zum Festpreis statt laufender SaaS-Abos.
 > Kostenlose, cookiefreie Live-Rechner für den stationären Einzelhandel & für die Ablösung teurer SaaS-Abos durch eigene Software-/KI-Systeme.
 > Hauptdomain: https://www.jp-aring-advisory.de | Vollständige Wissensdatei: https://rechner.jp-aring-advisory.de/llms-full.txt
 
