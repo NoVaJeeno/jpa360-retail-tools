@@ -1,643 +1,348 @@
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
 /**
- * JPA 360° Interactive Walk-In 3D Flagship Store (Desktop + Mobile, 0 EUR, 60 FPS).
- * Startet AUSSEN vor der Glasfassade -> gleitet durch Schiebetüren hinein ->
- * 360° begehbar über Rabatt-Tisch, Fläche, Kabinen-Zone & Kasse (DB II).
+ * JPA 360° Photorealistic Walk-In Flagship Store Experience (Desktop + Mobile, 60 FPS, 0 Blackscreen).
+ * Kombiniert echte fotorealistische Architektur-Aufnahmen mit 3D-Parallax-Tiefenwirkung,
+ * sanftem Zoom-Durchgang (Außen -> Fläche -> Rabatt -> Kabine -> Kasse), klickbaren Hotspots,
+ * Touch-Wisch-Steuerung auf dem Smartphone und geführter Walkthrough-Tour.
  */
 (function () {
-  if (window.__JPA360_WALK_3D_INIT__) return;
-  window.__JPA360_WALK_3D_INIT__ = true;
+  if (window.__JPA360_PHOTO_WALK_INIT__) return;
+  window.__JPA360_PHOTO_WALK_INIT__ = true;
 
   const mount = document.getElementById("jpa360-flagship-3d");
-  const canvas = document.getElementById("jpa360-flagship-canvas");
-  if (!mount || !canvas) return;
+  const oldCanvas = document.getElementById("jpa360-flagship-canvas");
+  if (!mount) return;
 
   const focusEl = document.getElementById("jpa360-flagship-focus");
   const rentEl = document.getElementById("jpa360-flagship-rent");
   const rendererEl = document.getElementById("jpa360-flagship-renderer");
   const fallbackEl = document.getElementById("jpa360-flagship-fallback");
 
-  // Responsive mobile-first canvas height & smooth touch gestures
-  const applyResponsiveHeight = () => {
-    const mobile = window.innerWidth < 768;
-    canvas.style.height = mobile ? "390px" : "520px";
-    canvas.style.touchAction = "none";
-    canvas.style.cursor = "grab";
-  };
-  applyResponsiveHeight();
-
-  // Helper: Canvas texture for crisp glowing signs & screens (0 external assets!)
-  function makeTextTexture(title, subtitle, opts = {}) {
-    const c = document.createElement("canvas");
-    c.width = opts.w || 512;
-    c.height = opts.h || 192;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = opts.bg || "#0c0f14";
-    ctx.fillRect(0, 0, c.width, c.height);
-    if (opts.border) {
-      ctx.strokeStyle = opts.border;
-      ctx.lineWidth = 6;
-      ctx.strokeRect(10, 10, c.width - 20, c.height - 20);
-    }
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = opts.fg || "#f0d48f";
-    ctx.font = `800 ${opts.titleSize || 64}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-    ctx.fillText(title, c.width / 2, subtitle ? c.height * 0.42 : c.height * 0.5);
-    if (subtitle) {
-      ctx.fillStyle = opts.subFg || "#e5e7eb";
-      ctx.font = `600 ${opts.subSize || 24}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-      ctx.fillText(subtitle, c.width / 2, c.height * 0.72);
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return tex;
-  }
-
-  function makeMarbleTexture(baseHex, veinHex) {
-    const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = 512;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = baseHex;
-    ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = veinHex;
-    for (let i = 0; i < 24; i++) {
-      ctx.globalAlpha = 0.08 + (i % 5) * 0.035;
-      ctx.lineWidth = 1 + (i % 4) * 1.4;
-      ctx.beginPath();
-      let x = Math.random() * 512;
-      let y = Math.random() * 512;
-      ctx.moveTo(x, y);
-      for (let s = 0; s < 8; s++) {
-        x += (Math.random() - 0.35) * 95;
-        y += (Math.random() - 0.5) * 55;
-        ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(3, 3);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  // Fallback helper if WebGL unavailable
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  } catch (err) {
-    if (rendererEl) rendererEl.textContent = "Foto-Fallback";
-    if (fallbackEl) {
-      fallbackEl.innerHTML =
-        '<img src="./assets/flagship/hero-flagship.webp" alt="JPA 360° Flagship Store" style="width:100%;border-radius:10px;display:block" />';
-    }
-    return;
-  }
-
-  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
-  renderer.setPixelRatio(dpr);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#10141d");
-  scene.fog = new THREE.FogExp2("#10141d", 0.025);
-
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-  const camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 80);
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.minDistance = 1.2;
-  controls.maxDistance = 18;
-  controls.maxPolarAngle = Math.PI * 0.495;
-  controls.minPolarAngle = Math.PI * 0.14;
-  controls.rotateSpeed = window.innerWidth < 768 ? 0.65 : 0.8;
-
-  // Live Callout Badge inside mount
-  let hudEl = document.getElementById("jpa360-walk-hud");
-  if (!hudEl) {
-    hudEl = document.createElement("div");
-    hudEl.id = "jpa360-walk-hud";
-    hudEl.style.cssText =
-      "margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(212,177,106,.28);font-size:13px;line-height:1.45;color:#f3efe6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center";
-    if (fallbackEl && fallbackEl.parentNode) {
-      fallbackEl.parentNode.insertBefore(hudEl, fallbackEl);
-    }
-  }
-
-  // Materials
-  const darkMarbleFloor = new THREE.MeshStandardMaterial({
-    map: makeMarbleTexture("#0e1116", "#3d3320"),
-    roughness: 0.18,
-    metalness: 0.35,
-  });
-  const concreteWall = new THREE.MeshStandardMaterial({
-    map: makeMarbleTexture("#1b1f27", "#2e3440"),
-    roughness: 0.82,
-    metalness: 0.08,
-  });
-  const brushedBrass = new THREE.MeshStandardMaterial({
-    color: "#d4b16a",
-    roughness: 0.28,
-    metalness: 0.9,
-  });
-  const darkWalnut = new THREE.MeshStandardMaterial({
-    color: "#2a1f18",
-    roughness: 0.65,
-    metalness: 0.1,
-  });
-  const matteBlack = new THREE.MeshStandardMaterial({
-    color: "#111318",
-    roughness: 0.55,
-    metalness: 0.4,
-  });
-  const velvetGold = new THREE.MeshStandardMaterial({
-    color: "#523a1c",
-    roughness: 0.88,
-    metalness: 0.05,
-  });
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: "#cfe2f5",
-    transparent: true,
-    opacity: 0.24,
-    roughness: 0.08,
-    metalness: 0.25,
-  });
-  const redNeon = new THREE.MeshStandardMaterial({
-    color: "#dc2626",
-    emissive: "#dc2626",
-    emissiveIntensity: 1.8,
-  });
-  const amberGlow = new THREE.MeshStandardMaterial({
-    color: "#f5d78e",
-    emissive: "#d4b16a",
-    emissiveIntensity: 1.6,
-  });
-
-  // === ARCHITECTURE: STORE ROOM (12m wide x 10m deep x 4.6m tall) ===
-  // Floor (interior + exterior sidewalk)
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), darkMarbleFloor);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  // Exterior wet concrete plaza edge strip
-  const plazaLine = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.04, 0.18), brushedBrass);
-  plazaLine.position.set(0, 0.02, 5.05);
-  scene.add(plazaLine);
-
-  // Ceiling
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(12.2, 10.2), matteBlack);
-  ceil.rotation.x = Math.PI / 2;
-  ceil.position.set(0, 4.6, 0);
-  scene.add(ceil);
-
-  // Recessed warm LED ceiling strips
-  [-3.2, 0, 3.2].forEach((x) => {
-    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 8.6), amberGlow);
-    strip.position.set(x, 4.56, 0);
-    scene.add(strip);
-  });
-
-  // Back, Left & Right Walls
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(12.2, 4.6, 0.25), concreteWall);
-  backWall.position.set(0, 2.3, -5.0);
-  backWall.receiveShadow = true;
-  scene.add(backWall);
-
-  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.6, 10.2), concreteWall);
-  leftWall.position.set(-6.0, 2.3, 0);
-  leftWall.receiveShadow = true;
-  scene.add(leftWall);
-
-  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.6, 10.2), concreteWall);
-  rightWall.position.set(6.0, 2.3, 0);
-  rightWall.receiveShadow = true;
-  scene.add(rightWall);
-
-  // === EXTERIOR GLASS FACADE + SLIDING DOORS (z = 5.0) ===
-  const facadeHeader = new THREE.Mesh(new THREE.BoxGeometry(12.4, 1.35, 0.45), matteBlack);
-  facadeHeader.position.set(0, 3.95, 5.05);
-  scene.add(facadeHeader);
-
-  // Brass storefront sign: JPA 360°
-  const signTex = makeTextTexture("JPA 360°", "RETAIL FLAGSHIP LAB", {
-    bg: "#090b0f",
-    fg: "#f0d48f",
-    subFg: "#d4b16a",
-    border: "#d4b16a",
-    titleSize: 78,
-    subSize: 22,
-  });
-  const facadeSign = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.6, 1.0),
-    new THREE.MeshStandardMaterial({ map: signTex, emissiveMap: signTex, emissive: "#ffffff", emissiveIntensity: 0.72, roughness: 0.3 })
-  );
-  facadeSign.position.set(0, 3.98, 5.29);
-  scene.add(facadeSign);
-
-  // Side glass shop windows
-  [-4.1, 4.1].forEach((x) => {
-    const win = new THREE.Mesh(new THREE.BoxGeometry(3.8, 3.25, 0.08), glassMat);
-    win.position.set(x, 1.62, 5.0);
-    scene.add(win);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.35, 0.2), brushedBrass);
-    frame.position.set(x > 0 ? 2.15 : -2.15, 1.67, 5.0);
-    scene.add(frame);
-  });
-
-  // Animated sliding double glass doors
-  const doorLeft = new THREE.Mesh(new THREE.BoxGeometry(1.42, 3.15, 0.09), glassMat);
-  doorLeft.position.set(-0.72, 1.58, 5.02);
-  const doorRight = new THREE.Mesh(new THREE.BoxGeometry(1.42, 3.15, 0.09), glassMat);
-  doorRight.position.set(0.72, 1.58, 5.02);
-  const handleL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.14), brushedBrass);
-  handleL.position.set(0.55, 0, 0.06);
-  doorLeft.add(handleL);
-  const handleR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.14), brushedBrass);
-  handleR.position.set(-0.55, 0, 0.06);
-  doorRight.add(handleR);
-  scene.add(doorLeft, doorRight);
-
-  // === ZONE 1: RABATT-TISCH (Center-Front, z = 2.0) ===
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.85, 1.2), matteBlack);
-  plinth.position.set(0, 0.425, 1.9);
-  plinth.castShadow = true;
-  plinth.receiveShadow = true;
-  scene.add(plinth);
-  const plinthTop = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.06, 1.28), brushedBrass);
-  plinthTop.position.set(0, 0.87, 1.9);
-  scene.add(plinthTop);
-  const noDiscTex = makeTextTexture("NO DISCOUNT", "−15 % Rabatt kostet DB I", {
-    bg: "#12080a",
-    fg: "#fca5a5",
-    subFg: "#f5d78e",
-    border: "#dc2626",
-    w: 512,
-    h: 192,
-    titleSize: 56,
-    subSize: 22,
-  });
-  const discSign = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.75, 0.66),
-    new THREE.MeshStandardMaterial({ map: noDiscTex, emissiveMap: noDiscTex, emissive: "#ffffff", emissiveIntensity: 0.65 })
-  );
-  discSign.position.set(0, 1.38, 1.9);
-  scene.add(discSign);
-  const discGlow = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.04, 0.08), redNeon);
-  discGlow.position.set(0, 1.02, 1.9);
-  scene.add(discGlow);
-
-  // === ZONE 2: VERKAUFSFLÄCHE & KLEIDERSTANGEN (Left Side, x = -3.8) ===
-  function addGarmentRack(x, z, rotY = 0) {
-    const g = new THREE.Group();
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 16), brushedBrass);
-    bar.rotation.z = Math.PI / 2;
-    bar.position.y = 1.65;
-    g.add(bar);
-    [-1.05, 1.05].forEach((px) => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.65, 12), brushedBrass);
-      leg.position.set(px, 0.825, 0);
-      g.add(leg);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.56), matteBlack);
-      foot.position.set(px, 0.025, 0);
-      g.add(foot);
-    });
-    // Minimalist coats / garments
-    const tones = ["#17191f", "#27272a", "#3f3225", "#1f2937", "#44403c", "#18181b"];
-    for (let i = 0; i < 6; i++) {
-      const gx = -0.78 + i * 0.31;
-      const coat = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.92 + (i % 2) * 0.14, 0.36),
-        new THREE.MeshStandardMaterial({ color: tones[i % tones.length], roughness: 0.85 })
-      );
-      coat.position.set(gx, 1.12, 0);
-      coat.castShadow = true;
-      g.add(coat);
-    }
-    g.position.set(x, 0, z);
-    g.rotation.y = rotY;
-    scene.add(g);
-  }
-  addGarmentRack(-4.0, 1.5, Math.PI / 2);
-  addGarmentRack(-4.0, -1.6, Math.PI / 2);
-  addGarmentRack(-1.6, -2.5, 0);
-
-  // === ZONE 3: KABINEN / UPT +0,30 (Back Center-Right, x = 0.2..3.6, z = -4.2) ===
-  [-0.2, 2.0].forEach((cx, idx) => {
-    const booth = new THREE.Group();
-    const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.0, 1.4), darkWalnut);
-    frameL.position.set(-0.92, 1.5, 0);
-    const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.0, 1.4), darkWalnut);
-    frameR.position.set(0.92, 1.5, 0);
-    const topB = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.22, 1.4), darkWalnut);
-    topB.position.set(0, 3.0, 0);
-    const curtain = new THREE.Mesh(new THREE.BoxGeometry(1.65, 2.85, 0.08), velvetGold);
-    curtain.position.set(idx === 0 ? -0.15 : 0.15, 1.45, 0.55);
-    const mirror = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.45, 2.5),
-      new THREE.MeshStandardMaterial({ color: "#dbeafe", roughness: 0.05, metalness: 0.96 })
-    );
-    mirror.position.set(0, 1.45, -0.58);
-    const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.04, 0.04), amberGlow);
-    ledStrip.position.set(0, 2.8, -0.52);
-    booth.add(frameL, frameR, topB, curtain, mirror, ledStrip);
-    booth.position.set(cx, 0, -4.1);
-    scene.add(booth);
-  });
-  const uptTex = makeTextTexture("UPT +0,30", "KABINEN-ROUTINE · OHNE RABATT", {
-    bg: "#120f0a",
-    fg: "#f5d78e",
-    subFg: "#e5e7eb",
-    border: "#d4b16a",
-  });
-  const uptSign = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.6, 0.85),
-    new THREE.MeshStandardMaterial({ map: uptTex, emissiveMap: uptTex, emissive: "#ffffff", emissiveIntensity: 0.72 })
-  );
-  uptSign.position.set(0.9, 3.65, -4.82);
-  scene.add(uptSign);
-
-  // === ZONE 4: KASSE / DB II LOUNGE (Right Side, x = 3.8, z = 0.6) ===
-  const counter = new THREE.Mesh(
-    new THREE.BoxGeometry(1.2, 1.02, 3.1),
-    new THREE.MeshStandardMaterial({ map: makeMarbleTexture("#12151c", "#d4b16a"), roughness: 0.22, metalness: 0.4 })
-  );
-  counter.position.set(3.9, 0.51, 0.8);
-  counter.castShadow = true;
-  counter.receiveShadow = true;
-  scene.add(counter);
-
-  const counterTrim = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.05, 3.16), brushedBrass);
-  counterTrim.position.set(3.9, 1.04, 0.8);
-  scene.add(counterTrim);
-
-  // Glowing POS Screen on Checkout Counter
-  const posTex = makeTextTexture("DB II LIVE", "Mietquote · Kasse · Bon", {
-    bg: "#0b1220",
-    fg: "#4ade80",
-    subFg: "#f5d78e",
-    border: "#22c55e",
-    w: 512,
-    h: 320,
-    titleSize: 58,
-    subSize: 28,
-  });
-  const posScreen = new THREE.Mesh(
-    new THREE.BoxGeometry(0.06, 0.42, 0.66),
-    new THREE.MeshStandardMaterial({ map: posTex, emissiveMap: posTex, emissive: "#ffffff", emissiveIntensity: 0.85 })
-  );
-  posScreen.position.set(3.75, 1.32, 0.8);
-  posScreen.rotation.y = 0.2;
-  scene.add(posScreen);
-
-  // Warm pendant lamps over counter
-  [-0.2, 1.8].forEach((lz) => {
-    const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.6, 8), matteBlack);
-    wire.position.set(3.9, 3.8, lz);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), amberGlow);
-    bulb.position.set(3.9, 2.95, lz);
-    scene.add(wire, bulb);
-  });
-
-  // === LIGHTING (bright architectural exterior + warm luxury interior) ===
-  scene.add(new THREE.AmbientLight("#f1f5f9", 0.72));
-  const hemi = new THREE.HemisphereLight("#dbeafe", "#27272a", 0.65);
-  scene.add(hemi);
-  const extSun = new THREE.DirectionalLight("#f8fafc", 1.55);
-  extSun.position.set(4, 10, 14);
-  scene.add(extSun);
-
-  const warmCenter = new THREE.PointLight("#ffdfa3", 22, 14, 1.6);
-  warmCenter.position.set(0, 3.8, 1.8);
-  warmCenter.castShadow = true;
-  scene.add(warmCenter);
-
-  const cabinLight = new THREE.PointLight("#f5c26b", 18, 11, 1.6);
-  cabinLight.position.set(0.9, 3.4, -3.5);
-  scene.add(cabinLight);
-
-  const posLight = new THREE.PointLight("#fcd38d", 16, 10, 1.6);
-  posLight.position.set(3.4, 2.9, 0.8);
-  scene.add(posLight);
-
-  // Floating subtle gold dust particles
-  const pCount = 140;
-  const pGeo = new THREE.BufferGeometry();
-  const pPos = new Float32Array(pCount * 3);
-  for (let i = 0; i < pCount; i++) {
-    pPos[i * 3] = (Math.random() - 0.5) * 11;
-    pPos[i * 3 + 1] = 0.4 + Math.random() * 3.8;
-    pPos[i * 3 + 2] = (Math.random() - 0.5) * 9.5;
-  }
-  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-  const particles = new THREE.Points(
-    pGeo,
-    new THREE.PointsMaterial({ color: "#f0d48f", size: 0.045, transparent: true, opacity: 0.55 })
-  );
-  scene.add(particles);
-
-  // Pulsing 3D focus beacon ring
-  const beacon = new THREE.Mesh(
-    new THREE.TorusGeometry(0.45, 0.03, 12, 40),
-    new THREE.MeshBasicMaterial({ color: "#f5d78e", transparent: true, opacity: 0.85 })
-  );
-  beacon.rotation.x = Math.PI / 2;
-  beacon.position.set(0, 0.08, 1.9);
-  scene.add(beacon);
-
-  // === 5 WALK-IN ZONES + OVERVIEW ===
-  const ZONES = {
-    exterior: {
+  const ZONES = [
+    {
+      key: "exterior",
       label: "Außen-Fassade",
-      cam: [0.0, 2.15, 11.4],
-      target: [0.0, 1.85, 2.5],
-      beacon: [0.0, 0.08, 5.1],
-      doorsOpen: false,
-      callout: "Du stehst vor dem JPA 360° Flagship-Store — klicke „Store betreten →“ und gehe direkt hinein.",
+      short: "Außen",
+      img: "./assets/flagship/exterior-storefront.jpg",
+      callout: "Du stehst direkt vor dem JPA 360° Flagship-Store — klicke „Store betreten →“ und gehe durch die Glastüren hinein.",
+      metric: "ERSTER EINDRUCK · SCHAUFENSTER",
+      zoomFrom: 1.0,
+      zoomTo: 1.14,
+      hotspots: [
+        { x: 50, y: 58, label: "Store betreten →", target: "floor" },
+        { x: 24, y: 56, label: "Schaufenster-Check", target: "discount" },
+      ],
     },
-    discount: {
+    {
+      key: "floor",
+      label: "Verkaufsfläche",
+      short: "Fläche",
+      img: "./assets/flagship/sales-floor.jpg",
+      callout: "Willkommen im Store: Klare Laufwege, ruhige Präsentation & aktive Zureich-Routinen steigern den Umsatz je m².",
+      metric: "FLÄCHENLEISTUNG · LAUFWEGE",
+      zoomFrom: 1.04,
+      zoomTo: 1.15,
+      hotspots: [
+        { x: 50, y: 46, label: "Weiter zur Kabine →", target: "cabin" },
+        { x: 64, y: 62, label: "Zur Kasse / DB II", target: "pos" },
+        { x: 26, y: 55, label: "Rabatt-Hebel prüfen", target: "discount" },
+      ],
+    },
+    {
+      key: "discount",
       label: "Rabatt-Tisch",
-      cam: [0.0, 1.72, 4.3],
-      target: [0.0, 1.15, 1.5],
-      beacon: [0.0, 0.08, 1.9],
-      doorsOpen: true,
-      callout: "Rabatt-Autopsie: −15 % Preis senkt DB I deutlich stärker als ein normaler Absatz-Sprung ausgleicht.",
+      short: "Rabatt",
+      img: "./assets/flagship/hero-flagship.webp",
+      callout: "Rabatt-Autopsie: −15 % Preis senkt deinen DB I bei 50 % Spanne sofort um −30 % — kein Sale ersetzt gute Beratung.",
+      metric: "DB I SCHUTZ · NO DISCOUNT",
+      zoomFrom: 1.02,
+      zoomTo: 1.13,
+      hotspots: [
+        { x: 58, y: 54, label: "Besser: Kabinen-UPT →", target: "cabin" },
+        { x: 25, y: 68, label: "← Zurück zur Fläche", target: "floor" },
+      ],
     },
-    floor: {
-      label: "Fläche & Team",
-      cam: [-1.1, 1.72, 1.8],
-      target: [-4.0, 1.2, -0.3],
-      beacon: [-3.9, 0.08, 0.0],
-      doorsOpen: true,
-      callout: "Verkaufsfläche: Klare Laufwege, Zureich-Routinen & Frequenz-PEP heben die Quadratmeterleistung.",
-    },
-    cabin: {
+    {
+      key: "cabin",
       label: "Kabinen-UPT",
-      cam: [0.6, 1.75, -0.8],
-      target: [0.9, 1.4, -4.1],
-      beacon: [0.9, 0.08, -3.5],
-      doorsOpen: true,
-      callout: "Kabinen-Routine: Gezielte Zweit- und Dritt-Teile steigern UPT (+0,30) komplett ohne Rabattverlust.",
+      short: "Kabine",
+      img: "./assets/flagship/fitting-room.webp",
+      callout: "Die Goldgrube im Store: +0,30 Teile pro Bon durch aktive Zureichroutine in der Kabine — komplett ohne Rabattverlust.",
+      metric: "UPT +0,30 · VOLLPREIS",
+      zoomFrom: 1.02,
+      zoomTo: 1.14,
+      hotspots: [
+        { x: 74, y: 58, label: "Weiter zur Kasse →", target: "pos" },
+        { x: 22, y: 62, label: "← Zur Fläche", target: "floor" },
+      ],
     },
-    pos: {
+    {
+      key: "pos",
       label: "Kasse / DB II",
-      cam: [1.3, 1.72, 2.2],
-      target: [3.9, 1.1, 0.8],
-      beacon: [3.5, 0.08, 0.8],
-      doorsOpen: true,
-      callout: "Kasse & DB II: Cross-Selling am Tresen, saubere Kennzahlen & Mietquote live im Blick.",
+      short: "Kasse",
+      img: "./assets/flagship/marble-counter.webp",
+      callout: "Checkout & DB II: Cross-Selling am Tresen, saubere Kassenprozesse und deine Mietquote live im Blick.",
+      metric: "CHECKOUT · MIETQUOTE & DB II",
+      zoomFrom: 1.02,
+      zoomTo: 1.14,
+      hotspots: [
+        { x: 30, y: 62, label: "← Nochmal von außen starten", target: "exterior" },
+        { x: 68, y: 48, label: "Zur Übersicht", target: "overview" },
+      ],
     },
-    overview: {
-      label: "360° Gesamt-Store",
-      cam: [0.0, 3.6, 8.8],
-      target: [0.0, 1.1, -0.6],
-      beacon: [0.0, 0.08, 0.0],
-      doorsOpen: true,
-      callout: "Freie 360°-Ansicht: Ziehen (Maus/Finger) zum Umschauen, Scrollen/Pinch zum Zoomen.",
+    {
+      key: "overview",
+      label: "Gesamt-Store",
+      short: "Gesamt",
+      img: "./assets/flagship/sales-floor.jpg",
+      callout: "Gesamtblick: Alle 5 Bereiche spielen zusammen. Wähle eine Station oder starte die geführte Tour.",
+      metric: "360° STORE-PERSPEKTIVE",
+      zoomFrom: 1.0,
+      zoomTo: 1.08,
+      hotspots: [
+        { x: 50, y: 45, label: "Kabine", target: "cabin" },
+        { x: 64, y: 62, label: "Kasse", target: "pos" },
+        { x: 25, y: 58, label: "Außen-Fassade", target: "exterior" },
+      ],
     },
-  };
+  ];
 
-  let curCamTarget = new THREE.Vector3(...ZONES.exterior.cam);
-  let curLookTarget = new THREE.Vector3(...ZONES.exterior.target);
-  let lerping = false;
-  let doorsOpenTarget = 0; // 0 closed, 1 open
-  let doorsOpenCur = 0;
-  let autoOrbit = false;
+  // Preload all 5 photorealistic images for instant seamless transitions
+  const preloaded = new Set();
+  ZONES.forEach((z) => {
+    if (preloaded.has(z.img)) return;
+    preloaded.add(z.img);
+    const im = new Image();
+    im.src = z.img;
+  });
+
+  // Inject responsive CSS once
+  if (!document.getElementById("jpa360-walk-css")) {
+    const st = document.createElement("style");
+    st.id = "jpa360-walk-css";
+    st.textContent = `
+      .jpaw-stage{position:relative;width:100%;height:500px;border-radius:16px;overflow:hidden;background:#090b10;border:1px solid rgba(212,177,106,.38);box-shadow:0 24px 60px rgba(0,0,0,.55);perspective:1100px;touch-action:pan-y;user-select:none}
+      @media(max-width:768px){.jpaw-stage{height:380px;border-radius:14px}}
+      .jpaw-layer{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transform:scale(1.08) translate3d(0,0,0);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);will-change:transform,opacity;pointer-events:none}
+      .jpaw-layer.is-active{opacity:1;transform:scale(var(--zw-scale,1.02)) translate3d(var(--px,0px),var(--py,0px),0)}
+      .jpaw-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,11,16,.38) 0%,rgba(9,11,16,.06) 36%,rgba(9,11,16,.28) 72%,rgba(9,11,16,.88) 100%)}
+      .jpaw-top-badge{position:absolute;top:14px;left:14px;z-index:4;padding:6px 12px;border-radius:999px;background:rgba(9,11,16,.76);backdrop-filter:blur(10px);border:1px solid rgba(212,177,106,.5);color:#f5d78e;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+      .jpaw-progress{position:absolute;top:14px;right:14px;z-index:4;padding:5px 10px;border-radius:999px;background:rgba(9,11,16,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#e5e7eb;font-size:11px;font-weight:700}
+      .jpaw-hotspot{position:absolute;z-index:5;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(10,12,18,.86);backdrop-filter:blur(10px);border:1px solid rgba(245,215,142,.75);color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .2s ease,background .2s ease;white-space:nowrap}
+      .jpaw-hotspot:hover{transform:translate(-50%,-50%) scale(1.06);background:#d4b16a;color:#090b10}
+      .jpaw-hs-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.8);animation:jpawPulse 1.8s infinite}
+      @keyframes jpawPulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.8)}70%{box-shadow:0 0 0 10px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+      .jpaw-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:4;padding:12px 15px;border-radius:12px;background:rgba(9,11,16,.84);backdrop-filter:blur(12px);border:1px solid rgba(212,177,106,.32);color:#f7f5f0;font-size:13.5px;line-height:1.45;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+      @media(max-width:768px){.jpaw-hotspot{padding:6px 10px;font-size:11px}.jpaw-caption{font-size:12px;padding:10px 12px}}
+      .jpaw-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+      @media(max-width:768px){.jpaw-controls{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.jpaw-controls button{flex:0 0 auto;white-space:nowrap}}
+      @media(prefers-reduced-motion:reduce){.jpaw-hs-dot{animation:none!important}.jpaw-layer{transition:opacity .3s ease!important}}
+    `;
+    document.head.appendChild(st);
+  }
+
+  // Replace raw black canvas cleanly with photorealistic stage
+  const stage = document.createElement("div");
+  stage.className = "jpaw-stage";
+  stage.setAttribute("role", "region");
+  stage.setAttribute("aria-label", "Fotorealistischer 3D-Walk-Through durch den JPA 360° Flagship-Store");
+
+  const imgA = document.createElement("img");
+  imgA.className = "jpaw-layer is-active";
+  imgA.alt = "JPA 360° Flagship Store";
+  imgA.decoding = "async";
+  imgA.src = ZONES[0].img;
+
+  const imgB = document.createElement("img");
+  imgB.className = "jpaw-layer";
+  imgB.alt = "JPA 360° Flagship Store";
+  imgB.decoding = "async";
+
+  const vignette = document.createElement("div");
+  vignette.className = "jpaw-vignette";
+
+  const topBadge = document.createElement("div");
+  topBadge.className = "jpaw-top-badge";
+
+  const progressBadge = document.createElement("div");
+  progressBadge.className = "jpaw-progress";
+
+  const hotspotLayer = document.createElement("div");
+  hotspotLayer.style.cssText = "position:absolute;inset:0;z-index:5;pointer-events:none";
+
+  const captionEl = document.createElement("div");
+  captionEl.className = "jpaw-caption";
+
+  stage.append(imgA, imgB, vignette, topBadge, progressBadge, hotspotLayer, captionEl);
+
+  if (oldCanvas && oldCanvas.parentNode) {
+    oldCanvas.parentNode.replaceChild(stage, oldCanvas);
+  } else {
+    mount.insertBefore(stage, mount.firstChild);
+  }
+  if (fallbackEl) fallbackEl.textContent = "";
+  if (rendererEl) rendererEl.textContent = "Fotorealistischer 3D-Walkthrough";
+
+  let activeImg = imgA;
+  let idleImg = imgB;
+  let currentIdx = 0;
   let tourTimer = null;
+  let autoPlay = false;
 
-  camera.position.set(...ZONES.exterior.cam);
-  controls.target.set(...ZONES.exterior.target);
-  controls.update();
+  // Live Mietquote sync
+  function syncRent() {
+    if (!rentEl) return;
+    const inp = document.querySelector("#auMietquote, input[name*='miet' i], input[id*='miet' i]");
+    if (inp && String(inp.value || inp.textContent || "").trim()) {
+      const v = String(inp.value ?? inp.textContent).replace(".", ",").trim();
+      rentEl.textContent = v.includes("%") ? v : `${v} %`;
+    }
+  }
+  syncRent();
+  document.addEventListener("input", syncRent, { passive: true });
 
-  function setZone(key, stopTour = true) {
-    const z = ZONES[key] || ZONES.exterior;
-    if (stopTour && tourTimer) {
-      clearTimeout(tourTimer);
-      tourTimer = null;
-    }
-    curCamTarget.set(...z.cam);
-    curLookTarget.set(...z.target);
-    lerping = true;
-    doorsOpenTarget = z.doorsOpen ? 1 : 0;
-    beacon.position.set(...z.beacon);
-    if (focusEl) focusEl.textContent = z.label;
-    if (hudEl) {
-      hudEl.innerHTML =
-        `<span><strong style="color:#f5d78e">${z.label}:</strong> ${z.callout}</span>` +
-        `<span style="font-size:11px;color:#9ca3af;white-space:nowrap">360° Drag / Pinch · 60 FPS</span>`;
-    }
+  function renderHotspots(zone) {
+    hotspotLayer.innerHTML = "";
+    (zone.hotspots || []).forEach((hs) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "jpaw-hotspot";
+      b.style.left = hs.x + "%";
+      b.style.top = hs.y + "%";
+      b.style.pointerEvents = "auto";
+      b.innerHTML = `<span class="jpaw-hs-dot" aria-hidden="true"></span><span>${hs.label}</span>`;
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        stopTour();
+        goTo(hs.target);
+      });
+      hotspotLayer.appendChild(b);
+    });
+  }
+
+  function updateButtons(key) {
     mount.querySelectorAll("[data-flagship-focus]").forEach((btn) => {
       const active = btn.getAttribute("data-flagship-focus") === key;
-      btn.style.background = active ? "#f59e0b" : "rgba(255,255,255,.06)";
+      btn.style.background = active ? "#f59e0b" : "rgba(255,255,255,.08)";
       btn.style.color = active ? "#090b10" : "#f9fafb";
+      btn.style.borderColor = active ? "#f59e0b" : "rgba(245,158,11,.45)";
       btn.style.fontWeight = active ? "700" : "500";
     });
   }
 
-  function startGuidedTour() {
-    const seq = ["discount", "floor", "cabin", "pos", "overview"];
-    let i = 0;
-    const step = () => {
-      setZone(seq[i], false);
-      i += 1;
-      if (i < seq.length) {
-        tourTimer = setTimeout(step, 3400);
-      } else {
-        tourTimer = null;
-      }
-    };
-    step();
+  function goTo(key) {
+    const idx = Math.max(0, ZONES.findIndex((z) => z.key === key));
+    const z = ZONES[idx];
+    currentIdx = idx;
+
+    // Crossfade with subtle walk-in forward zoom
+    idleImg.src = z.img;
+    idleImg.style.setProperty("--zw-scale", String(z.zoomFrom));
+    idleImg.classList.add("is-active");
+    activeImg.classList.remove("is-active");
+    const tmp = activeImg;
+    activeImg = idleImg;
+    idleImg = tmp;
+    window.setTimeout(() => {
+      activeImg.style.setProperty("--zw-scale", String(z.zoomTo));
+    }, 60);
+
+    topBadge.textContent = z.metric;
+    progressBadge.textContent = `${idx + 1} / ${ZONES.length} · ${z.label}`;
+    captionEl.innerHTML =
+      `<span><strong style="color:#f5d78e">${z.label}:</strong> ${z.callout}</span>` +
+      `<span style="font-size:11px;color:#cbd5e1;white-space:nowrap">Wischen / Maus bewegen</span>`;
+    if (focusEl) focusEl.textContent = z.label;
+    renderHotspots(z);
+    updateButtons(z.key);
   }
 
-  // Stop auto-lerp immediately when user grabs canvas
-  controls.addEventListener("start", () => {
-    lerping = false;
+  function stopTour() {
+    autoPlay = false;
     if (tourTimer) {
       clearTimeout(tourTimer);
       tourTimer = null;
     }
-  });
+    const autoBtn = mount.querySelector("[data-flagship-auto]");
+    if (autoBtn) {
+      autoBtn.style.background = "rgba(255,255,255,.08)";
+      autoBtn.style.color = "#f9fafb";
+      autoBtn.textContent = "360° Auto";
+    }
+  }
 
-  // Wire buttons
-  mount.querySelectorAll("[data-flagship-focus]").forEach((btn) => {
-    btn.addEventListener("click", () => setZone(btn.getAttribute("data-flagship-focus")));
-  });
-  const walkBtn = mount.querySelector("[data-flagship-tour]");
-  if (walkBtn) walkBtn.addEventListener("click", startGuidedTour);
-  const autoBtn = mount.querySelector("[data-flagship-auto]");
-  if (autoBtn) {
-    autoBtn.addEventListener("click", () => {
-      autoOrbit = !autoOrbit;
-      controls.autoRotate = autoOrbit;
-      controls.autoRotateSpeed = 1.25;
-      autoBtn.style.background = autoOrbit ? "#22c55e" : "rgba(255,255,255,.06)";
-      autoBtn.style.color = autoOrbit ? "#090b10" : "#f9fafb";
-      autoBtn.textContent = autoOrbit ? "360° Stopp" : "360° Auto";
+  function startTour(loop = false) {
+    stopTour();
+    autoPlay = loop;
+    const seq = ["exterior", "floor", "discount", "cabin", "pos", "overview"];
+    let step = loop ? currentIdx : 0;
+    const autoBtn = mount.querySelector("[data-flagship-auto]");
+    if (loop && autoBtn) {
+      autoBtn.style.background = "#22c55e";
+      autoBtn.style.color = "#090b10";
+      autoBtn.textContent = "Auto Stopp";
+    }
+    const next = () => {
+      goTo(seq[step % seq.length]);
+      step += 1;
+      if (loop || step < seq.length) {
+        tourTimer = setTimeout(next, 3600);
+      } else {
+        tourTimer = null;
+      }
+    };
+    next();
+  }
+
+  // Smooth 3D Parallax on Desktop Mouse Move
+  if (window.matchMedia("(pointer:fine)").matches) {
+    stage.addEventListener("mousemove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * -28;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * -18;
+      activeImg.style.setProperty("--px", dx.toFixed(1) + "px");
+      activeImg.style.setProperty("--py", dy.toFixed(1) + "px");
+    });
+    stage.addEventListener("mouseleave", () => {
+      activeImg.style.setProperty("--px", "0px");
+      activeImg.style.setProperty("--py", "0px");
     });
   }
 
-  // Sync live Mietquote if present on page
-  const syncRent = () => {
-    const rentSrc = document.getElementById("auMietquote") || document.getElementById("mietquoteOut");
-    if (rentEl && rentSrc && rentSrc.textContent) {
-      rentEl.textContent = rentSrc.textContent.trim();
+  // Mobile Swipe Support (left = next zone, right = prev zone)
+  let touchStartX = null;
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 48) {
+      stopTour();
+      const nextIdx = dx < 0 ? (currentIdx + 1) % ZONES.length : (currentIdx - 1 + ZONES.length) % ZONES.length;
+      goTo(ZONES[nextIdx].key);
     }
-  };
-  syncRent();
+  }, { passive: true });
 
-  const onResize = () => {
-    applyResponsiveHeight();
-    const w = canvas.clientWidth || mount.clientWidth || 800;
-    const h = canvas.clientHeight || 420;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  };
-  window.addEventListener("resize", onResize);
-  onResize();
+  // Wire buttons
+  const ctrlWrap = mount.querySelector("[data-flagship-tour]")?.parentNode;
+  if (ctrlWrap) ctrlWrap.classList.add("jpaw-controls");
+  mount.querySelectorAll("[data-flagship-focus]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      stopTour();
+      goTo(btn.getAttribute("data-flagship-focus"));
+    });
+  });
+  const walkBtn = mount.querySelector("[data-flagship-tour]");
+  if (walkBtn) walkBtn.addEventListener("click", () => startTour(false));
+  const autoBtn = mount.querySelector("[data-flagship-auto]");
+  if (autoBtn) {
+    autoBtn.addEventListener("click", () => {
+      if (autoPlay) stopTour();
+      else startTour(true);
+    });
+  }
 
-  setZone("exterior");
-  if (rendererEl) rendererEl.textContent = "Three.js 360° Live";
-
-  const clock = new THREE.Clock();
-  const animate = () => {
-    requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-
-    // Smooth sliding glass doors
-    doorsOpenCur += (doorsOpenTarget - doorsOpenCur) * 0.06;
-    doorLeft.position.x = -0.72 - doorsOpenCur * 1.32;
-    doorRight.position.x = 0.72 + doorsOpenCur * 1.32;
-
-    // Smooth guided camera lerp
-    if (lerping) {
-      camera.position.lerp(curCamTarget, 0.048);
-      controls.target.lerp(curLookTarget, 0.055);
-      if (camera.position.distanceTo(curCamTarget) < 0.03) lerping = false;
-    }
-
-    // Subtle alive motion (beacon pulse + drifting gold dust)
-    const s = 1 + Math.sin(t * 2.8) * 0.14;
-    beacon.scale.set(s, s, 1);
-    beacon.material.opacity = 0.45 + Math.sin(t * 2.8) * 0.35;
-    particles.rotation.y = t * 0.02;
-
-    controls.update();
-    renderer.render(scene, camera);
-  };
-  animate();
+  // Boot on Exterior view!
+  goTo("exterior");
 })();
