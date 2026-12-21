@@ -110,8 +110,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#07090d");
-  scene.fog = new THREE.FogExp2("#07090d", 0.038);
+  scene.background = new THREE.Color("#10141d");
+  scene.fog = new THREE.FogExp2("#10141d", 0.025);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -169,14 +169,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
     roughness: 0.88,
     metalness: 0.05,
   });
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: "#d8e6f5",
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: "#cfe2f5",
     transparent: true,
-    opacity: 0.22,
-    roughness: 0.06,
-    metalness: 0.05,
-    transmission: 0.55,
-    thickness: 0.08,
+    opacity: 0.24,
+    roughness: 0.08,
+    metalness: 0.25,
   });
   const redNeon = new THREE.MeshStandardMaterial({
     color: "#dc2626",
@@ -415,10 +413,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
     scene.add(wire, bulb);
   });
 
-  // === LIGHTING ===
-  scene.add(new THREE.AmbientLight("#d6d3d1", 0.36));
-  const extSun = new THREE.DirectionalLight("#e2e8f0", 1.15);
-  extSun.position.set(4, 9, 12);
+  // === LIGHTING (bright architectural exterior + warm luxury interior) ===
+  scene.add(new THREE.AmbientLight("#f1f5f9", 0.72));
+  const hemi = new THREE.HemisphereLight("#dbeafe", "#27272a", 0.65);
+  scene.add(hemi);
+  const extSun = new THREE.DirectionalLight("#f8fafc", 1.55);
+  extSun.position.set(4, 10, 14);
   scene.add(extSun);
 
   const warmCenter = new THREE.PointLight("#ffdfa3", 22, 14, 1.6);

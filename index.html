@@ -646,7 +646,7 @@ html,body{max-width:100%;overflow-x:clip}
   .jpa-promo-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(212,177,106,.42)}
   .jpa-promo-mini{padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
   .jpa-tilt{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease;transform-style:preserve-3d;will-change:transform}
-  .jpa-reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+  .jpa-reveal{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
   .jpa-reveal.is-in{opacity:1;transform:translateY(0)}
   #jpaMainDock{position:fixed;left:16px;bottom:16px;z-index:990;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(12,16,22,.92);backdrop-filter:blur(12px);border:1px solid rgba(212,177,106,.48);box-shadow:0 14px 36px rgba(0,0,0,.48);color:#f5efe2;font-size:12.5px}
   #jpaMainDock a{color:#f5d78e;font-weight:800;text-decoration:none;white-space:nowrap}
@@ -1183,7 +1183,6 @@ html,body{max-width:100%;overflow-x:clip}
       <button type="button" class="btn-ghost" data-flagship-focus="overview" style="color:#f9fafb;border-color:rgba(245,158,11,.45);background:rgba(255,255,255,.06);">Gesamt</button>
       <button type="button" class="btn-ghost" data-flagship-auto="1" style="color:#f9fafb;border-color:rgba(34,197,94,.45);background:rgba(255,255,255,.06);">360° Auto</button>
     </div>
-  </div>
   </div>
 
 <section class="section" id="fachrechner">
@@ -2201,7 +2200,7 @@ html,body{max-width:100%;overflow-x:clip}
   setTimeout(sync3DMetrics, 150);
 })();
 </script>
-<script type="module" src="./assets/flagship-3d.js?v=20261221-walk360"></script>
+<script type="module" src="./assets/flagship-3d.js?v=20261221-walk360b"></script>
 
 <!-- Webild-Style Hauptdomain-Conversion-Banner + Interactive 30s Rabatt-Hebel-Slider -->
 <section class="jpa-promo-band jpa-reveal" aria-label="JPA 360° Hauptdomain">
@@ -2246,18 +2245,15 @@ html,body{max-width:100%;overflow-x:clip}
     if (bar) bar.style.width = Math.min(100, (h.scrollTop / max) * 100).toFixed(2) + '%';
   }, { passive: true });
 
-  // Staggered Scroll-Reveal (IntersectionObserver)
-  const revealTargets = document.querySelectorAll('section, .card, .jpa-reveal');
-  revealTargets.forEach(el => { if (!el.classList.contains('hero')) el.classList.add('jpa-reveal'); });
+  // Staggered Scroll-Reveal (never hides tall sections!)
+  const revealTargets = document.querySelectorAll('.jpa-promo-band, .guide-card');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.01 });
     revealTargets.forEach(el => io.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('is-in'));
   }
 
   // Interactive 3D Magnetic Tilt auf Desktop-Cards
