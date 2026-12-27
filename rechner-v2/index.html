@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>JPA 360° Store Quick-Check | Retail Advisory</title>
+  <meta name="description" content="Deterministischer 360° Store Quick-Check für den stationären Mode- und Fachhandel: Rabatt-Erosion, Mietquote und Kabinen-UPT (+0,30 Teile/Bon) live berechnen." />
+  <meta property="og:title" content="JPA 360° Store Quick-Check | Retail Advisory" />
+  <meta property="og:image" content="./assets/og-astro-bot.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Fixierte Glassmorphism Navbar -->
+  <nav class="navbar" aria-label="Hauptnavigation">
+    <a class="brand" href="#hero">
+      <div class="brand-mark">JPA</div>
+      <div class="brand-text">
+        <span class="brand-title">JPA 360° Retail Advisory</span>
+        <span class="brand-sub">360° Store Quick-Check</span>
+      </div>
+    </a>
+
+    <div class="nav-center-hud num" aria-live="polite">
+      <span class="nav-zone-tag" id="navZoneLabel">01 // VERKAUFSFLÄCHE</span>
+      <span>EBITDA Ist: <strong id="navEbitda">0 €</strong></span>
+      <span>Mietquote: <strong id="navRent">12,0 %</strong></span>
+    </div>
+
+    <button class="nav-cta" id="jumpToCockpitBtn" type="button">
+      <span>Direkt zum Rechner</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Scrollytelling-Bühne (Sektionen 1 bis 5) -->
+  <div class="story-root">
+
+    <!-- Zentrale Sticky-Bühne (z-index 20: vor Mega-Typo 5, unter UI-Karten 30) -->
+    <div class="sticky-stage-wrap" aria-hidden="true">
+      <div class="topdown-track-overlay" id="topdownTrack">
+        <div class="topdown-track-lane"></div>
+      </div>
+
+      <!-- Kran-Beladungs-Modul fuer Sektion 2 (+0,30 UPT Kabinen-Hebel) -->
+      <div class="upt-crane-assembly" id="uptCraneAssembly">
+        <div class="upt-crane-cable"></div>
+        <div class="upt-dock-module" id="uptDockModule">
+          <div class="upt-dock-left">
+            <span class="upt-dock-kicker">KABINEN-MODUL</span>
+            <span class="upt-dock-title num"><span data-bind="targetUptStr">+0,30</span> Teile / Bon</span>
+          </div>
+          <span class="upt-dock-gain num" data-bind="uptEbitdaEur">+6.455 €</span>
+        </div>
+      </div>
+
+      <!-- 3D Store-Scanner & Aufrollbarer BWA-Kassenbon -->
+      <div class="receipt-rig" id="receiptRig">
+        <div class="scanner-frame" id="scannerFrame">
+          <div class="scanner-depth-edge"></div>
+          <div class="scanner-depth-bottom"></div>
+
+          <div class="scanner-head">
+            <span class="scanner-chip"><span class="scanner-dot"></span>360° STORE-SCANNER</span>
+            <span class="scanner-zone-pill num" id="scannerZonePill">SEITENPROFIL</span>
+          </div>
+
+          <div class="scanner-dock-slot" id="scannerDockSlot">
+            <span id="scannerDockText">KABINEN-SLOT // BEREIT</span>
+            <strong class="num" data-bind="targetUptStr">+0,30</strong>
+          </div>
+
+          <div class="scan-beam" id="scanBeam"></div>
+
+          <div class="receipt-paper-window" id="receiptWindow">
+            <div class="receipt-paper">
+              <div class="receipt-header">
+                <div class="receipt-store">JPA 360° BWA-BON</div>
+                <div class="receipt-meta">FLÄCHEN-ANALYSE | MONATSWERTE</div>
+              </div>
+              <div class="r-row"><span>MONATSUMSATZ</span><span class="num" data-bind="monthlyRevenueEur">60.000 €</span></div>
+              <div class="r-row"><span>ROHERTRAG (<span class="num" data-bind="grossMarginPctStr">52,0 %</span>)</span><span class="num" data-bind="grossBeforeEur">31.200 €</span></div>
+              <div class="r-row"><span>RABATT-EROSION (<span class="num" data-bind="discountPctStr">12,0 %</span>)</span><span class="num r-neg" data-bind="discountLossNegEur">-7.200 €</span></div>
+              <div class="r-row r-sep"><span>ROHERTRAG NACH RABATT</span><span class="num" data-bind="grossAfterEur">24.000 €</span></div>
+              <div class="r-row"><span>FIXKOSTEN GESAMT</span><span class="num" data-bind="fixedCostsNegEur">-24.000 €</span></div>
+              <div class="r-row"><span>DAVON MIETE (<span class="num" data-bind="rentRatioStr">12,0 %</span>)</span><span class="num r-amb" data-bind="rentCostsEur">7.200 €</span></div>
+              <div class="r-row r-total"><span>EBITDA IST</span><span class="num" id="bonEbitdaIst" data-bind="ebitdaCurrentEur">0 €</span></div>
+              <div class="r-row r-sep"><span>EBITDA OHNE RABATT</span><span class="num r-pos" data-bind="ebitdaNoDiscEur">+7.200 €</span></div>
+              <div class="r-row"><span>HEBEL PRO 1 % RABATT</span><span class="num r-pos" data-bind="onePctDiscEur">+600 €</span></div>
+              <div class="r-row"><span>UPT UPLIFT (<span class="num" data-bind="targetUptStr">+0,30</span>)</span><span class="num r-pos" data-bind="uptEbitdaEur">+6.455 €</span></div>
+              <div class="receipt-barcode">
+                <svg width="210" height="30" viewBox="0 0 210 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" width="3" height="30" fill="#090B10"/>
+                  <rect x="8" width="1.5" height="30" fill="#090B10"/>
+                  <rect x="13" width="4" height="30" fill="#090B10"/>
+                  <rect x="21" width="2" height="30" fill="#090B10"/>
+                  <rect x="26" width="5" height="30" fill="#090B10"/>
+                  <rect x="35" width="2" height="30" fill="#090B10"/>
+                  <rect x="41" width="3" height="30" fill="#090B10"/>
+                  <rect x="48" width="1.5" height="30" fill="#090B10"/>
+                  <rect x="53" width="4" height="30" fill="#090B10"/>
+                  <rect x="61" width="2" height="30" fill="#090B10"/>
+                  <rect x="67" width="3.5" height="30" fill="#090B10"/>
+                  <rect x="74" width="2" height="30" fill="#090B10"/>
+                  <rect x="80" width="5" height="30" fill="#090B10"/>
+                  <rect x="89" width="1.5" height="30" fill="#090B10"/>
+                  <rect x="94" width="3" height="30" fill="#090B10"/>
+                  <rect x="101" width="4" height="30" fill="#090B10"/>
+                  <rect x="109" width="2" height="30" fill="#090B10"/>
+                  <rect x="115" width="3" height="30" fill="#090B10"/>
+                  <rect x="122" width="5" height="30" fill="#090B10"/>
+                  <rect x="131" width="2" height="30" fill="#090B10"/>
+                  <rect x="137" width="1.5" height="30" fill="#090B10"/>
+                  <rect x="142" width="4" height="30" fill="#090B10"/>
+                  <rect x="150" width="2" height="30" fill="#090B10"/>
+                  <rect x="156" width="3" height="30" fill="#090B10"/>
+                  <rect x="163" width="5" height="30" fill="#090B10"/>
+                  <rect x="172" width="2" height="30" fill="#090B10"/>
+                  <rect x="178" width="3" height="30" fill="#090B10"/>
+                  <rect x="185" width="4" height="30" fill="#090B10"/>
+                  <rect x="193" width="2" height="30" fill="#090B10"/>
+                  <rect x="199" width="4" height="30" fill="#090B10"/>
+                </svg>
+                <span style="font-size:9.5px;letter-spacing:0.14em;color:#52525B;">JPA-360-STORE-CHECK</span>
+              </div>
+            </div>
+            <svg class="receipt-serrated" viewBox="0 0 300 8" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon fill="#090B10" points="0,8 6,0 12,8 18,0 24,8 30,0 36,8 42,0 48,8 54,0 60,8 66,0 72,8 78,0 84,8 90,0 96,8 102,0 108,8 114,0 120,8 126,0 132,8 138,0 144,8 150,0 156,8 162,0 168,8 174,0 180,8 186,0 192,8 198,0 204,8 210,0 216,8 222,0 228,8 234,0 240,8 246,0 252,8 258,0 264,8 270,0 276,8 282,0 288,8 294,0 300,8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story-Sektionen -->
+    <div class="story-sections">
+
+      <!-- Sektion 1: Hero (Boutique Verkaufsfläche hero-flagship.webp) -->
+      <section class="story-sec sec-hero" id="hero">
+        <div class="sec-photo-bg" id="heroPhotoBg" aria-hidden="true"></div>
+        <div class="sec-photo-shade" aria-hidden="true"></div>
+        <div class="bg-mega-typo">
+          <span>JEDER STEIN WIRD UMGEDREHT.</span>
+        </div>
+
+        <div class="hero-top">
+          <div class="eyebrow">JPA 360° | STORE QUICK-CHECK</div>
+          <h1 class="hero-h1">Marge entsteht in der Kabine. Nicht durch Rabatte.</h1>
+          <p class="hero-sub">19+ Jahre stationäre Retail-Praxis statt Theorie: Scrolle durch Fläche, Umkleidekabine und BWA-Kassenbon oder springe oben rechts direkt in das Rechen-Cockpit.</p>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-loss-pill num">
+            <span>Aktueller Rabatt-Abfluss:</span>
+            <strong data-bind="dailyDiscountLossNegEur">-277 € / Tag</strong>
+            <span>|</span>
+            <strong data-bind="discountLossNegEur">-7.200 €</strong>
+            <span>pro Monat</span>
+          </div>
+          <span class="scroll-cue">SCROLLEN FÜR DEN FLÄCHEN-SCAN</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Sektion 2: Fläche & Kabinen-Beladung (Studio-Hell Kontrast-Wechsel + fitting-room.webp) -->
+      <section class="story-sec sec-studio" id="secStudio">
+        <div class="bg-mega-typo">
+          <span>KABINE LÄDT MARGE.</span>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-card">
+            <div class="eyebrow eyebrow-light">SEKTION 02 | FLÄCHE &amp; KABINE</div>
+            <h2 class="sec-title">Rabatt frisst Rohertrag. Die Kabine lädt Teile nach.</h2>
+            <p class="sec-lead">Bewege die beiden Regler direkt hier auf der Fläche. Während du scrollst, dockt rechts das Kabinen-Modul (+0,30 Teile/Bon) direkt in deinen BWA-Scanner an.</p>
+
+            <div class="field-light">
+              <div class="field-top">
+                <label for="s2Discount">Durchschnittliche Rabattquote</label>
+                <strong class="num" style="color:#DC2626;" data-bind="discountPctStr">12,0 %</strong>
+              </div>
+              <input id="s2Discount" type="range" min="0" max="40" step="0.5" data-state="discountPct" />
+              <div class="field-hint num">Direkter Rohertrags-Abfluss: <strong data-bind="discountLossEur">7.200 €</strong> pro Monat</div>
+            </div>
+
+            <div class="field-light" style="margin-bottom:0;">
+              <div class="field-top">
+                <label for="s2SingleItem">1-Teil-Bon-Quote an der Kasse</label>
+                <strong class="num" style="color:#B45309;" data-bind="singleItemPctStr">58 %</strong>
+              </div>
+              <input id="s2SingleItem" type="range" min="10" max="90" step="1" data-state="singleItemReceiptPct" />
+              <div class="field-hint num">Kabinen-Hebel (<span data-bind="targetUptStr">+0,30</span> Teile): <strong style="color:#15803D;" data-bind="uptEbitdaEur">+6.455 €</strong> DB I / Monat</div>
+            </div>
+
+            <!-- Interaktiver Vorher/Nachher Curtain mit den echten Flagship-Bildern -->
+            <div class="curtain-wrap" id="curtainCompare" role="slider" aria-label="Vorher-Nachher-Vergleich Rabatt-Kasse gegen Vollpreis-Kabine" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">
+              <div class="curtain-layer curtain-before">
+                <img src="./assets/marble-counter.webp" alt="Rabatt-Abfluss an der Kasse" loading="lazy" width="1376" height="768" />
+              </div>
+              <div class="curtain-layer curtain-after" id="curtainAfter">
+                <img src="./assets/fitting-room.webp" alt="Aktive Vollpreis-Umkleidekabine" loading="lazy" width="1376" height="768" />
+              </div>
+              <div class="curtain-badge is-left">VORHER: RABATT-KASSE</div>
+              <div class="curtain-badge is-right">NACHHER: KABINEN-UPT</div>
+              <div class="curtain-divider" id="curtainDivider">
+                <div class="curtain-knob">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div></div>
+        </div>
+      </section>
+
+      <!-- Sektion 3: Dark-Grid 4 Kennzahlen-Hebel -->
+      <section class="story-sec sec-levers" id="secLevers">
+        <div class="bg-mega-typo">
+          <span>DIE VIER HEBEL.</span>
+        </div>
+
+        <div class="levers-shell">
+          <div class="levers-head">
+            <div class="eyebrow">SEKTION 03 | KENNZAHLEN-GRID</div>
+            <h2 class="sec-title">Vier Stellschrauben entscheiden über deine BWA.</h2>
+            <p class="sec-dark-lead">Alle vier Kacheln hängen live an deinem Kassenbon in der Mitte und am Cockpit darunter.</p>
+          </div>
+
+          <div class="kpi-grid-4">
+            <article class="kpi-tile">
+              <div class="kpi-label">
+                <span>1-TEIL-BON-QUOTE</span>
+                <span class="pill pill-amber" id="tileSingleBadge">HOHES POTENZIAL</span>
+              </div>
+              <div class="kpi-val num" data-bind="singleItemPctStr">58 %</div>
+              <p class="kpi-desc">Anteil aller Kassenbons mit nur einem einzigen verkauften Artikel.</p>
+            </article>
+
+            <article class="kpi-tile">
+              <div class="kpi-label">
+                <span>UPT UPLIFT (<span class="num" data-bind="targetUptStr">+0,30</span> TEILE)</span>
+                <span class="pill pill-green">VOLLPREIS-HEBEL</span>
+              </div>
+              <div class="kpi-val num c-green" data-bind="uptRevEur">+12.414 €</div>
+              <p class="kpi-desc">Zusatzumsatz pro Monat (<strong class="num" data-bind="uptEbitdaEur">+6.455 €</strong> Rohertrag) ohne mehr Laufkundschaft.</p>
+            </article>
+
+            <article class="kpi-tile">
+              <div class="kpi-label">
+                <span>RABATT-EROSION / MONAT</span>
+                <span class="pill pill-red" id="tileDiscBadge">EROSION</span>
+              </div>
+              <div class="kpi-val num c-red" data-bind="discountLossNegEur">-7.200 €</div>
+              <p class="kpi-desc">Fehlt 1:1 im Deckungsbeitrag. 1 % weniger Rabatt bringt sofort <strong class="num" data-bind="onePctDiscEur">+600 €</strong>.</p>
+            </article>
+
+            <article class="kpi-tile">
+              <div class="kpi-label">
+                <span>MIETQUOTE</span>
+                <span class="pill pill-green" id="tileRentBadge">IM LIMIT</span>
+              </div>
+              <div class="kpi-val num" id="tileRentVal" data-bind="rentRatioStr">12,0 %</div>
+              <p class="kpi-desc">Richtwert im stationären Modehandel: dauerhaft unter 12,0 % vom Netto-Umsatz.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sektion 4: 90° Top-Down-Draufsicht & Synchrones Ausrollen des Kassenbons -->
+      <section class="story-sec sec-topdown" id="secTopdown">
+        <div class="topdown-split-backdrop" aria-hidden="true">
+          <div class="topdown-half-light"></div>
+          <div class="topdown-half-dark"></div>
+        </div>
+
+        <div class="topdown-grid">
+          <!-- Linke Split-Spalte (Studio-Hell): Live-Steuerung -->
+          <div class="bwa-light-card">
+            <div class="eyebrow eyebrow-light">SEKTION 04 | 90° DRAUFSICHT</div>
+            <h2 class="sec-title" style="font-size:1.48rem;">Umsatz und Spanne im Direktvergleich.</h2>
+            <p class="sec-lead" style="margin-bottom:14px;">Der Scanner dreht sich in die 90°-Draufsicht und rollt deinen kompletten BWA-Beleg auf der Mittelspur ab.</p>
+
+            <div class="field-light">
+              <div class="field-top">
+                <label for="s4Rev">Monatsumsatz (Netto)</label>
+                <strong class="num" style="color:#B45309;" data-bind="monthlyRevenueEur">60.000 €</strong>
+              </div>
+              <input id="s4Rev" type="range" min="15000" max="250000" step="1000" data-state="monthlyRevenue" />
+            </div>
+
+            <div class="field-light" style="margin-bottom:0;">
+              <div class="field-top">
+                <label for="s4Margin">Rohertragsmarge (vor Rabatt)</label>
+                <strong class="num" style="color:#15803D;" data-bind="grossMarginPctStr">52,0 %</strong>
+              </div>
+              <input id="s4Margin" type="range" min="30" max="70" step="0.5" data-state="grossMarginPct" />
+            </div>
+          </div>
+
+          <div class="bwa-spacer" aria-hidden="true"></div>
+
+          <!-- Rechte Split-Spalte (Nero-Marquina Marmor-Tresen): Live-BWA -->
+          <div class="bwa-side-card">
+            <img class="counter-thumb" src="./assets/marble-counter.webp" alt="Nero Marquina Kassentresen" loading="lazy" width="1376" height="768" />
+            <div class="eyebrow">KASSENTRESEN | LIVE-BWA</div>
+            <div class="bwa-line">
+              <span>Rohertrag vor Rabatt</span>
+              <strong class="num" data-bind="grossBeforeEur">31.200 €</strong>
+            </div>
+            <div class="bwa-line">
+              <span>Rabatt-Abfluss</span>
+              <strong class="num c-red" data-bind="discountLossNegEur">-7.200 €</strong>
+            </div>
+            <div class="bwa-line">
+              <span>Rohertrag nach Rabatt</span>
+              <strong class="num" data-bind="grossAfterEur">24.000 €</strong>
+            </div>
+            <div class="bwa-line">
+              <span>EBITDA Ist (Monat)</span>
+              <strong class="num" id="s4EbitdaIst" data-bind="ebitdaCurrentEur">0 €</strong>
+            </div>
+            <div class="bwa-line">
+              <span>EBITDA ohne Rabatt</span>
+              <strong class="num c-green" data-bind="ebitdaNoDiscEur">+7.200 €</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sektion 5: Signature-Frame -->
+      <section class="story-sec sec-signature" id="secSignature">
+        <div class="sec-photo-bg" aria-hidden="true"></div>
+        <div class="sec-photo-shade" aria-hidden="true"></div>
+        <div class="bg-mega-typo">
+          <span>MARGE SCHLÄGT RABATT.</span>
+        </div>
+        <div class="sig-caption">
+          <p>Jeder eingesparte Rabatt-Prozentpunkt und jedes Zusatzteil aus der Kabine stärkt unmittelbar deine Liquidität. Im Cockpit darunter steuerst du alle neun Parameter deines Stores.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Sektion 6: Vollständiges Interaktives Cockpit & Auswertung -->
+  <section class="sec-cockpit" id="cockpit" aria-label="360 Grad Store Quick-Check Cockpit">
+    <div class="cockpit-wrap">
+      <div class="cockpit-header">
+        <div>
+          <div class="eyebrow">SEKTION 06 | INTERAKTIVES COCKPIT</div>
+          <h2 class="sec-title" style="margin-bottom:6px;">360° Store Quick-Check</h2>
+          <p class="sec-dark-lead" style="margin:0;">Alle Eingaben aktualisieren sofort Kassenbon, Balken, Diagnose-Ampel und deinen 3D JPA-Bot.</p>
+        </div>
+        <div class="cockpit-actions">
+          <button type="button" class="btn-ghost" id="resetBtn">Standardwerte laden</button>
+          <button type="button" class="btn-primary" id="copyReportBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copyReportLabel">Report kopieren (Markdown)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1-Klick Szenarien -->
+      <div class="preset-strip" role="group" aria-label="Store-Szenarien">
+        <span class="preset-strip-label">1-Klick-Szenario:</span>
+        <button type="button" class="preset-pill is-active" data-preset="standard">Standard Modehandel (60.000 €)</button>
+        <button type="button" class="preset-pill" data-preset="boutique">Boutique (45.000 €)</button>
+        <button type="button" class="preset-pill" data-preset="modehaus">Modehaus (140.000 €)</button>
+        <button type="button" class="preset-pill" data-preset="filialist">Filialist / 3 Stores (220.000 €)</button>
+      </div>
+
+      <div class="cockpit-layout">
+        <!-- Linke Spalte: Alle 9 Eingaben -->
+        <div class="panel">
+          <h3 class="panel-title">1. Deine Store-Kennzahlen</h3>
+          <div class="inputs-grid">
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inMonthlyRevenue">Monatsumsatz</label>
+                <span class="field-hint">Netto / Monat</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inMonthlyRevenue" type="number" min="5000" max="1000000" step="500" data-state="monthlyRevenue" />
+                <span class="unit-tag">€</span>
+              </div>
+              <input type="range" min="15000" max="250000" step="1000" data-state="monthlyRevenue" aria-label="Monatsumsatz Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inGrossMarginPct">Rohertragsmarge</label>
+                <span class="field-hint">Vor Rabatt</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inGrossMarginPct" type="number" min="15" max="80" step="0.5" data-state="grossMarginPct" />
+                <span class="unit-tag">%</span>
+              </div>
+              <input type="range" min="30" max="70" step="0.5" data-state="grossMarginPct" aria-label="Rohertragsmarge Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inDiscountPct">Rabattquote</label>
+                <span class="field-hint">Schnitt auf Umsatz</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inDiscountPct" type="number" min="0" max="50" step="0.5" data-state="discountPct" />
+                <span class="unit-tag">%</span>
+              </div>
+              <input type="range" min="0" max="40" step="0.5" data-state="discountPct" aria-label="Rabattquote Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inFixedCosts">Fixkosten / Monat</label>
+                <span class="field-hint">Inkl. Miete &amp; Personal</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inFixedCosts" type="number" min="1000" max="500000" step="500" data-state="fixedCosts" />
+                <span class="unit-tag">€</span>
+              </div>
+              <input type="range" min="5000" max="120000" step="500" data-state="fixedCosts" aria-label="Fixkosten Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inRentCosts">Davon Miete / NK</label>
+                <span class="field-hint num">Quote: <strong id="cockpitRentInline">12,0 %</strong></span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inRentCosts" type="number" min="500" max="200000" step="100" data-state="rentCosts" />
+                <span class="unit-tag">€</span>
+              </div>
+              <input type="range" min="1500" max="35000" step="100" data-state="rentCosts" aria-label="Miete Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inCurrentUpt">Aktuelle Teile / Bon (UPT)</label>
+                <span class="field-hint">Ist-Wert</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inCurrentUpt" type="number" min="1.0" max="5.0" step="0.05" data-state="currentUpt" />
+                <span class="unit-tag">T.</span>
+              </div>
+              <input type="range" min="1.0" max="3.5" step="0.05" data-state="currentUpt" aria-label="UPT Ist Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inTargetUptUplift">Ziel-Uplift Teile / Bon</label>
+                <span class="field-hint">Kabinen-Hebel</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inTargetUptUplift" type="number" min="0.05" max="1.5" step="0.05" data-state="targetUptUplift" />
+                <span class="unit-tag">+T.</span>
+              </div>
+              <input type="range" min="0.05" max="1.0" step="0.05" data-state="targetUptUplift" aria-label="UPT Uplift Regler" />
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="inAvgPiecePrice">Durchschnittlicher Teilpreis</label>
+                <span class="field-hint">Netto / Teil</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inAvgPiecePrice" type="number" min="5" max="1000" step="1" data-state="avgPiecePrice" />
+                <span class="unit-tag">€</span>
+              </div>
+              <input type="range" min="15" max="250" step="1" data-state="avgPiecePrice" aria-label="Teilpreis Regler" />
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1;">
+              <div class="field-top">
+                <label for="inSingleItemPct">1-Teil-Bon-Quote</label>
+                <span class="field-hint">Anteil Bons mit nur 1 Artikel</span>
+              </div>
+              <div class="num-input-wrap">
+                <input class="num-input" id="inSingleItemPct" type="number" min="5" max="95" step="1" data-state="singleItemReceiptPct" />
+                <span class="unit-tag">%</span>
+              </div>
+              <input type="range" min="10" max="90" step="1" data-state="singleItemReceiptPct" aria-label="1-Teil-Bon Quote Regler" />
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Rechte Spalte: Szenarien, Balken, 88%-Durchfluss-Vergleich & Ampel-Diagnose -->
+        <div class="panel">
+          <h3 class="panel-title">2. Live-Szenarien &amp; Ergebnis-Hebel</h3>
+
+          <div class="scenario-grid">
+            <div class="scen-card">
+              <div class="scen-title">EBITDA Ist (Monat)</div>
+              <div class="scen-val num" id="scEbitdaIst" data-bind="ebitdaCurrentEur">0 €</div>
+              <div class="scen-sub num">Hochrechnung Jahr: <strong data-bind="ebitdaCurrentYearEur">0 €</strong></div>
+            </div>
+
+            <div class="scen-card">
+              <div class="scen-title">EBITDA ohne Rabatt</div>
+              <div class="scen-val num c-green" data-bind="ebitdaNoDiscEur">+7.200 €</div>
+              <div class="scen-sub num">1 % weniger Rabatt = <strong data-bind="onePctDiscEur">+600 €</strong> / Mon.</div>
+            </div>
+
+            <div class="scen-card">
+              <div class="scen-title">UPT-Uplift Deckungsbeitrag</div>
+              <div class="scen-val num c-green" data-bind="uptEbitdaEur">+6.455 €</div>
+              <div class="scen-sub num">Aus <strong data-bind="uptRevEur">+12.414 €</strong> Mehrumsatz (bei <span data-bind="grossMarginPctStr">52,0 %</span> Spanne)</div>
+            </div>
+
+            <div class="scen-card scen-highlight">
+              <div class="scen-title">Vergleichswert (bis zu 88 % Durchfluss)</div>
+              <div class="scen-val num c-gold" data-bind="uptFlow88Eur">+10.924 €</div>
+              <div class="scen-sub">Modell-Obergrenze bei voll gedeckten Fixkosten (max. 88 % Durchfluss auf Zusatzumsatz)</div>
+            </div>
+          </div>
+
+          <!-- Visuelle Vergleichs-Balken -->
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-head">
+                <span>Rohertrag vor Rabatt</span>
+                <strong class="num" data-bind="grossBeforeEur">31.200 €</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barGrossBefore" style="background:#38BDF8;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>Rabatt-Erosion (Abfluss)</span>
+                <strong class="num c-red" data-bind="discountLossEur">7.200 €</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barDiscountLoss" style="background:var(--red);"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>Rohertrag nach Rabatt</span>
+                <strong class="num c-gold" data-bind="grossAfterEur">24.000 €</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barGrossAfter" style="background:var(--amber);"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span>UPT-Uplift Zusatz-Rohertrag (<span class="num" data-bind="targetUptStr">+0,30</span> Teile/Bon)</span>
+                <strong class="num c-green" data-bind="uptEbitdaEur">+6.455 €</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barUptContrib" style="background:var(--green);"></div></div>
+            </div>
+          </div>
+
+          <h3 class="panel-title" style="margin-top:8px;">3. Shop-Floor-Diagnose (Ampel)</h3>
+          <div class="insights-list" id="insightsContainer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Direkter Praxis-Austausch & SaaS-System-Link -->
+      <div class="cockpit-cta-bar">
+        <div class="cockpit-cta-copy">
+          <strong>Zahlen direkt mit Jeeno Paulo Aring spiegeln (19+ Jahre Retail-Praxis)</strong>
+          <span>Teile deine aktuell eingestellten Kennzahlen unverbindlich per WhatsApp oder prüfe, wie viel laufende Software-Miete ein eigenes System einspart.</span>
+        </div>
+        <div class="cockpit-actions">
+          <a class="btn-ghost" href="https://rechner.jp-aring-advisory.de/saas-abloesung-entwickler.html#rechner">SaaS-Ablösung berechnen</a>
+          <a class="btn-primary" id="btnSmartWa" href="https://wa.me/491708957669" target="_blank" rel="noopener noreferrer">Zahlen per WhatsApp senden</a>
+        </div>
+      </div>
+
+      <footer>
+        <span>JPA 360° Retail Advisory | <a href="https://rechner.jp-aring-advisory.de/">rechner.jp-aring-advisory.de</a> | Jeder Stein wird umgedreht.</span>
+        <span>Alle Berechnungen laufen zu 100 % deterministisch lokal im Browser. Keine Cookies, keine Datenübertragung.</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Lokal gebündelte Runtime-Skripte (100 % CSP script-src 'self' konform) -->
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/lenis.min.js"></script>
+  <script defer src="./calc-core.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
