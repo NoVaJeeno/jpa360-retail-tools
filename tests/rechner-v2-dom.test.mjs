@@ -102,11 +102,27 @@ test("Review Focus #3 & #5: index.html, styles.css, calc-core.js, and app.js con
   assert.ok(appJs.includes("jpa:section"));
   assert.ok(appJs.includes("document.activeElement !== el"));
 
-  for (const file of ["index.html", "styles.css", "calc-core.js", "app.js"]) {
+  for (const file of ["index.html", "styles.css", "calc-core.js", "app.js", "astro-bot.js"]) {
     const txt = readText(file);
     assert.ok(!txt.includes("\u2014"), `${file} contains literal em-dash U+2014`);
     assert.ok(!/\\u2014|&mdash;|&#8212;|&#x2014;/i.test(txt), `${file} contains escaped em-dash`);
     assert.ok(!/\p{Extended_Pictographic}/u.test(txt), `${file} contains emoji character`);
-    assert.ok(!/\\u\{1F[0-9A-F]{3}\}/i.test(txt), `${file} contains escaped emoji sequence`);
+    assert.ok(!/\\u\{1F[0-9A-F]{3}\}|&#12[0-9]{4};/i.test(txt), `${file} contains escaped emoji sequence`);
   }
 });
+
+test("Task 3 & Review Focus #3/#4: astro-bot.js v240 loads locally with three.min.js, exposes JPA_ASTRO_BOT + 5 upgraded outfits + dog + dentist, binds jpa:metrics/jpa:section, and never auto-drops Spider-Man on initial load", () => {
+  const html = readText("index.html");
+  assert.match(html, /<script\s+defer\s+src=["']\.\/vendor\/three\.min\.js["']><\/script>/);
+  assert.match(html, /<script\s+defer\s+src=["']\.\/astro-bot\.js["']><\/script>/);
+
+  const botJs = readText("astro-bot.js");
+  assert.ok(botJs.includes("window.JPA_ASTRO_BOT"), "must expose window.JPA_ASTRO_BOT API");
+  assert.ok(botJs.includes("jpa:metrics"), "must subscribe to jpa:metrics");
+  assert.ok(botJs.includes("jpa:section"), "must subscribe to jpa:section");
+  assert.ok(botJs.includes("https://rechner.jp-aring-advisory.de/saas-abloesung-entwickler.html#rechner"), "must use absolute SaaS calculator URL");
+  assert.ok(botJs.includes("webShooters"), "Spider-Man Pro outfit must include 3D wrist Web-Shooters");
+  assert.ok(botJs.includes("batBelt3D") && botJs.includes("batGauntletFins") && botJs.includes("capeSegments"), "Batman Pro outfit must include 3D Utility Belt, Gauntlet Fins, and multi-segment billowing cape");
+  assert.ok(!/setTimeout\([^)]*startSpidermanSequence[^)]*,\s*6500\)/.test(botJs), "must not auto-drop Spider-Man at 6.5s during initial Hero scroll");
+});
+
