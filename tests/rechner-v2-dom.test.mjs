@@ -126,3 +126,42 @@ test("Task 3 & Review Focus #3/#4: astro-bot.js v240 loads locally with three.mi
   assert.ok(!/setTimeout\([^)]*startSpidermanSequence[^)]*,\s*6500\)/.test(botJs), "must not auto-drop Spider-Man at 6.5s during initial Hero scroll");
 });
 
+test("Regression (Important #1, #2, #3, #4, #5, #6): root stacking context preserves z-index 30 cards above sticky stage 20, 1080px breakpoint aligns, fmtNegEur replaces manual minus, grossAfter flips red, GSAP sets immediateRender:false, CTA binds immediately, and Bot syncs reactor at boot", () => {
+  const html = readText("index.html");
+  const css = readText("styles.css");
+  const appJs = readText("app.js");
+  const botJs = readText("astro-bot.js");
+
+  // #1: No trapping z-index on .story-sections or .sec-studio/.sec-levers/.sec-topdown/.sec-signature, and 1080px matchMedia alignment
+  for (const sel of [".story-sections", ".sec-studio", ".sec-levers", ".sec-topdown", ".sec-signature"]) {
+    const blockMatch = css.match(new RegExp(`\\${sel}\\s*\\{([^}]*)\\}`));
+    assert.ok(blockMatch, `missing CSS rule for ${sel}`);
+    assert.doesNotMatch(blockMatch[1], /z-index\s*:\s*\d+/, `${sel} must not create a trapping stacking context`);
+  }
+  assert.ok(appJs.includes("(min-width: 1080px)"), "app.js matchMedia must align with 1080px split-grid breakpoint");
+
+  // #2: Zero manual "-" + fmtEur concatenations
+  assert.doesNotMatch(appJs, /["']\s*-\s*["']\s*\+\s*core\.fmtEur/);
+  assert.doesNotMatch(botJs, /-\s*["']\s*\+\s*fmtEur/);
+
+  // #3: Negative grossProfitAfterDiscount semantic red targets exist and toggle
+  for (const id of ["bonGrossAfter", "s4GrossAfter", "scGrossAfter"]) {
+    assert.match(html, new RegExp(`id=["']${id}["']`), `missing #${id} for negative grossProfitAfterDiscount red state`);
+  }
+  assert.ok(appJs.includes("m.grossProfitAfterDiscount < 0"), "app.js must flip grossProfitAfterDiscount semantic color when negative");
+
+  // #4: Follow-up scrubbed tweens disable immediateRender
+  const immMatches = appJs.match(/immediateRender:\s*false/g) || [];
+  assert.ok(immMatches.length >= 8, `expected >= 8 immediateRender: false declarations on chained ScrollTrigger tweens, got ${immMatches.length}`);
+
+  // #5: #jumpToCockpitBtn bound outside initScrollytelling and focusout clamps via sanitizeState
+  const initIdx = appJs.indexOf("function initScrollytelling()");
+  const jumpIdx = appJs.indexOf('getElementById("jumpToCockpitBtn")');
+  assert.ok(jumpIdx !== -1 && jumpIdx < initIdx, "#jumpToCockpitBtn listener must bind immediately before initScrollytelling");
+  assert.ok(appJs.includes("core.sanitizeState"), "focusout must clamp storeState via core.sanitizeState");
+
+  // #6: Bot syncs reactor color from getMetrics() at startup
+  assert.ok(botJs.includes("syncReactorStatus(getMetrics())"), "astro-bot.js must sync initial reactor & live dot status at startup");
+});
+
+

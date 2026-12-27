@@ -105,6 +105,13 @@
     return c ? c.fmtEur(v, plus) : Math.round(v) + " €";
   }
 
+  function fmtNegEur(v) {
+    const c = getCore();
+    if (c && typeof c.fmtNegEur === "function") return c.fmtNegEur(v);
+    const s = Math.round(Math.abs(v) || 0);
+    return (s === 0 ? "0" : "-" + s) + " €";
+  }
+
   function fmtPct1(v) {
     const c = getCore();
     return c ? c.fmtPct1(v) : Number(v).toFixed(1).replace(".", ",");
@@ -306,7 +313,7 @@
     const m = getMetrics();
     if (!m) return;
     if (m.discountPct >= 15 && !dentistShownOnce) {
-      bot.startDentistSequence("<strong>-" + fmtEur(m.discountLoss) + " Rabatt-Erosion jeden Monat</strong>");
+      bot.startDentistSequence("<strong>" + fmtNegEur(m.discountLoss) + " Rabatt-Erosion jeden Monat</strong>");
       return;
     }
     if (m.rentRatioPct > 12 && !dentistShownOnce) {
@@ -315,8 +322,8 @@
     }
     bot.setActivity("laptop", 5500);
     showBubble(
-      "Deine Live-BWA: <strong>-" +
-        fmtEur(m.discountLoss) +
+      "Deine Live-BWA: <strong>" +
+        fmtNegEur(m.discountLoss) +
         "</strong> Rabatt-Abfluss/Monat stehen gegen <strong>" +
         fmtEur(m.uptEbitdaContribution, true) +
         "</strong> Kabinen-Rohertrag (+" +
@@ -343,14 +350,8 @@
     ];
   }
 
-  /* Live-Reaktion auf storeState Aenderungen (jpa:metrics) */
-  let metricDebounce = null;
-  window.addEventListener("jpa:metrics", function (ev) {
-    const detail = ev && ev.detail ? ev.detail : null;
-    if (!detail || !detail.metrics) return;
-    const m = detail.metrics;
-    const key = detail.sourceKey;
-
+  function syncReactorStatus(m) {
+    if (!m) return;
     if (m.ebitdaCurrent < 0 || m.discountPct >= 15 || m.rentRatioPct > 12) {
       bot.reactorHex = 0xEF4444;
       if (liveDotEl) {
@@ -370,6 +371,17 @@
         liveDotEl.style.boxShadow = "0 0 9px #22C55E";
       }
     }
+  }
+
+  /* Live-Reaktion auf storeState Aenderungen (jpa:metrics) */
+  let metricDebounce = null;
+  window.addEventListener("jpa:metrics", function (ev) {
+    const detail = ev && ev.detail ? ev.detail : null;
+    if (!detail || !detail.metrics) return;
+    const m = detail.metrics;
+    const key = detail.sourceKey;
+
+    syncReactorStatus(m);
 
     if (!key || key === "init") return;
     lastInteractionAt = Date.now();
@@ -385,13 +397,13 @@
 
       if (key === "discountPct") {
         if (m.discountPct >= 15 && !dentistShownOnce) {
-          bot.startDentistSequence("<strong>-" + fmtEur(m.discountLoss) + " Rohertrags-Verlust pro Monat</strong>");
+          bot.startDentistSequence("<strong>" + fmtNegEur(m.discountLoss) + " Rohertrags-Verlust pro Monat</strong>");
         } else {
           showBubble(
             "Bei <strong>" +
               fmtPct1(m.discountPct) +
-              " % Rabatt</strong> fließen <strong>-" +
-              fmtEur(m.discountLoss) +
+              " % Rabatt</strong> fließen <strong>" +
+              fmtNegEur(m.discountLoss) +
               " pro Monat</strong> (" +
               fmtEur(m.discountLoss * 12) +
               "/Jahr) direkt aus deiner Marge. Schon 1 % weniger Rabatt sichert <strong>" +
@@ -2102,8 +2114,8 @@
             bot.seqPhase = 2;
             const m = getMetrics();
             showBubble(
-              "<strong>Spider-Pro Perspektive von oben:</strong> Aktuell hängen <strong>-" +
-                fmtEur(m ? m.discountLoss : 7200) +
+              "<strong>Spider-Pro Perspektive von oben:</strong> Aktuell hängen <strong>" +
+                fmtNegEur(m ? m.discountLoss : 7200) +
                 "</strong> pro Monat am Rabatt-Faden, während die Kabine <strong>" +
                 fmtEur(m ? m.uptEbitdaContribution : 6455, true) +
                 "</strong> Vollpreis-Potenzial bereithält.",
@@ -2390,6 +2402,7 @@
   };
 
   function boot() {
+    syncReactorStatus(getMetrics());
     if (window.THREE) {
       initThreeScene(window.THREE);
       return;

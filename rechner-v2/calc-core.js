@@ -83,17 +83,27 @@
     return formatted;
   }
 
+  function fmtNegEur(val) {
+    const safe = Number.isFinite(val) ? Math.round(Math.abs(val)) : 0;
+    return safe === 0 ? eurFmt.format(0) : eurFmt.format(-safe);
+  }
+
   function fmtPct1(val) {
     const safe = Number.isFinite(val) ? val : 0;
-    return pct1Fmt.format(safe);
+    const normalized = Math.abs(safe) < 0.05 ? 0 : safe;
+    return pct1Fmt.format(normalized);
   }
 
   function fmtNum2(val) {
     const safe = Number.isFinite(val) ? val : 0;
-    return num2Fmt.format(safe);
+    const normalized = Math.abs(safe) < 0.005 ? 0 : safe;
+    return num2Fmt.format(normalized);
   }
 
   function clampNumber(raw, min, max, fallback) {
+    if (raw === "" || raw === null || raw === undefined || typeof raw === "boolean") {
+      return fallback;
+    }
     const parsed = Number(raw);
     if (!Number.isFinite(parsed)) return fallback;
     if (parsed < min) return min;
@@ -101,17 +111,32 @@
     return parsed;
   }
 
-  function computeMetrics(st) {
+  function sanitizeState(st) {
     const input = st || DEFAULT_STATE;
-    const monthlyRevenue = clampNumber(input.monthlyRevenue, 1, 10000000, DEFAULT_STATE.monthlyRevenue);
-    const grossMarginPct = clampNumber(input.grossMarginPct, 0, 100, DEFAULT_STATE.grossMarginPct);
-    const discountPct = clampNumber(input.discountPct, 0, 100, DEFAULT_STATE.discountPct);
-    const fixedCosts = clampNumber(input.fixedCosts, 0, 10000000, DEFAULT_STATE.fixedCosts);
-    const rentCosts = clampNumber(input.rentCosts, 0, 10000000, DEFAULT_STATE.rentCosts);
-    const currentUpt = clampNumber(input.currentUpt, 0.1, 50, DEFAULT_STATE.currentUpt);
-    const targetUptUplift = clampNumber(input.targetUptUplift, 0, 20, DEFAULT_STATE.targetUptUplift);
-    const avgPiecePrice = clampNumber(input.avgPiecePrice, 1, 100000, DEFAULT_STATE.avgPiecePrice);
-    const singleItemReceiptPct = clampNumber(input.singleItemReceiptPct, 0, 100, DEFAULT_STATE.singleItemReceiptPct);
+    return {
+      monthlyRevenue: clampNumber(input.monthlyRevenue, 1, 10000000, DEFAULT_STATE.monthlyRevenue),
+      grossMarginPct: clampNumber(input.grossMarginPct, 0, 100, DEFAULT_STATE.grossMarginPct),
+      discountPct: clampNumber(input.discountPct, 0, 100, DEFAULT_STATE.discountPct),
+      fixedCosts: clampNumber(input.fixedCosts, 0, 10000000, DEFAULT_STATE.fixedCosts),
+      rentCosts: clampNumber(input.rentCosts, 0, 10000000, DEFAULT_STATE.rentCosts),
+      currentUpt: clampNumber(input.currentUpt, 0.1, 50, DEFAULT_STATE.currentUpt),
+      targetUptUplift: clampNumber(input.targetUptUplift, 0, 20, DEFAULT_STATE.targetUptUplift),
+      avgPiecePrice: clampNumber(input.avgPiecePrice, 1, 100000, DEFAULT_STATE.avgPiecePrice),
+      singleItemReceiptPct: clampNumber(input.singleItemReceiptPct, 0, 100, DEFAULT_STATE.singleItemReceiptPct)
+    };
+  }
+
+  function computeMetrics(st) {
+    const clean = sanitizeState(st);
+    const monthlyRevenue = clean.monthlyRevenue;
+    const grossMarginPct = clean.grossMarginPct;
+    const discountPct = clean.discountPct;
+    const fixedCosts = clean.fixedCosts;
+    const rentCosts = clean.rentCosts;
+    const currentUpt = clean.currentUpt;
+    const targetUptUplift = clean.targetUptUplift;
+    const avgPiecePrice = clean.avgPiecePrice;
+    const singleItemReceiptPct = clean.singleItemReceiptPct;
 
     /* 9 deterministische Pflichtformeln */
     const grossProfitBeforeDiscount = monthlyRevenue * (grossMarginPct / 100);
@@ -244,7 +269,7 @@
       "",
       "## Ergebnisse & Hebel",
       "- Rohertrag vor Rabatt: " + fmtEur(m.grossProfitBeforeDiscount),
-      "- Rabatt-Erosion pro Monat: -" + fmtEur(m.discountLoss) + " (Jahr: -" + fmtEur(m.discountLoss * 12) + ")",
+      "- Rabatt-Erosion pro Monat: " + fmtNegEur(m.discountLoss) + " (Jahr: " + fmtNegEur(m.discountLoss * 12) + ")",
       "- Rohertrag nach Rabatt: " + fmtEur(m.grossProfitAfterDiscount),
       "- EBITDA Ist (Monat): " + fmtEur(m.ebitdaCurrent, true) + " (Jahr: " + fmtEur(m.ebitdaCurrent * 12, true) + ")",
       "- EBITDA ohne Rabatt (Monat): " + fmtEur(m.ebitdaWithoutDiscount, true),
@@ -266,7 +291,7 @@
     const text = [
       "Hallo Jeeno, hier sind meine Zahlen aus dem 360° Store Quick-Check:",
       "Monatsumsatz: " + fmtEur(m.monthlyRevenue) + " | Marge: " + fmtPct1(m.grossMarginPct) + " % | Rabattquote: " + fmtPct1(m.discountPct) + " %",
-      "Rabatt-Erosion: -" + fmtEur(m.discountLoss) + "/Monat | Mietquote: " + fmtPct1(m.rentRatioPct) + " %",
+      "Rabatt-Erosion: " + fmtNegEur(m.discountLoss) + "/Monat | Mietquote: " + fmtPct1(m.rentRatioPct) + " %",
       "Kabinen-Hebel (+" + fmtNum2(m.targetUptUplift) + " Teile/Bon): " + fmtEur(m.uptEbitdaContribution, true) + "/Monat | EBITDA Ist: " + fmtEur(m.ebitdaCurrent, true),
       "Lass uns kurz unverbindlich auf die größten Flächen-Hebel schauen."
     ].join("\n");
@@ -276,8 +301,10 @@
   return {
     DEFAULT_STATE: DEFAULT_STATE,
     STORE_PRESETS: STORE_PRESETS,
+    sanitizeState: sanitizeState,
     computeMetrics: computeMetrics,
     fmtEur: fmtEur,
+    fmtNegEur: fmtNegEur,
     fmtPct1: fmtPct1,
     fmtNum2: fmtNum2,
     buildInsights: buildInsights,

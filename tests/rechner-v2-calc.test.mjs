@@ -90,3 +90,27 @@ test("Ampel insights trigger at discountPct >= 10, rentRatioPct > 12, singleItem
     assert.ok(!/\p{Extended_Pictographic}/u.test(str), "must not contain emojis");
   }
 });
+
+test("Regression (Important #2 & Input Coercion): zero discount/fixed costs never render -0 €, empty/null inputs fall back to DEFAULT_STATE, and sanitizeState clamps cleanly", () => {
+  assert.equal(core.fmtNegEur(0), core.fmtEur(0));
+  assert.ok(!core.fmtNegEur(0).startsWith("-"), `fmtNegEur(0) must not start with minus: ${core.fmtNegEur(0)}`);
+  assert.ok(core.fmtNegEur(7200).startsWith("-"), `fmtNegEur(7200) must start with minus: ${core.fmtNegEur(7200)}`);
+  assert.equal(core.fmtPct1(-0.001), "0,0");
+  assert.equal(core.fmtNum2(-0.0001), "0,00");
+
+  const mZero = core.computeMetrics({ ...core.DEFAULT_STATE, discountPct: 0, fixedCosts: 0 });
+  const mdZero = core.buildMarkdownReport(mZero);
+  const waZero = decodeURIComponent(core.buildWhatsAppUrl(mZero));
+  assert.ok(!mdZero.includes("-0 ") && !mdZero.includes("-0\u00A0"), `Markdown report contains -0: ${mdZero}`);
+  assert.ok(!waZero.includes("-0 ") && !waZero.includes("-0\u00A0"), `WhatsApp text contains -0: ${waZero}`);
+
+  const mEmpty = core.computeMetrics({ monthlyRevenue: "", currentUpt: null, avgPiecePrice: undefined });
+  assert.equal(mEmpty.monthlyRevenue, core.DEFAULT_STATE.monthlyRevenue);
+  assert.equal(mEmpty.currentUpt, core.DEFAULT_STATE.currentUpt);
+  assert.equal(mEmpty.avgPiecePrice, core.DEFAULT_STATE.avgPiecePrice);
+
+  const clamped = core.sanitizeState({ ...core.DEFAULT_STATE, monthlyRevenue: -500, discountPct: 150 });
+  assert.equal(clamped.monthlyRevenue, 1);
+  assert.equal(clamped.discountPct, 100);
+});
+

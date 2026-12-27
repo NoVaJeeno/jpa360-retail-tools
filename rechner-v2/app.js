@@ -36,10 +36,10 @@
     setBound("singleItemPctStr", Math.round(m.singleItemReceiptPct) + " %");
     setBound("grossBeforeEur", core.fmtEur(m.grossProfitBeforeDiscount));
     setBound("discountLossEur", core.fmtEur(m.discountLoss));
-    setBound("discountLossNegEur", "-" + core.fmtEur(m.discountLoss));
-    setBound("dailyDiscountLossNegEur", "-" + core.fmtEur(m.dailyDiscountLoss) + " / Tag");
+    setBound("discountLossNegEur", core.fmtNegEur(m.discountLoss));
+    setBound("dailyDiscountLossNegEur", core.fmtNegEur(m.dailyDiscountLoss) + " / Tag");
     setBound("grossAfterEur", core.fmtEur(m.grossProfitAfterDiscount));
-    setBound("fixedCostsNegEur", "-" + core.fmtEur(m.fixedCosts));
+    setBound("fixedCostsNegEur", core.fmtNegEur(m.fixedCosts));
     setBound("rentCostsEur", core.fmtEur(m.rentCosts));
     setBound("rentRatioStr", core.fmtPct1(m.rentRatioPct) + " %");
     setBound("ebitdaCurrentEur", core.fmtEur(m.ebitdaCurrent, true));
@@ -72,6 +72,24 @@
         el.classList.add(m.ebitdaCurrent < 0 ? "c-red" : (m.ebitdaCurrent === 0 ? "c-gold" : "c-green"));
       }
     });
+
+    const bonGross = document.getElementById("bonGrossAfter");
+    if (bonGross) {
+      bonGross.classList.toggle("r-neg", m.grossProfitAfterDiscount < 0);
+    }
+    const s4Gross = document.getElementById("s4GrossAfter");
+    if (s4Gross) {
+      s4Gross.classList.toggle("c-red", m.grossProfitAfterDiscount < 0);
+    }
+    const scGross = document.getElementById("scGrossAfter");
+    if (scGross) {
+      scGross.classList.toggle("c-red", m.grossProfitAfterDiscount < 0);
+      scGross.classList.toggle("c-gold", m.grossProfitAfterDiscount >= 0);
+    }
+    const barGrossAfterEl = document.getElementById("barGrossAfter");
+    if (barGrossAfterEl) {
+      barGrossAfterEl.style.background = m.grossProfitAfterDiscount < 0 ? "var(--red)" : "var(--amber)";
+    }
 
     const cockpitRentInline = document.getElementById("cockpitRentInline");
     if (cockpitRentInline) {
@@ -212,13 +230,23 @@
     }
   });
 
-  /* Blur stellt sicher, dass leere Zahlenfelder sauber zurueckgeschrieben werden */
+  /* Blur stellt sicher, dass leere oder ausserhalb der Grenzen liegende Zahlenfelder sauber geklemmt werden */
   document.addEventListener("focusout", function (ev) {
     const target = ev.target;
     if (target && target.hasAttribute("data-state")) {
+      Object.assign(storeState, core.sanitizeState(storeState));
       syncInputsFromState();
+      render("clamp", null);
     }
   });
+
+  /* Direkt zum Rechner Button sofort binden (blockiert nie auf window.load oder externe Fonts) */
+  const jumpBtn = document.getElementById("jumpToCockpitBtn");
+  if (jumpBtn) {
+    jumpBtn.addEventListener("click", function () {
+      window.JPA_STORE.scrollToCockpit();
+    });
+  }
 
   /* 1-Klick Store-Presets */
   document.querySelectorAll("[data-preset]").forEach(function (btn) {
@@ -346,13 +374,6 @@
       }
     }
 
-    const jumpBtn = document.getElementById("jumpToCockpitBtn");
-    if (jumpBtn) {
-      jumpBtn.addEventListener("click", function () {
-        window.JPA_STORE.scrollToCockpit();
-      });
-    }
-
     if (!window.gsap || !window.ScrollTrigger) return;
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
@@ -401,8 +422,8 @@
     const mm = gsap.matchMedia();
     mm.add(
       {
-        isDesktop: "(min-width: 1020px)",
-        isMobile: "(max-width: 1019px)"
+        isDesktop: "(min-width: 1080px)",
+        isMobile: "(max-width: 1079px)"
       },
       function (context) {
         const isDesktop = context.conditions.isDesktop;
@@ -437,8 +458,9 @@
         /* Sektion 1 -> Sektion 2 (Studio-Hell & Kran-Beladung +0,30 UPT) */
         gsap.to(rig, {
           xPercent: isDesktop ? 62 : 0,
-          scale: isDesktop ? 1.02 : 0.88,
-          opacity: isDesktop ? 1 : 0.22,
+          scale: isDesktop ? 1.0 : 0.86,
+          opacity: isDesktop ? 1 : 0.18,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secStudio",
@@ -452,6 +474,7 @@
           rotateX: 8,
           rotateY: -16,
           rotateZ: 1.5,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secStudio",
@@ -468,7 +491,7 @@
             {
               xPercent: isDesktop ? 74 : 0,
               y: 18,
-              opacity: isDesktop ? 1 : 0.35,
+              opacity: isDesktop ? 1 : 0.25,
               ease: "power2.out",
               scrollTrigger: {
                 trigger: "#secStudio",
@@ -489,6 +512,7 @@
           gsap.to(crane, {
             opacity: 0,
             y: -60,
+            immediateRender: false,
             ease: "none",
             scrollTrigger: {
               trigger: "#secLevers",
@@ -503,7 +527,8 @@
         gsap.to(rig, {
           xPercent: 0,
           scale: isDesktop ? 0.94 : 0.84,
-          opacity: isDesktop ? 0.96 : 0.2,
+          opacity: isDesktop ? 0.96 : 0.16,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secLevers",
@@ -517,6 +542,7 @@
           rotateX: 10,
           rotateY: 12,
           rotateZ: 0,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secLevers",
@@ -547,8 +573,9 @@
         /* Sektion 4: Nahtloser 90°-Schwenk in die echte Top-Down-Draufsicht & Ausrollen des Bons */
         gsap.to(rig, {
           xPercent: 0,
-          scale: isDesktop ? 1.04 : 0.9,
-          opacity: isDesktop ? 1 : 0.24,
+          scale: isDesktop ? 0.98 : 0.88,
+          opacity: isDesktop ? 1 : 0.18,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secTopdown",
@@ -562,6 +589,7 @@
           rotateX: 0,
           rotateY: 0,
           rotateZ: 0,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secTopdown",
@@ -573,7 +601,8 @@
 
         if (topdownTrack) {
           gsap.to(topdownTrack, {
-            opacity: isDesktop ? 1 : 0.3,
+            opacity: isDesktop ? 1 : 0.18,
+            immediateRender: false,
             ease: "none",
             scrollTrigger: {
               trigger: "#secTopdown",
@@ -584,6 +613,7 @@
           });
           gsap.to(topdownTrack, {
             opacity: 0,
+            immediateRender: false,
             ease: "none",
             scrollTrigger: {
               trigger: "#secSignature",
@@ -596,6 +626,7 @@
 
         gsap.to(win, {
           maxHeight: 545,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secTopdown",
@@ -608,7 +639,8 @@
         /* Sektion 5: Voll ausgerollter Bon sichtbar vor MARGE SCHLÄGT RABATT */
         gsap.to(rig, {
           opacity: 1,
-          scale: isDesktop ? 1.02 : 0.94,
+          scale: isDesktop ? 1.0 : 0.94,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#secSignature",
@@ -623,6 +655,7 @@
           opacity: 0,
           yPercent: -14,
           scale: 0.92,
+          immediateRender: false,
           ease: "none",
           scrollTrigger: {
             trigger: "#cockpit",
@@ -635,9 +668,12 @@
     );
   }
 
-  if (document.readyState === "complete") {
-    initScrollytelling();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollytelling);
   } else {
-    window.addEventListener("load", initScrollytelling);
+    initScrollytelling();
   }
+  window.addEventListener("load", function () {
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  });
 })();

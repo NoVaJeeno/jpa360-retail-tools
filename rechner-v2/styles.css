@@ -528,7 +528,6 @@ body {
   position: relative;
   margin-top: -100vh;
   margin-top: -100svh;
-  z-index: 10;
 }
 
 .story-sec {
@@ -704,7 +703,6 @@ body {
   min-height: 138vh;
   background: var(--bg-studio);
   color: var(--ink-dark);
-  z-index: 12;
   border-top: 1px solid rgba(9, 11, 16, 0.08);
   border-bottom: 1px solid rgba(9, 11, 16, 0.08);
 }
@@ -725,7 +723,7 @@ body {
   align-items: start;
 }
 
-@media (min-width: 1020px) {
+@media (min-width: 1080px) {
   .studio-grid {
     grid-template-columns: minmax(0, 470px) 1fr;
   }
@@ -864,7 +862,6 @@ body {
     radial-gradient(circle at 80% 22%, rgba(245, 158, 11, 0.1), transparent 46%),
     radial-gradient(circle at 20% 78%, rgba(34, 197, 94, 0.06), transparent 44%),
     var(--bg-dark);
-  z-index: 12;
 }
 
 .sec-levers .bg-mega-typo span {
@@ -960,7 +957,6 @@ body {
 .sec-topdown {
   min-height: 162vh;
   background: var(--bg-dark);
-  z-index: 12;
   padding: 96px clamp(16px, 4vw, 48px);
 }
 
@@ -1008,7 +1004,7 @@ body {
 
 @media (min-width: 1080px) {
   .topdown-grid {
-    grid-template-columns: minmax(0, 360px) 1fr minmax(0, 360px);
+    grid-template-columns: minmax(0, 326px) minmax(334px, 1fr) minmax(0, 326px);
   }
 }
 
@@ -1074,7 +1070,6 @@ body {
 .sec-signature {
   min-height: 116vh;
   background: var(--bg-dark);
-  z-index: 12;
 }
 
 .sec-signature .sec-photo-bg {

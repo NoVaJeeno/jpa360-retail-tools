@@ -88,7 +88,7 @@
               <div class="r-row"><span>MONATSUMSATZ</span><span class="num" data-bind="monthlyRevenueEur">60.000 €</span></div>
               <div class="r-row"><span>ROHERTRAG (<span class="num" data-bind="grossMarginPctStr">52,0 %</span>)</span><span class="num" data-bind="grossBeforeEur">31.200 €</span></div>
               <div class="r-row"><span>RABATT-EROSION (<span class="num" data-bind="discountPctStr">12,0 %</span>)</span><span class="num r-neg" data-bind="discountLossNegEur">-7.200 €</span></div>
-              <div class="r-row r-sep"><span>ROHERTRAG NACH RABATT</span><span class="num" data-bind="grossAfterEur">24.000 €</span></div>
+              <div class="r-row r-sep"><span>ROHERTRAG NACH RABATT</span><span class="num" id="bonGrossAfter" data-bind="grossAfterEur">24.000 €</span></div>
               <div class="r-row"><span>FIXKOSTEN GESAMT</span><span class="num" data-bind="fixedCostsNegEur">-24.000 €</span></div>
               <div class="r-row"><span>DAVON MIETE (<span class="num" data-bind="rentRatioStr">12,0 %</span>)</span><span class="num r-amb" data-bind="rentCostsEur">7.200 €</span></div>
               <div class="r-row r-total"><span>EBITDA IST</span><span class="num" id="bonEbitdaIst" data-bind="ebitdaCurrentEur">0 €</span></div>
@@ -323,7 +323,7 @@
             </div>
             <div class="bwa-line">
               <span>Rohertrag nach Rabatt</span>
-              <strong class="num" data-bind="grossAfterEur">24.000 €</strong>
+              <strong class="num" id="s4GrossAfter" data-bind="grossAfterEur">24.000 €</strong>
             </div>
             <div class="bwa-line">
               <span>EBITDA Ist (Monat)</span>
@@ -549,7 +549,7 @@
             <div>
               <div class="bar-item-head">
                 <span>Rohertrag nach Rabatt</span>
-                <strong class="num c-gold" data-bind="grossAfterEur">24.000 €</strong>
+                <strong class="num c-gold" id="scGrossAfter" data-bind="grossAfterEur">24.000 €</strong>
               </div>
               <div class="bar-track"><div class="bar-fill" id="barGrossAfter" style="background:var(--amber);"></div></div>
             </div>
