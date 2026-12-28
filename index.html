@@ -655,7 +655,7 @@ html,body{max-width:100%;overflow-x:clip}
   @keyframes jpaPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   @media(prefers-reduced-motion:reduce){.jpa-marquee-track,.jpa-promo-band::before,.jpa-live-dot{animation:none!important}.jpa-reveal{opacity:1!important;transform:none!important}}
 </style>
-<link rel="stylesheet" href="./assets/studio-scrolly.css?v=253" />
+<link rel="stylesheet" href="./assets/studio-scrolly.css?v=254" />
 </head>
 <body>
 <div id="jpaScrollBar" aria-hidden="true"></div>
@@ -698,9 +698,9 @@ html,body{max-width:100%;overflow-x:clip}
 <div id="top"></div>
 <section id="jpa-cinema-story" class="cinema-story" aria-label="JPA 360° Interaktive Scroll-Story">
   <div class="cinema-stage" id="jpa-cinema-stage">
-    <!-- CHAPTER 1: PURE WHITE STUDIO OPENING + FREIGESTELLTES FLAGSHIP-OBJEKT -->
+    <!-- CHAPTER 1: PURE WHITE STUDIO OPENING + 100% READABLE HEADLINE + LUXURY RACK -->
     <div class="cinema-layer cinema-s1" id="studio-act-hero">
-      <div class="cinema-s1-giant" aria-hidden="true">JEDER STEIN WIRD UMGEDREHT.</div>
+      <div class="cinema-s1-giant" aria-hidden="true"><span>JEDER STEIN</span><span>WIRD UMGEDREHT.</span></div>
       <div class="cinema-s1-kicker">JPA 360° RETAIL ADVISORY · HANDS-ON STORE OPERATIONS</div>
 
       <div class="cinema-s1-actor" id="heroHangtag">
@@ -747,9 +747,20 @@ html,body{max-width:100%;overflow-x:clip}
       </div>
     </div>
 
-    <!-- CHAPTER 2 -> 3: EXPANDING PITCH-BLACK CORRIDOR (clip-path 36% -> 0% FULL-BLEED!) -->
+    <!-- CHAPTER 2 -> 3: EXPANDING PITCH-BLACK CORRIDOR -> JEENO 3-PANEL STORE TRIPTYCH -->
     <div class="cinema-layer cinema-corridor-mask" id="studio-act-marmor">
-      <img class="cinema-marble-bg" src="./assets/flagship/marble-counter.webp" alt="" loading="lazy" width="1376" height="768" />
+      <div class="cinema-triptych" aria-hidden="true">
+        <div class="cinema-trip-panel cinema-trip-left">
+          <img src="./assets/flagship/jeeno-floor.webp" alt="" loading="lazy" width="308" height="939" />
+        </div>
+        <div class="cinema-trip-panel cinema-trip-panel--center">
+          <img src="./assets/flagship/marble-counter.webp" alt="" loading="lazy" width="1376" height="768" />
+        </div>
+        <div class="cinema-trip-panel cinema-trip-right">
+          <img src="./assets/flagship/jeeno-counter.webp" alt="" loading="lazy" width="307" height="988" />
+        </div>
+        <div class="cinema-triptych-grade"></div>
+      </div>
       <div class="cinema-spine-dashes" aria-hidden="true"></div>
 
       <!-- 90° Top-Down BWA-Bon Actor gliding through the corridor -->
@@ -765,8 +776,9 @@ html,body{max-width:100%;overflow-x:clip}
         </div>
       </div>
 
-      <!-- Chapter 3 Giant Centered Full-Bleed Headline -->
+      <!-- Chapter 3 Giant Centered Full-Bleed Headline over Jeeno Store Triptych -->
       <div class="cinema-s3-headline">
+        <div class="cinema-s3-kicker">DIREKT AUF DER FLÄCHE &amp; AM TRESEN</div>
         <h2 class="cinema-s3-h2">Marge schlägt <span>Rabatt.</span></h2>
         <div class="cinema-s3-sub">Dein berechneter 12-Monats-Hebel: <strong id="studioFinaleSpread">+270.696 €</strong> · 100 % anonym &amp; lokal</div>
       </div>
@@ -778,8 +790,7 @@ html,body{max-width:100%;overflow-x:clip}
         <img class="cinema-s4-graffiti-img" src="./assets/flagship/graffiti-19-jahre.webp" width="1040" height="490" alt="19+ Jahre Urban-Street Graffiti Tag" loading="lazy" />
       </div>
       <h2 class="cinema-s4-h2">Auf der <span>Fläche</span> · DACH-weit</h2>
-      <p class="cinema-s4-sub">Jeeno Paulo Aring — 14 Jahre Store Manager auf echter Fläche. Rechne jetzt unten deine Zahlen durch und lade deine 1-Seiten-PDF-Auswertung herunter.</p>
-      <a class="cinema-s4-cta" href="#rechner">Jetzt deine Zahlen berechnen ↓</a>
+      <p class="cinema-s4-sub">14 Jahre Store Manager auf echter Fläche — keine Folien-Theorie, keine Agentur-Floskeln.</p>
 
       <!-- Diagonal Flying Oversized Golden Hangtag -->
       <svg class="cinema-flyover-tag" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -791,9 +802,32 @@ html,body{max-width:100%;overflow-x:clip}
       </svg>
     </div>
 
+    <!-- CHAPTER 5: FOUNDER EDITORIAL SPLIT (QuickTime 00:12 DNA -> Seamless transition to #rechner) -->
+    <div class="cinema-layer cinema-s5">
+      <div class="cinema-s5-grid">
+        <div class="cinema-s5-portrait-card">
+          <img src="./assets/flagship/jeeno-portrait.webp" width="1008" height="563" alt="Jeeno Paulo Aring — Gründer JPA 360° Retail Advisory" loading="lazy" />
+          <div class="cinema-s5-portrait-bar">
+            <span class="cinema-s5-name">Jeeno Paulo Aring</span>
+            <span class="cinema-s5-role">19+ Jahre Retail · 14 J. Store Manager</span>
+          </div>
+        </div>
+
+        <div class="cinema-s5-quote-col">
+          <div class="cinema-s5-kicker">05 · HANDS-ON VERSPRECHEN AUF AUGENHÖHE</div>
+          <h2 class="cinema-s5-quote">„Kein PowerPoint-Theoretiker. Kein Abo-Verkäufer. Ich stehe mit deinem Team <span>direkt zwischen Fläche, Kabine und Kasse</span> — bis die Marge stimmt.“</h2>
+          <p class="cinema-s5-body">Rechne jetzt unten anonym in 60 Sekunden deine echten Zahlen für Rabatt, Mietquote und Kabinen-UPT durch — inklusive kostenloser 1-Seiten-PDF-Auswertung per E-Mail.</p>
+          <div class="cinema-s5-ctas">
+            <a class="cinema-s5-btn-dark" href="#rechner">Jetzt deine Zahlen berechnen ↓</a>
+            <a class="cinema-s5-btn-outline" href="https://wa.me/491708957669?text=Hallo%20Jeeno%2C%20hier%20sind%202%20Fotos%20%28Schaufenster%20%2B%20Blick%20zur%20Kabine%29%20f%C3%BCr%20deine%20ehrliche%202-Minuten-Sprachnachricht%20aus%20Store-Manager-Sicht." target="_blank" rel="noopener noreferrer">2-Fotos-Check per WhatsApp (0 €) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Minimalist Story HUD -->
     <div class="cinema-hud">
-      <div class="cinema-hud-chapters"><b id="cinemaHudStep">01 / 04 · FLÄCHE</b> · SCROLLEN</div>
+      <div class="cinema-hud-chapters"><b id="cinemaHudStep">01 / 05 · JEDER STEIN</b> · SCROLLEN</div>
       <a class="cinema-hud-skip" href="#rechner">Direkt zum Rechner ↓</a>
     </div>
   </div>
@@ -2047,8 +2081,8 @@ html,body{max-width:100%;overflow-x:clip}
 <script defer src="./assets/vendor/gsap.min.js"></script>
 <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="./assets/vendor/three.min.js"></script>
-<script defer src="./assets/studio-scrolly.js?v=253"></script>
-<script defer src="./astro-bot.js?v=253"></script>
+<script defer src="./assets/studio-scrolly.js?v=254"></script>
+<script defer src="./astro-bot.js?v=254"></script>
 <section id="jpa360-antwortkern" aria-label="Kennzahlen-Rechner und Flächen-Check für den Einzelhandel">
   <h2>Kennzahlen-Rechner &amp; Flächen-Check für Modehäuser in Paderborn &amp; OWL</h2>
   <p>

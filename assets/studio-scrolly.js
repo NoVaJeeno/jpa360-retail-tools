@@ -73,7 +73,7 @@
     syncStudioPreviews();
   }
 
-  /* 4-Chapter Cinema Sticky Timeline (100% native scroll + GPU GSAP ScrollTrigger) */
+  /* 5-Chapter Cinema Sticky Timeline (100% native scroll + GPU GSAP ScrollTrigger) */
   function initCinemaTimeline() {
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
       anchor.addEventListener("click", function (ev) {
@@ -108,50 +108,66 @@
         onUpdate: function (self) {
           if (!hudChapter) return;
           const p = self.progress;
-          if (p < 0.25) hudChapter.textContent = "01 / 04 · FLÄCHE";
-          else if (p < 0.56) hudChapter.textContent = "02 / 04 · 90° BWA-SPLIT";
-          else if (p < 0.80) hudChapter.textContent = "03 / 04 · MARGE SCHLÄGT RABATT";
-          else hudChapter.textContent = "04 / 04 · 19+ JAHRE DACH";
+          if (p < 0.23) hudChapter.textContent = "01 / 05 · JEDER STEIN";
+          else if (p < 0.44) hudChapter.textContent = "02 / 05 · 90° BWA-SPLIT";
+          else if (p < 0.67) hudChapter.textContent = "03 / 05 · LIVE AUF DER FLÄCHE";
+          else if (p < 0.84) hudChapter.textContent = "04 / 05 · 19+ JAHRE PRAXIS";
+          else hudChapter.textContent = "05 / 05 · JEENO PAULO ARING";
         }
       }
     });
 
-    /* --- CHAPTER 1 (0.00 -> 0.26): Pure White Opening + Horizon Rise --- */
-    tl.fromTo(".cinema-s1-giant", { xPercent: -55, yPercent: -50 }, { xPercent: -45, yPercent: -50, duration: 0.26 }, 0)
-      .fromTo(".cinema-s1-actor", { scale: 0.96, y: 0 }, { scale: 1.07, y: -22, duration: 0.20 }, 0)
-      .fromTo(".cinema-horizon", { yPercent: 100 }, { yPercent: 0, duration: 0.14 }, 0.08)
-      .to(".cinema-s1", { opacity: 0, duration: 0.08 }, 0.22)
-      .to(".cinema-horizon", { yPercent: 100, duration: 0.08 }, 0.22);
+    /* --- CHAPTER 1 (0.00 -> 0.24): 100% Legible "JEDER STEIN WIRD UMGEDREHT." -> Glides behind Rack --- */
+    // Starts 100% unobstructed above the brass bar so every single letter is readable, then glides behind the rack on scroll!
+    tl.fromTo(
+      ".cinema-s1-giant",
+      { xPercent: -50, yPercent: -50, y: 0, scale: 1.0, color: "rgba(9, 11, 16, 0.86)" },
+      { xPercent: -50, yPercent: -50, y: 145, scale: 1.08, color: "rgba(9, 11, 16, 0.16)", duration: 0.18 },
+      0.03
+    )
+      .fromTo(".cinema-s1-actor", { scale: 0.98, y: 0 }, { scale: 1.05, y: -26, duration: 0.18 }, 0.02)
+      .fromTo(".cinema-horizon", { yPercent: 100 }, { yPercent: 0, duration: 0.10 }, 0.09)
+      .to(".cinema-s1", { opacity: 0, duration: 0.05 }, 0.20)
+      .to(".cinema-horizon", { yPercent: 100, duration: 0.05 }, 0.20);
 
-    /* --- CHAPTER 2 (0.24 -> 0.55): Signature 90° Top-Down Pitch-Black Corridor --- */
+    /* --- CHAPTER 2 (0.21 -> 0.44): Signature 90° Top-Down Pitch-Black Corridor --- */
     tl.set(".cinema-corridor-mask", { clipPath: corridorStartClip }, 0)
-      .fromTo(".cinema-s2-sides", { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.24)
-      .fromTo(".cinema-corridor-mask", { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.24)
-      .fromTo(".cinema-bon-actor", { y: -90, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.16 }, 0.26)
-      .to(".cinema-bon-actor", { y: 42, duration: 0.16 }, 0.42);
+      .fromTo(".cinema-s2-sides", { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.21)
+      .fromTo(".cinema-corridor-mask", { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.21)
+      .fromTo(".cinema-bon-actor", { y: -85, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.12 }, 0.23)
+      .to(".cinema-bon-actor", { y: 38, duration: 0.10 }, 0.35);
 
-    /* --- CHAPTER 3 (0.55 -> 0.80): Magic Clip-Path Expansion to 100% Full-Bleed Dark --- */
-    tl.to(".cinema-corridor-mask", { clipPath: "inset(0 0% 0 0%)", duration: 0.14, ease: "power2.inOut" }, 0.54)
-      .to(".cinema-s2-sides", { opacity: 0, duration: 0.08 }, 0.54)
-      .to(".cinema-marble-bg", { opacity: 0.42, scale: 1.06, duration: 0.20 }, 0.56)
-      .to(".cinema-bon-actor", { y: -150, scale: 0.84, opacity: 0.15, duration: 0.16 }, 0.56)
-      .fromTo(".cinema-s3-headline", { opacity: 0, scale: 0.92, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.14 }, 0.60)
-      .to(".cinema-s3-headline", { opacity: 0, y: -24, duration: 0.08 }, 0.76);
+    /* --- CHAPTER 3 (0.44 -> 0.67): Clip-Path Expansion into Jeeno 3-Panel Store Triptych --- */
+    tl.to(".cinema-corridor-mask", { clipPath: "inset(0 0% 0 0%)", duration: 0.10, ease: "power2.inOut" }, 0.44)
+      .to(".cinema-s2-sides", { opacity: 0, duration: 0.05 }, 0.44)
+      .to(".cinema-spine-dashes", { opacity: 0, duration: 0.06 }, 0.45)
+      .to(".cinema-bon-actor", { y: -165, scale: 0.80, opacity: 0, duration: 0.07 }, 0.44)
+      .to(".cinema-triptych", { opacity: 1, duration: 0.10 }, 0.46)
+      .fromTo(".cinema-trip-left img", { yPercent: 3, scale: 1.05 }, { yPercent: -3, scale: 1.0, duration: 0.20 }, 0.46)
+      .fromTo(".cinema-trip-right img", { yPercent: -3, scale: 1.05 }, { yPercent: 3, scale: 1.0, duration: 0.20 }, 0.46)
+      .fromTo(".cinema-s3-headline", { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.08 }, 0.49)
+      .to(".cinema-s3-headline", { opacity: 0, y: -22, duration: 0.05 }, 0.63);
 
-    /* --- CHAPTER 4 (0.78 -> 1.00): Crisp White Cut + Live Graffiti Tag Spray-Wipe + Hangtag Flyover --- */
-    tl.fromTo(".cinema-s4", { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.78)
+    /* --- CHAPTER 4 (0.65 -> 0.84): Crisp White Cut + 19+ JAHRE Graffiti Spray-Wipe + Flyover --- */
+    tl.fromTo(".cinema-s4", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.65)
       .fromTo(
         ".cinema-s4-graffiti-wrap",
         { clipPath: "inset(0 100% 0 0)", scale: 0.94 },
-        { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 0.12, ease: "power2.out" },
-        0.79
+        { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 0.10, ease: "power2.out" },
+        0.66
       )
       .fromTo(
         ".cinema-flyover-tag",
         { x: "78vw", y: "-42vh", rotation: -26, scale: 0.86 },
-        { x: "-78vw", y: "40vh", rotation: -12, scale: 1.08, duration: 0.21 },
-        0.80
-      );
+        { x: "-78vw", y: "40vh", rotation: -12, scale: 1.08, duration: 0.17 },
+        0.67
+      )
+      .to(".cinema-s4", { opacity: 0, duration: 0.05 }, 0.82);
+
+    /* --- CHAPTER 5 (0.83 -> 1.00): Founder Editorial Split (QuickTime 00:12 DNA!) --- */
+    tl.fromTo(".cinema-s5", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.83)
+      .fromTo(".cinema-s5-portrait-card", { y: 32, scale: 0.96 }, { y: 0, scale: 1, duration: 0.10, ease: "power2.out" }, 0.84)
+      .fromTo(".cinema-s5-quote-col", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.10, ease: "power2.out" }, 0.85);
   }
 
   function boot() {

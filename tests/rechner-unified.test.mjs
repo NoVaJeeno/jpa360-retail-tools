@@ -46,12 +46,15 @@ test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60f
     "html{scroll-behavior:auto}",
     "./assets/flagship/luxury-rack-cutout.webp",
     "./assets/flagship/graffiti-19-jahre.webp",
-    "./assets/studio-scrolly.css?v=253",
+    "./assets/flagship/jeeno-floor.webp",
+    "./assets/flagship/jeeno-counter.webp",
+    "./assets/flagship/jeeno-portrait.webp",
+    "./assets/studio-scrolly.css?v=254",
     "./assets/vendor/gsap.min.js",
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
-    "./assets/studio-scrolly.js?v=253",
-    "./astro-bot.js?v=253"
+    "./assets/studio-scrolly.js?v=254",
+    "./astro-bot.js?v=254"
   ]) {
     assert.ok(html.includes(required), `index.html missing Cinema Story asset: ${required}`);
   }
@@ -59,6 +62,9 @@ test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60f
   for (const file of [
     "assets/flagship/luxury-rack-cutout.webp",
     "assets/flagship/graffiti-19-jahre.webp",
+    "assets/flagship/jeeno-floor.webp",
+    "assets/flagship/jeeno-counter.webp",
+    "assets/flagship/jeeno-portrait.webp",
     "assets/studio-scrolly.css",
     "assets/studio-scrolly.js",
     "assets/vendor/gsap.min.js",
