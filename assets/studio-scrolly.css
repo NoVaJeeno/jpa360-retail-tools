@@ -1,0 +1,495 @@
+/* ==========================================================================
+   JPA 360° Studio Scrollytelling Layer (Nero Marquina -> Studio-Hell -> Marmor)
+   Modular overlay for index.html — preserves 100% of R1/R2/R3 + Autopsie + Lead Modal
+   ========================================================================== */
+.studio-walk {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: #090B10;
+  color: #F8FAFC;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-walk * {
+  box-sizing: border-box;
+}
+
+.studio-act {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 8vw, 96px) 24px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.studio-act--dark {
+  background: #090B10;
+  color: #F8FAFC;
+}
+
+.studio-act--light {
+  background: #F4F4F5;
+  color: #090B10;
+  border-bottom-color: rgba(9, 11, 16, 0.1);
+}
+
+.studio-act--marble {
+  background: #090B10;
+  color: #F8FAFC;
+}
+
+/* Full-bleed photographic backdrop with subtle parallax */
+.studio-bg-media {
+  position: absolute;
+  inset: -6% 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.studio-bg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  will-change: transform;
+}
+
+.studio-act--dark .studio-bg-media img {
+  opacity: 0.34;
+  filter: contrast(1.08) saturate(0.9);
+}
+
+.studio-act--light .studio-bg-media img {
+  opacity: 0.16;
+  filter: contrast(1.04) brightness(1.12);
+}
+
+.studio-act--marble .studio-bg-media img {
+  opacity: 0.36;
+  filter: contrast(1.12) saturate(0.85);
+}
+
+.studio-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.studio-act--dark .studio-bg-scrim {
+  background:
+    radial-gradient(85% 75% at 18% 20%, rgba(245, 158, 11, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0.86) 65%, #090B10 100%);
+}
+
+.studio-act--light .studio-bg-scrim {
+  background:
+    radial-gradient(70% 70% at 80% 25%, rgba(245, 158, 11, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(244, 244, 245, 0.82) 0%, rgba(244, 244, 245, 0.92) 100%);
+}
+
+.studio-act--marble .studio-bg-scrim {
+  background:
+    radial-gradient(75% 70% at 50% 40%, rgba(245, 158, 11, 0.12), transparent 62%),
+    linear-gradient(180deg, #090B10 0%, rgba(9, 11, 16, 0.78) 35%, rgba(9, 11, 16, 0.92) 85%, #F7F5F0 100%);
+}
+
+/* Giant Background Typography behind central objects */
+.studio-giant-type {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 96%;
+  text-align: center;
+  font-weight: 900;
+  font-size: clamp(46px, 10.5vw, 154px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  white-space: normal;
+  will-change: transform, opacity;
+}
+
+.studio-act--dark .studio-giant-type {
+  color: rgba(255, 255, 255, 0.055);
+}
+
+.studio-act--light .studio-giant-type {
+  color: rgba(9, 11, 16, 0.055);
+}
+
+.studio-act--marble .studio-giant-type {
+  color: rgba(245, 158, 11, 0.11);
+}
+
+.studio-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+
+.studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.studio-act--dark .studio-kicker,
+.studio-act--marble .studio-kicker {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #FACC15;
+}
+
+.studio-act--light .studio-kicker {
+  background: rgba(9, 11, 16, 0.07);
+  border: 1px solid rgba(9, 11, 16, 0.16);
+  color: #9A7228;
+}
+
+.studio-h1,
+.studio-h2 {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 0 0 18px;
+}
+
+.studio-h1 {
+  font-size: clamp(34px, 5.2vw, 62px);
+  color: #F8FAFC;
+}
+
+.studio-h1 em {
+  font-style: normal;
+  color: #FACC15;
+}
+
+.studio-h2 {
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+.studio-act--dark .studio-h2,
+.studio-act--marble .studio-h2 {
+  color: #F8FAFC;
+}
+
+.studio-act--light .studio-h2 {
+  color: #090B10;
+}
+
+.studio-lead {
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.62;
+  margin: 0 0 24px;
+  max-width: 620px;
+}
+
+.studio-act--dark .studio-lead,
+.studio-act--marble .studio-lead {
+  color: #CBD5E1;
+}
+
+.studio-act--light .studio-lead {
+  color: #3F3F46;
+}
+
+.studio-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.studio-pillar {
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #E2E8F0;
+}
+
+.studio-pillar strong {
+  display: block;
+  color: #FACC15;
+  margin-bottom: 3px;
+  font-size: 12.5px;
+}
+
+.studio-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.studio-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F59E0B, #FACC15);
+  color: #090B10;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.studio-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(245, 158, 11, 0.42);
+}
+
+.studio-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F8FAFC;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.studio-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.studio-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #94A3B8;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.studio-trust b {
+  color: #F8FAFC;
+}
+
+/* Studio-Light Scanner Card (Act 2 - Kabine) */
+.studio-scanner-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(9, 11, 16, 0.12);
+  box-shadow: 0 28px 60px rgba(9, 11, 16, 0.12);
+}
+
+.studio-scanner-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.studio-scanner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.studio-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F59E0B, #FACC15, #F59E0B, transparent);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+  pointer-events: none;
+}
+
+.studio-scanner-body {
+  padding: 20px 22px;
+}
+
+.studio-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.studio-kpi-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F4F4F5;
+  border: 1px solid rgba(9, 11, 16, 0.08);
+}
+
+.studio-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #52525B;
+  margin-bottom: 4px;
+}
+
+.studio-kpi-val {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #090B10;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-kpi-val.pos {
+  color: #15803D;
+}
+
+.studio-kpi-val.neg {
+  color: #DC2626;
+}
+
+/* Top-Down Marble BWA Receipt (Act 3) */
+.studio-receipt-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.studio-receipt {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #161922 0%, #111318 100%);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
+  padding: 22px 22px 20px;
+  color: #F8FAFC;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.studio-receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FACC15;
+}
+
+.studio-receipt-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13.5px;
+}
+
+.studio-receipt-line span:first-child {
+  color: #94A3B8;
+}
+
+.studio-receipt-line strong {
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+.studio-receipt-line strong.neg {
+  color: #EF4444;
+}
+
+.studio-receipt-line strong.pos {
+  color: #22C55E;
+}
+
+.studio-receipt-line strong.gold {
+  color: #FACC15;
+}
+
+.studio-receipt-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(245, 158, 11, 0.38);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-receipt-foot-label {
+  font-size: 11.5px;
+  color: #CBD5E1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.studio-receipt-foot-val {
+  font-size: 20px;
+  font-weight: 900;
+  color: #FACC15;
+}
+
+@media (max-width: 900px) {
+  .studio-inner {
+    grid-template-columns: 1fr;
+  }
+  .studio-pillars {
+    grid-template-columns: 1fr;
+  }
+  .studio-act {
+    min-height: auto;
+    padding: 48px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-bg-media img,
+  .studio-giant-type,
+  .studio-receipt {
+    transform: none !important;
+  }
+}
