@@ -26,7 +26,7 @@
     return new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
   }
 
-  /* Live-Sync Studio Masterpiece readouts with real R1 / R2 / R3 inputs */
+  /* Live-Sync Cinema Story readouts with real R1 / R2 / R3 inputs */
   function syncStudioPreviews() {
     const ums = readNum("nUmsatz", 100000);
     const rab = readNum("nRabatt", 10);
@@ -73,9 +73,8 @@
     syncStudioPreviews();
   }
 
-  /* Pure Native Hardware Momentum Scroll + GPU-only GSAP ScrollTrigger (0% scroll hijacking, 0% lag) */
-  function initScrollChoreography() {
-    // Smooth anchor jumps without fighting native scroll
+  /* 4-Chapter Cinema Sticky Timeline (100% native scroll + GPU GSAP ScrollTrigger) */
+  function initCinemaTimeline() {
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
       anchor.addEventListener("click", function (ev) {
         const href = anchor.getAttribute("href");
@@ -88,79 +87,70 @@
       });
     });
 
-    if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
-    window.gsap.registerPlugin(window.ScrollTrigger);
+    const storyEl = document.getElementById("jpa-cinema-story");
+    if (!storyEl || reducedMotion || !window.gsap || !window.ScrollTrigger) return;
+
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
     window.ScrollTrigger.config({ ignoreMobileResize: true });
 
-    const isDesktop = window.innerWidth >= 960;
+    const isMobile = window.innerWidth <= 820;
+    const corridorStartClip = isMobile ? "inset(0 18% 0 18%)" : "inset(0 36% 0 36%)";
+    const hudChapter = document.getElementById("cinemaHudStep");
 
-    // Beat 1: Subtle GPU horizontal glide of giant background typography behind focal object
-    const giantBg = document.querySelector(".qt-giant-bg");
-    if (giantBg) {
-      window.gsap.fromTo(
-        giantBg,
-        { xPercent: -4 },
-        {
-          xPercent: 4,
-          ease: "none",
-          force3D: true,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#studio-act-hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.4
-          }
+    const tl = gsap.timeline({
+      defaults: { ease: "none", force3D: true },
+      scrollTrigger: {
+        trigger: storyEl,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.35,
+        onUpdate: function (self) {
+          if (!hudChapter) return;
+          const p = self.progress;
+          if (p < 0.25) hudChapter.textContent = "01 / 04 · FLÄCHE";
+          else if (p < 0.56) hudChapter.textContent = "02 / 04 · 90° BWA-SPLIT";
+          else if (p < 0.80) hudChapter.textContent = "03 / 04 · MARGE SCHLÄGT RABATT";
+          else hudChapter.textContent = "04 / 04 · 19+ JAHRE DACH";
         }
-      );
-    }
+      }
+    });
 
-    // Beat 3: Signature 90° Top-Down BWA-Bon gliding smoothly down the pitch-black center spine
-    const bon = document.querySelector(".qt-topdown-bon");
-    if (bon && isDesktop) {
-      window.gsap.fromTo(
-        bon,
-        { y: -32 },
-        {
-          y: 32,
-          ease: "none",
-          force3D: true,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#studio-act-kabine",
-            start: "top 80%",
-            end: "bottom 20%",
-            scrub: 0.45
-          }
-        }
-      );
-    }
+    /* --- CHAPTER 1 (0.00 -> 0.26): Pure White Opening + Horizon Rise --- */
+    tl.fromTo(".cinema-s1-giant", { xPercent: -6 }, { xPercent: 6, duration: 0.26 }, 0)
+      .fromTo(".cinema-s1-actor", { scale: 0.96, y: 0 }, { scale: 1.07, y: -22, duration: 0.20 }, 0)
+      .fromTo(".cinema-horizon", { yPercent: 100 }, { yPercent: 0, duration: 0.14 }, 0.08)
+      .to(".cinema-s1", { opacity: 0, duration: 0.08 }, 0.22)
+      .to(".cinema-horizon", { yPercent: 100, duration: 0.08 }, 0.22);
 
-    // Beat 4: Finale image subtle zoom on scroll
-    const finaleImg = document.querySelector(".qt-finale-bg img");
-    if (finaleImg) {
-      window.gsap.fromTo(
-        finaleImg,
-        { scale: 1.0 },
-        {
-          scale: 1.08,
-          ease: "none",
-          force3D: true,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: "#studio-act-marmor",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5
-          }
-        }
+    /* --- CHAPTER 2 (0.24 -> 0.55): Signature 90° Top-Down Pitch-Black Corridor --- */
+    tl.set(".cinema-corridor-mask", { clipPath: corridorStartClip }, 0)
+      .fromTo(".cinema-s2-sides", { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.24)
+      .fromTo(".cinema-corridor-mask", { opacity: 0 }, { opacity: 1, duration: 0.09 }, 0.24)
+      .fromTo(".cinema-bon-actor", { y: -90, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.16 }, 0.26)
+      .to(".cinema-bon-actor", { y: 42, duration: 0.16 }, 0.42);
+
+    /* --- CHAPTER 3 (0.55 -> 0.80): Magic Clip-Path Expansion to 100% Full-Bleed Dark --- */
+    tl.to(".cinema-corridor-mask", { clipPath: "inset(0 0% 0 0%)", duration: 0.14, ease: "power2.inOut" }, 0.54)
+      .to(".cinema-s2-sides", { opacity: 0, duration: 0.08 }, 0.54)
+      .to(".cinema-marble-bg", { opacity: 0.42, scale: 1.06, duration: 0.20 }, 0.56)
+      .to(".cinema-bon-actor", { y: -150, scale: 0.84, opacity: 0.15, duration: 0.16 }, 0.56)
+      .fromTo(".cinema-s3-headline", { opacity: 0, scale: 0.92, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.14 }, 0.60)
+      .to(".cinema-s3-headline", { opacity: 0, y: -24, duration: 0.08 }, 0.76);
+
+    /* --- CHAPTER 4 (0.78 -> 1.00): Crisp White Cut + Diagonal Golden Hangtag Flyover --- */
+    tl.fromTo(".cinema-s4", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.78)
+      .fromTo(
+        ".cinema-flyover-tag",
+        { x: "75vw", y: "-38vh", rotation: -26, scale: 0.9 },
+        { x: "-75vw", y: "36vh", rotation: -12, scale: 1.15, duration: 0.22 },
+        0.79
       );
-    }
   }
 
   function boot() {
     bindSyncInputs();
-    initScrollChoreography();
+    initCinemaTimeline();
   }
 
   if (document.readyState === "loading") {

@@ -36,23 +36,22 @@ test("Unified index.html preserves all 3 calculators, Autopsie, and PDF-Email-CR
   }
 });
 
-test("Unified index.html integrates 4-Beat QuickTime Visual Masterpiece and native 60fps scroll (no Lenis conflict)", () => {
+test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60fps scroll (no Lenis conflict)", () => {
   const html = read("index.html");
   for (const required of [
-    'id="studio-act-hero"',
-    'id="studio-act-kabine"',
-    'id="studio-act-marmor"',
-    'class="qt-corridor-spine"',
-    'class="qt-topdown-bon"',
+    'id="jpa-cinema-story"',
+    'id="jpa-cinema-stage"',
+    'class="cinema-layer cinema-corridor-mask"',
+    'class="cinema-flyover-tag"',
     "html{scroll-behavior:auto}",
-    "./assets/studio-scrolly.css?v=251",
+    "./assets/studio-scrolly.css?v=252",
     "./assets/vendor/gsap.min.js",
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
-    "./assets/studio-scrolly.js?v=251",
-    "./astro-bot.js?v=251"
+    "./assets/studio-scrolly.js?v=252",
+    "./astro-bot.js?v=252"
   ]) {
-    assert.ok(html.includes(required), `index.html missing Studio Scrollytelling asset: ${required}`);
+    assert.ok(html.includes(required), `index.html missing Cinema Story asset: ${required}`);
   }
   assert.ok(!html.includes("lenis.min.js"), "index.html must NOT load lenis.min.js to prevent mobile/desktop scroll hang");
   for (const file of [
