@@ -117,7 +117,7 @@
     });
 
     /* --- CHAPTER 1 (0.00 -> 0.26): Pure White Opening + Horizon Rise --- */
-    tl.fromTo(".cinema-s1-giant", { xPercent: -6 }, { xPercent: 6, duration: 0.26 }, 0)
+    tl.fromTo(".cinema-s1-giant", { xPercent: -55, yPercent: -50 }, { xPercent: -45, yPercent: -50, duration: 0.26 }, 0)
       .fromTo(".cinema-s1-actor", { scale: 0.96, y: 0 }, { scale: 1.07, y: -22, duration: 0.20 }, 0)
       .fromTo(".cinema-horizon", { yPercent: 100 }, { yPercent: 0, duration: 0.14 }, 0.08)
       .to(".cinema-s1", { opacity: 0, duration: 0.08 }, 0.22)
@@ -138,13 +138,19 @@
       .fromTo(".cinema-s3-headline", { opacity: 0, scale: 0.92, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.14 }, 0.60)
       .to(".cinema-s3-headline", { opacity: 0, y: -24, duration: 0.08 }, 0.76);
 
-    /* --- CHAPTER 4 (0.78 -> 1.00): Crisp White Cut + Diagonal Golden Hangtag Flyover --- */
-    tl.fromTo(".cinema-s4", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.78)
+    /* --- CHAPTER 4 (0.78 -> 1.00): Crisp White Cut + Live Graffiti Tag Spray-Wipe + Hangtag Flyover --- */
+    tl.fromTo(".cinema-s4", { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.78)
+      .fromTo(
+        ".cinema-s4-graffiti-wrap",
+        { clipPath: "inset(0 100% 0 0)", scale: 0.94 },
+        { clipPath: "inset(0 0% 0 0)", scale: 1, duration: 0.12, ease: "power2.out" },
+        0.79
+      )
       .fromTo(
         ".cinema-flyover-tag",
-        { x: "75vw", y: "-38vh", rotation: -26, scale: 0.9 },
-        { x: "-75vw", y: "36vh", rotation: -12, scale: 1.15, duration: 0.22 },
-        0.79
+        { x: "78vw", y: "-42vh", rotation: -26, scale: 0.86 },
+        { x: "-78vw", y: "40vh", rotation: -12, scale: 1.08, duration: 0.21 },
+        0.80
       );
   }
 

@@ -82,19 +82,67 @@
 .cinema-s1-actor {
   position: relative;
   z-index: 3;
-  width: min(520px, 84vw);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-top: -2vh;
+  margin-top: -1vh;
 }
 
-.cinema-s1-svg {
-  width: 100%;
-  height: auto;
+.cinema-rack-stage {
+  position: relative;
+  height: min(50vh, 430px);
+  aspect-ratio: 920 / 997;
+  max-width: 82vw;
   display: block;
-  filter: drop-shadow(0 28px 36px rgba(9, 11, 16, 0.14));
+}
+
+.cinema-rack-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 22px 32px rgba(9, 11, 16, 0.13));
+}
+
+/* Precision gold-foil embossing centered inside the physical matte-black hangtag */
+.cinema-rack-tag-overlay {
+  position: absolute;
+  left: 39.9%;
+  top: 17.8%;
+  width: 14.5%;
+  height: 20.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  padding: 2px;
+}
+
+.cinema-tag-brand {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(5.5px, 0.5vw, 7.5px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #E5C158;
+  text-transform: uppercase;
+}
+
+.cinema-tag-main {
+  font-size: clamp(7.5px, 0.76vw, 11px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #F8FAFC;
+  line-height: 1.05;
+}
+
+.cinema-tag-upt {
+  font-size: clamp(5.5px, 0.54vw, 8px);
+  font-weight: 800;
+  color: #4ADE80;
 }
 
 .cinema-s1-caption {
@@ -380,17 +428,31 @@
   opacity: 0;
 }
 
+.cinema-s4-graffiti-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 88vw);
+  margin: 0 auto 6px;
+  will-change: clip-path, transform;
+}
+
+.cinema-s4-graffiti-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .cinema-s4-h2 {
   position: relative;
   z-index: 2;
   font-weight: 900;
-  font-size: clamp(34px, 6.8vw, 96px);
-  line-height: 0.94;
-  letter-spacing: -0.04em;
+  font-size: clamp(22px, 3.6vw, 46px);
+  line-height: 1.04;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #090B10;
   max-width: 980px;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
 }
 
 .cinema-s4-h2 span {

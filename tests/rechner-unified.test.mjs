@@ -44,17 +44,21 @@ test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60f
     'class="cinema-layer cinema-corridor-mask"',
     'class="cinema-flyover-tag"',
     "html{scroll-behavior:auto}",
-    "./assets/studio-scrolly.css?v=252",
+    "./assets/flagship/luxury-rack-cutout.webp",
+    "./assets/flagship/graffiti-19-jahre.webp",
+    "./assets/studio-scrolly.css?v=253",
     "./assets/vendor/gsap.min.js",
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
-    "./assets/studio-scrolly.js?v=252",
-    "./astro-bot.js?v=252"
+    "./assets/studio-scrolly.js?v=253",
+    "./astro-bot.js?v=253"
   ]) {
     assert.ok(html.includes(required), `index.html missing Cinema Story asset: ${required}`);
   }
   assert.ok(!html.includes("lenis.min.js"), "index.html must NOT load lenis.min.js to prevent mobile/desktop scroll hang");
   for (const file of [
+    "assets/flagship/luxury-rack-cutout.webp",
+    "assets/flagship/graffiti-19-jahre.webp",
     "assets/studio-scrolly.css",
     "assets/studio-scrolly.js",
     "assets/vendor/gsap.min.js",

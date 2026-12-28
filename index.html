@@ -655,7 +655,7 @@ html,body{max-width:100%;overflow-x:clip}
   @keyframes jpaPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   @media(prefers-reduced-motion:reduce){.jpa-marquee-track,.jpa-promo-band::before,.jpa-live-dot{animation:none!important}.jpa-reveal{opacity:1!important;transform:none!important}}
 </style>
-<link rel="stylesheet" href="./assets/studio-scrolly.css?v=252" />
+<link rel="stylesheet" href="./assets/studio-scrolly.css?v=253" />
 </head>
 <body>
 <div id="jpaScrollBar" aria-hidden="true"></div>
@@ -704,38 +704,15 @@ html,body{max-width:100%;overflow-x:clip}
       <div class="cinema-s1-kicker">JPA 360° RETAIL ADVISORY · HANDS-ON STORE OPERATIONS</div>
 
       <div class="cinema-s1-actor" id="heroHangtag">
-        <!-- Freigestelltes architektonisches Retail-Objekt: Messing-Kleiderständer + Goldenes Live-Hangtag -->
-        <svg class="cinema-s1-svg" viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Studio Floor Shadow -->
-          <ellipse cx="320" cy="296" rx="220" ry="12" fill="rgba(9,11,16,0.09)"/>
-          <!-- Architectural Matte-Black & Brass Garment Rack Frame -->
-          <rect x="96" y="42" width="448" height="10" rx="5" fill="#090B10"/>
-          <rect x="96" y="44" width="448" height="3" rx="1.5" fill="#F59E0B"/>
-          <rect x="112" y="52" width="10" height="236" rx="5" fill="#090B10"/>
-          <rect x="518" y="52" width="10" height="236" rx="5" fill="#090B10"/>
-          <rect x="86" y="280" width="62" height="10" rx="5" fill="#090B10"/>
-          <rect x="492" y="280" width="62" height="10" rx="5" fill="#090B10"/>
-          <!-- Left Minimalist Coat Silhouette -->
-          <path d="M188 52 C188 38 206 38 206 52" stroke="#9A7228" stroke-width="4" stroke-linecap="round"/>
-          <path d="M162 84 L197 64 L232 84 L244 234 L150 234 Z" fill="#181B22" stroke="#2D3340" stroke-width="2"/>
-          <path d="M197 64 L197 234" stroke="#2D3340" stroke-width="2"/>
-          <!-- Right Minimalist Blazer Silhouette -->
-          <path d="M434 52 C434 38 452 38 452 52" stroke="#9A7228" stroke-width="4" stroke-linecap="round"/>
-          <path d="M406 84 L443 64 L480 84 L490 226 L396 226 Z" fill="#111318" stroke="#2D3340" stroke-width="2"/>
-          <path d="M443 64 L443 226" stroke="#2D3340" stroke-width="2"/>
-          <!-- Center Oversized Golden JPA Hangtag (Focal Centerpiece) -->
-          <line x1="320" y1="52" x2="320" y2="92" stroke="#9A7228" stroke-width="3"/>
-          <g transform="translate(248, 92)">
-            <rect x="0" y="0" width="144" height="184" rx="14" fill="#090B10" stroke="#F59E0B" stroke-width="3"/>
-            <circle cx="72" cy="22" r="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
-            <text x="72" y="54" text-anchor="middle" fill="#FACC15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="800" letter-spacing="2">JPA 360°</text>
-            <line x1="22" y1="68" x2="122" y2="68" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-            <text x="72" y="102" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,sans-serif" font-size="22" font-weight="900">MARGE</text>
-            <text x="72" y="126" text-anchor="middle" fill="#22C55E" font-family="-apple-system,sans-serif" font-size="13" font-weight="800">+0,30 UPT</text>
-            <rect x="24" y="144" width="96" height="22" rx="11" fill="rgba(239,68,68,0.16)" stroke="#EF4444" stroke-width="1.2"/>
-            <text x="72" y="159" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="800">NO DISCOUNT</text>
-          </g>
-        </svg>
+        <!-- Fotorealistische freigestellte Luxury-Boutique-Kleiderstange (echte Tiefen-Freistellung vor der Typo) -->
+        <div class="cinema-rack-stage">
+          <img class="cinema-rack-img" src="./assets/flagship/luxury-rack-cutout.webp" width="920" height="997" alt="Fotorealistische Boutique-Kleiderstange aus gebürstetem Messing mit Maßmänteln und goldenem Hangtag" fetchpriority="high" />
+          <div class="cinema-rack-tag-overlay" aria-hidden="true">
+            <span class="cinema-tag-brand">JPA 360°</span>
+            <span class="cinema-tag-main">MARGE</span>
+            <span class="cinema-tag-upt">+0,30 UPT</span>
+          </div>
+        </div>
 
         <div class="cinema-s1-caption">
           <h1 class="cinema-s1-title">Marge entsteht in der Kabine — <em>nicht durch Rabatte.</em></h1>
@@ -795,9 +772,12 @@ html,body{max-width:100%;overflow-x:clip}
       </div>
     </div>
 
-    <!-- CHAPTER 4: CRISP WHITE CUT + DIAGONAL GOLDEN HANGTAG FLYOVER (QuickTime 00:10-00:11 DNA) -->
+    <!-- CHAPTER 4: CRISP WHITE CUT + URBAN-STREET GRAFFITI TAG + HANGTAG FLYOVER -->
     <div class="cinema-layer cinema-s4">
-      <h2 class="cinema-s4-h2">19+ Jahre <span>Fläche.</span><br/>DACH-weit.</h2>
+      <div class="cinema-s4-graffiti-wrap">
+        <img class="cinema-s4-graffiti-img" src="./assets/flagship/graffiti-19-jahre.webp" width="1040" height="490" alt="19+ Jahre Urban-Street Graffiti Tag" loading="lazy" />
+      </div>
+      <h2 class="cinema-s4-h2">Auf der <span>Fläche</span> · DACH-weit</h2>
       <p class="cinema-s4-sub">Jeeno Paulo Aring — 14 Jahre Store Manager auf echter Fläche. Rechne jetzt unten deine Zahlen durch und lade deine 1-Seiten-PDF-Auswertung herunter.</p>
       <a class="cinema-s4-cta" href="#rechner">Jetzt deine Zahlen berechnen ↓</a>
 
@@ -2067,8 +2047,8 @@ html,body{max-width:100%;overflow-x:clip}
 <script defer src="./assets/vendor/gsap.min.js"></script>
 <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="./assets/vendor/three.min.js"></script>
-<script defer src="./assets/studio-scrolly.js?v=252"></script>
-<script defer src="./astro-bot.js?v=252"></script>
+<script defer src="./assets/studio-scrolly.js?v=253"></script>
+<script defer src="./astro-bot.js?v=253"></script>
 <section id="jpa360-antwortkern" aria-label="Kennzahlen-Rechner und Flächen-Check für den Einzelhandel">
   <h2>Kennzahlen-Rechner &amp; Flächen-Check für Modehäuser in Paderborn &amp; OWL</h2>
   <p>
