@@ -54,7 +54,7 @@ test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60f
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
     "./assets/studio-scrolly.js?v=262",
-    "./astro-bot.js?v=262"
+    "./astro-bot.js?v=270"
   ]) {
     assert.ok(html.includes(required), `index.html missing Cinema Story asset: ${required}`);
   }
@@ -98,13 +98,17 @@ test("Autonomous 3D JPA-Bot v250 has zero chat buttons or chat text announcing G
   // Must still contain the full autonomous 3D engine & logic
   for (const required of [
     "requestAutonomousOutfit",
+    "startShellSpinSequence",
+    "startBreakdanceSequence",
     "startDogSequence",
     "startWardrobeSequence",
     "startSpidermanSequence",
     "startDentistSequence",
     "evaluateScrollContext",
     "handleCalculatorChange",
-    "triggerPdfModal"
+    "triggerPdfModal",
+    "makeCarapaceMaps",
+    "makePlastronTex"
   ]) {
     assert.ok(bot.includes(required), `astro-bot.js missing autonomous logic symbol: ${required}`);
   }
