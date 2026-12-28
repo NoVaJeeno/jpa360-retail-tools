@@ -696,7 +696,7 @@
 .cinema-hud {
   position: absolute;
   left: 24px;
-  right: 24px;
+  right: 144px;
   bottom: 14px;
   z-index: 20;
   display: flex;

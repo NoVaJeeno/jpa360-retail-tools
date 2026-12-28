@@ -9,12 +9,12 @@
   const isSaasPage = /saas-abloesung|crm-saas/i.test(window.location.pathname || "");
 
   const css = [
-    "#jpa-astro-root{position:fixed;inset:0;z-index:120;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif}",
+    "#jpa-astro-root{position:fixed;inset:0;z-index:950;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif}",
     "#jpa-astro-root *{box-sizing:border-box}",
     "#astro3dCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;display:block;user-select:none;-webkit-user-select:none}",
-    "#astroHitbox{position:fixed;left:0;top:0;width:104px;height:112px;margin-left:-52px;margin-top:-56px;pointer-events:auto;cursor:pointer;border-radius:50%;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:122;user-select:none}",
+    "#astroHitbox{position:fixed;left:0;top:0;width:104px;height:112px;margin-left:-52px;margin-top:-56px;pointer-events:auto;cursor:pointer;border-radius:50%;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:952;user-select:none}",
     "#astroHitbox:focus-visible{outline:2px solid #F59E0B;outline-offset:4px}",
-    ".astro-bubble{position:fixed;left:0;top:0;z-index:123;pointer-events:auto;width:min(336px,calc(100vw - 24px));background:rgba(15,17,22,0.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#F8FAFC;border:1px solid rgba(245,158,11,0.42);border-radius:18px;padding:13px 15px;box-shadow:0 24px 60px rgba(0,0,0,0.58),0 0 0 1px rgba(255,255,255,0.06) inset;transition:opacity .24s ease,transform .26s cubic-bezier(.22,1,.36,1)}",
+    ".astro-bubble{position:fixed;left:0;top:0;z-index:953;pointer-events:auto;width:min(336px,calc(100vw - 24px));background:rgba(15,17,22,0.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#F8FAFC;border:1px solid rgba(245,158,11,0.42);border-radius:18px;padding:13px 15px;box-shadow:0 24px 60px rgba(0,0,0,0.58),0 0 0 1px rgba(255,255,255,0.06) inset;transition:opacity .24s ease,transform .26s cubic-bezier(.22,1,.36,1)}",
     ".astro-bubble.hidden{opacity:0;transform:scale(.92) translateY(8px);pointer-events:none;visibility:hidden}",
     ".astro-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,0.08)}",
     ".astro-badge{font-size:10px;font-weight:800;letter-spacing:0.11em;text-transform:uppercase;color:#FACC15;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}",
@@ -669,7 +669,7 @@
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -697,42 +697,223 @@
       return { x: sx - window.innerWidth / 2, y: window.innerHeight / 2 - sy };
     }
 
-    /* 3-Point Studio Lighting + Warm Champagne-Gold Rim Light */
-    scene.add(new THREE.HemisphereLight(0xFFFDF8, 0x1E293B, 1.35));
-    const keyLight = new THREE.DirectionalLight(0xFFF8EB, 1.72);
-    keyLight.position.set(280, 440, 540);
+    /* Warm Pixar-Plush Studio Lighting + Golden Rim Backlight for Velvet Fur Sheen */
+    scene.add(new THREE.HemisphereLight(0xFFFBF5, 0x33272A, 1.55));
+    const keyLight = new THREE.DirectionalLight(0xFFF7ED, 1.85);
+    keyLight.position.set(260, 420, 560);
     scene.add(keyLight);
 
-    const cyanFill = new THREE.DirectionalLight(0x67E8F9, 0.92);
-    cyanFill.position.set(-360, 190, -160);
-    scene.add(cyanFill);
+    const peachFill = new THREE.DirectionalLight(0xFED7AA, 1.05);
+    peachFill.position.set(-340, 180, 220);
+    scene.add(peachFill);
 
-    const goldRim = new THREE.DirectionalLight(0xF59E0B, 1.18);
-    goldRim.position.set(140, -280, -260);
-    scene.add(goldRim);
+    const furRimLight = new THREE.DirectionalLight(0xFDE68A, 1.65);
+    furRimLight.position.set(80, 260, -340);
+    scene.add(furRimLight);
 
-    const reactorLight = new THREE.PointLight(0x22C55E, 0.9, 520);
+    const reactorLight = new THREE.PointLight(0xF59E0B, 0.75, 480);
     reactorLight.position.set(0, -12, 95);
     scene.add(reactorLight);
 
-    /* Base Studio Materials */
-    const porcelainMat = new THREE.MeshPhysicalMaterial({
-      color: 0xF8FAFC,
-      roughness: 0.12,
+    /* ========================================================================
+       PROCEDURAL 3D FLUFFY MICRO-FUR TEXTURE, BUMP MAP & NORMAL MAP (V2 ULTRA)
+       Rich visible teddy/Pomeranian hair-tuft locks + soft velvet rim sheen!
+       ======================================================================== */
+    function makeFluffyFurMaps() {
+      const size = 512;
+      const colCv = document.createElement("canvas");
+      const bmpCv = document.createElement("canvas");
+      colCv.width = bmpCv.width = size;
+      colCv.height = bmpCv.height = size;
+      const cc = colCv.getContext("2d");
+      const bc = bmpCv.getContext("2d");
+
+      // Warm golden-biscuit / toasted-cream undercoat so bright ivory fur locks pop visually!
+      const baseGrd = cc.createLinearGradient(0, 0, 0, size);
+      baseGrd.addColorStop(0, "#F3DFC6");
+      baseGrd.addColorStop(0.5, "#E8CCA8");
+      baseGrd.addColorStop(1, "#DCB98E");
+      cc.fillStyle = baseGrd;
+      cc.fillRect(0, 0, size, size);
+
+      bc.fillStyle = "#383838";
+      bc.fillRect(0, 0, size, size);
+
+      let seed = 77360;
+      function rnd() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      // Multi-layered plush fur tufts (undercoat shadow strands -> mid honey -> bright cream tips)
+      const layers = [
+        { count: 2200, lenMin: 11, lenMax: 20, wMin: 2.2, wMax: 3.8, col: "rgba(196,154,108,0.55)", bMin: 60, bMax: 120 },
+        { count: 2800, lenMin: 9,  lenMax: 17, wMin: 1.6, wMax: 2.8, col: "rgba(247,232,210,0.78)", bMin: 140, bMax: 205 },
+        { count: 2600, lenMin: 7,  lenMax: 14, wMin: 1.1, wMax: 2.1, col: "rgba(255,252,247,0.90)", bMin: 205, bMax: 255 }
+      ];
+
+      cc.lineCap = "round";
+      bc.lineCap = "round";
+      layers.forEach(function (L) {
+        for (let i = 0; i < L.count; i++) {
+          const x = rnd() * size;
+          const y = rnd() * size;
+          const len = L.lenMin + rnd() * (L.lenMax - L.lenMin);
+          const wave = Math.sin(x * 0.045 + y * 0.02) * 0.44 + (rnd() - 0.5) * 0.42;
+          const ang = Math.PI * 0.5 + wave;
+          const ex = x + Math.cos(ang) * len;
+          const ey = y + Math.sin(ang) * len;
+          const mx = (x + ex) * 0.5 + (rnd() - 0.5) * 5.2;
+          const my = (y + ey) * 0.5 + (rnd() - 0.5) * 3.5;
+          const w = L.wMin + rnd() * (L.wMax - L.wMin);
+
+          // Wrap seamlessly across tile edges so there is zero UV seam!
+          [[0, 0], [x > size - 24 ? -size : (x < 24 ? size : 0), 0]].forEach(function (ofs) {
+            if (ofs[0] === 0 || Math.abs(ofs[0]) === size) {
+              if (ofs[0] !== 0 && x >= 24 && x <= size - 24) return;
+              cc.strokeStyle = L.col;
+              cc.lineWidth = w;
+              cc.beginPath();
+              cc.moveTo(x + ofs[0], y);
+              cc.quadraticCurveTo(mx + ofs[0], my, ex + ofs[0], ey);
+              cc.stroke();
+
+              const bv = Math.round(L.bMin + rnd() * (L.bMax - L.bMin));
+              bc.strokeStyle = "rgba(" + bv + "," + bv + "," + bv + ",0.82)";
+              bc.lineWidth = w;
+              bc.beginPath();
+              bc.moveTo(x + ofs[0], y);
+              bc.quadraticCurveTo(mx + ofs[0], my, ex + ofs[0], ey);
+              bc.stroke();
+            }
+          });
+        }
+      });
+
+      const bData = bc.getImageData(0, 0, size, size).data;
+      const nrmCv = document.createElement("canvas");
+      nrmCv.width = nrmCv.height = size;
+      const nc = nrmCv.getContext("2d");
+      const nImg = nc.createImageData(size, size);
+      const nd = nImg.data;
+      const strength = 3.2;
+      for (let y = 0; y < size; y++) {
+        const ym = ((y - 1 + size) % size) * size;
+        const yp = ((y + 1) % size) * size;
+        const yc = y * size;
+        for (let x = 0; x < size; x++) {
+          const xm = (x - 1 + size) % size;
+          const xp = (x + 1) % size;
+          const hL = bData[(yc + xm) * 4] / 255;
+          const hR = bData[(yc + xp) * 4] / 255;
+          const hU = bData[(ym + x) * 4] / 255;
+          const hD = bData[(yp + x) * 4] / 255;
+          let nx = (hL - hR) * strength;
+          let ny = (hU - hD) * strength;
+          let nz = 1.0;
+          const inv = 1.0 / Math.hypot(nx, ny, nz);
+          nx *= inv; ny *= inv; nz *= inv;
+          const idx = (yc + x) * 4;
+          nd[idx]     = Math.round((nx * 0.5 + 0.5) * 255);
+          nd[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+          nd[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+          nd[idx + 3] = 255;
+        }
+      }
+      nc.putImageData(nImg, 0, 0);
+
+      const colorTex = new THREE.CanvasTexture(colCv);
+      colorTex.colorSpace = THREE.SRGBColorSpace;
+      colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
+      colorTex.repeat.set(2.2, 2.0);
+
+      const bumpTex = new THREE.CanvasTexture(bmpCv);
+      bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+      bumpTex.repeat.set(2.2, 2.0);
+
+      const normalTex = new THREE.CanvasTexture(nrmCv);
+      normalTex.wrapS = normalTex.wrapT = THREE.RepeatWrapping;
+      normalTex.repeat.set(2.2, 2.0);
+
+      return { colorTex: colorTex, bumpTex: bumpTex, normalTex: normalTex };
+    }
+
+    const furMaps = makeFluffyFurMaps();
+
+    /* Ultra-Tactile Velvet-Sheen Plush Fur Materials */
+    const plushFurMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFFF9F2,
+      map: furMaps.colorTex,
+      bumpMap: furMaps.bumpTex,
+      bumpScale: 3.4,
+      normalMap: furMaps.normalTex,
+      normalScale: new THREE.Vector2(1.75, 1.75),
+      roughness: 0.90,
+      metalness: 0.0,
+      sheen: 1.0,
+      sheenRoughness: 0.35,
+      sheenColor: new THREE.Color(0xFFF5E1)
+    });
+
+    const creamFluffMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFFFDF9,
+      bumpMap: furMaps.bumpTex,
+      bumpScale: 3.2,
+      normalMap: furMaps.normalTex,
+      normalScale: new THREE.Vector2(1.55, 1.55),
+      roughness: 0.92,
+      metalness: 0.0,
+      sheen: 1.0,
+      sheenRoughness: 0.30,
+      sheenColor: new THREE.Color(0xFFFFFF)
+    });
+
+    const honeyFurMat = new THREE.MeshPhysicalMaterial({
+      color: 0xE0B884,
+      map: furMaps.colorTex,
+      bumpMap: furMaps.bumpTex,
+      bumpScale: 3.1,
+      normalMap: furMaps.normalTex,
+      normalScale: new THREE.Vector2(1.6, 1.6),
+      roughness: 0.88,
+      metalness: 0.0,
+      sheen: 1.0,
+      sheenRoughness: 0.38,
+      sheenColor: new THREE.Color(0xFDE68A)
+    });
+
+    const pinkBeanMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFB7185,
+      roughness: 0.46,
+      metalness: 0.0,
+      clearcoat: 0.3,
+      sheen: 0.6,
+      sheenColor: new THREE.Color(0xFFE4E6)
+    });
+
+    const softNoseMat = new THREE.MeshPhysicalMaterial({
+      color: 0x261714,
+      roughness: 0.24,
       metalness: 0.04,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08
+      clearcoat: 0.75,
+      clearcoatRoughness: 0.18
+    });
+
+    const porcelainMat = new THREE.MeshPhysicalMaterial({
+      color: 0xFFFDF9,
+      roughness: 0.14,
+      clearcoat: 0.9
     });
     const brushedGoldMat = new THREE.MeshStandardMaterial({
-      color: 0xD9A441,
+      color: 0xE5AE47,
       roughness: 0.22,
-      metalness: 0.84
+      metalness: 0.86
     });
     const obsidianMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0D1017,
-      roughness: 0.16,
-      metalness: 0.32,
-      clearcoat: 0.95
+      color: 0x141720,
+      roughness: 0.22,
+      metalness: 0.24,
+      clearcoat: 0.85
     });
     const reactorCoreMat = new THREE.MeshBasicMaterial({
       color: 0x22C55E,
@@ -742,24 +923,97 @@
     });
     const chromeMat = new THREE.MeshStandardMaterial({
       color: 0xD8DEE9,
-      roughness: 0.16,
-      metalness: 0.88
+      roughness: 0.18,
+      metalness: 0.86
     });
     const leatherMat = new THREE.MeshPhysicalMaterial({
-      color: 0x991B1B,
-      roughness: 0.34,
-      clearcoat: 0.5
+      color: 0xB91C1C,
+      roughness: 0.38,
+      clearcoat: 0.45
     });
 
-    /* High-DPI 1024x512 OLED Visor CanvasTexture */
+    /* ========================================================================
+       SEAMLESS ALPHA-BLENDED KAWAII PIXAR EYES & BLUSH OVERLAY
+       Zero rectangular visor border! Eyes & blush blend directly onto 3D fur!
+       ======================================================================== */
     const visorCanvas = document.createElement("canvas");
     visorCanvas.width = 512;
     visorCanvas.height = 256;
-    vctx.scale(0.5, 0.5);
     const vctx = visorCanvas.getContext("2d");
+    vctx.scale(0.5, 0.5);
     const visorTex = new THREE.CanvasTexture(visorCanvas);
     visorTex.colorSpace = THREE.SRGBColorSpace;
     let lastVisorKey = "";
+
+    function drawKawaiiEye(cx, cy, rx, ry, blink, mood) {
+      vctx.save();
+      const openRy = Math.max(8, ry * (1 - blink));
+      if (blink > 0.72) {
+        vctx.strokeStyle = "#241612";
+        vctx.lineWidth = 20;
+        vctx.lineCap = "round";
+        vctx.beginPath();
+        vctx.arc(cx, cy + 8, rx * 0.86, 0.15 * Math.PI, 0.85 * Math.PI);
+        vctx.stroke();
+        vctx.restore();
+        return;
+      }
+
+      // Soft warm fur socket shadow around the big glossy eye
+      vctx.fillStyle = "rgba(138, 92, 58, 0.28)";
+      vctx.beginPath();
+      vctx.ellipse(cx, cy + 2, rx + 10, openRy + 10, 0, 0, Math.PI * 2);
+      vctx.fill();
+
+      // Deep glossy espresso-amber Pixar iris
+      const eyeGrd = vctx.createLinearGradient(cx, cy - openRy, cx, cy + openRy);
+      eyeGrd.addColorStop(0, "#120B09");
+      eyeGrd.addColorStop(0.52, "#291813");
+      eyeGrd.addColorStop(1, mood === "surprised" ? "#F59E0B" : "#854D27");
+      vctx.fillStyle = eyeGrd;
+      vctx.beginPath();
+      vctx.ellipse(cx, cy, rx, openRy, 0, 0, Math.PI * 2);
+      vctx.fill();
+
+      // Golden-honey lower crescent iris shimmer
+      const glowGrd = vctx.createRadialGradient(cx, cy + openRy * 0.44, 4, cx, cy + openRy * 0.35, rx * 0.82);
+      glowGrd.addColorStop(0, "rgba(252, 211, 77, 0.78)");
+      glowGrd.addColorStop(1, "rgba(252, 211, 77, 0)");
+      vctx.fillStyle = glowGrd;
+      vctx.beginPath();
+      vctx.ellipse(cx, cy + openRy * 0.26, rx * 0.78, openRy * 0.56, 0, 0, Math.PI * 2);
+      vctx.fill();
+
+      // Deep velvety pupil
+      vctx.fillStyle = "#090605";
+      vctx.beginPath();
+      vctx.ellipse(cx, cy - openRy * 0.04, rx * 0.55, openRy * 0.57, 0, 0, Math.PI * 2);
+      vctx.fill();
+
+      // Adorable curved upper eyelash wing
+      const dir = cx < 512 ? -1 : 1;
+      vctx.strokeStyle = "#1A100D";
+      vctx.lineWidth = 15;
+      vctx.lineCap = "round";
+      vctx.beginPath();
+      vctx.moveTo(cx - dir * (rx * 0.45), cy - openRy * 0.86);
+      vctx.quadraticCurveTo(cx + dir * (rx * 0.45), cy - openRy * 1.04, cx + dir * (rx * 1.14), cy - openRy * 0.72);
+      vctx.stroke();
+
+      // Triple Big Sparkling Pixar Catchlights!
+      vctx.fillStyle = "#FFFFFF";
+      vctx.beginPath();
+      vctx.ellipse(cx + 24, cy - openRy * 0.36, 26, Math.max(10, openRy * 0.28), -0.25, 0, Math.PI * 2);
+      vctx.fill();
+      vctx.beginPath();
+      vctx.arc(cx - 26, cy + openRy * 0.34, 12.5, 0, Math.PI * 2);
+      vctx.fill();
+      vctx.beginPath();
+      vctx.arc(cx + 30, cy + openRy * 0.16, 6.5, 0, Math.PI * 2);
+      vctx.fill();
+
+      vctx.restore();
+    }
 
     function drawVisor(mood, blink, lookX, lookY) {
       const key = bot.outfit + "|" + mood + "|" + blink.toFixed(1) + "|" + lookX.toFixed(1) + "|" + lookY.toFixed(1);
@@ -768,52 +1022,25 @@
 
       vctx.clearRect(0, 0, 1024, 512);
 
+      const ox = lookX * 30;
+      const oy = lookY * 18;
+      const lx = 324 + ox;
+      const rx = 700 + ox;
+      const ey = 232 + oy;
+
       if (bot.outfit === 3) {
-        /* Outfit 3: High-Res Astro Spider-Man Pro Visor with Honeycomb & Mechanical Shutter Rims */
-        const grd = vctx.createRadialGradient(512, 256, 40, 512, 256, 560);
-        grd.addColorStop(0, "#F4252D");
-        grd.addColorStop(1, "#9E0E14");
-        vctx.fillStyle = grd;
-        vctx.fillRect(0, 0, 1024, 512);
-
-        vctx.strokeStyle = "rgba(9,11,16,0.52)";
-        vctx.lineWidth = 4.5;
-        for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 8) {
-          vctx.beginPath();
-          vctx.moveTo(512, 256);
-          vctx.lineTo(512 + Math.cos(ang) * 640, 256 + Math.sin(ang) * 440);
-          vctx.stroke();
-        }
-        for (let rad = 84; rad <= 540; rad += 92) {
-          vctx.beginPath();
-          vctx.ellipse(512, 256, rad * 1.15, rad * 0.78, 0, 0, Math.PI * 2);
-          vctx.stroke();
-        }
-
-        const bx = lookX * 24;
-        const by = lookY * 16;
-        const squint = Math.max(0.2, (mood === "point" ? 0.78 : 1) - blink * 0.85);
-        [[-1, 336 + bx, 256 + by], [1, 688 + bx, 256 + by]].forEach(function (pair) {
-          const dir = pair[0];
-          const cx = pair[1];
-          const cy = pair[2];
+        /* Cute Spider-Cub Big Expressive Lenses */
+        const squint = Math.max(0.25, 1 - blink * 0.85);
+        [[-1, lx, ey + 10], [1, rx, ey + 10]].forEach(function (pair) {
+          const dir = pair[0], cx = pair[1], cy = pair[2];
           vctx.save();
           vctx.translate(cx, cy);
-          vctx.rotate(dir * -0.24);
+          vctx.rotate(dir * -0.16);
           vctx.scale(1, squint);
           vctx.beginPath();
-          vctx.moveTo(-dir * 128, 22);
-          vctx.quadraticCurveTo(-dir * 38, -98, dir * 118, -56);
-          vctx.quadraticCurveTo(dir * 96, 82, -dir * 32, 74);
-          vctx.closePath();
-          const lensGrd = vctx.createLinearGradient(0, -80, 0, 80);
-          lensGrd.addColorStop(0, "#FFFFFF");
-          lensGrd.addColorStop(1, "#DCE7F5");
-          vctx.fillStyle = lensGrd;
-          vctx.shadowColor = "rgba(255,255,255,0.75)";
-          vctx.shadowBlur = 24;
+          vctx.ellipse(0, 0, 112, 92, 0, 0, Math.PI * 2);
+          vctx.fillStyle = "#FFFFFF";
           vctx.fill();
-          vctx.shadowBlur = 0;
           vctx.lineWidth = 26;
           vctx.strokeStyle = "#090B10";
           vctx.stroke();
@@ -823,367 +1050,387 @@
         return;
       }
 
-      if (bot.outfit === 4) {
-        /* Outfit 4: High-Res Astro Dark-Knight Batman Pro Armored Cowl Visor */
-        const grd = vctx.createLinearGradient(0, 0, 0, 512);
-        grd.addColorStop(0, "#1C2029");
-        grd.addColorStop(0.55, "#0D1016");
-        grd.addColorStop(1, "#06070A");
-        vctx.fillStyle = grd;
-        vctx.fillRect(0, 0, 1024, 512);
-
-        /* Armored brow ridge contours */
-        vctx.strokeStyle = "rgba(245,158,11,0.22)";
-        vctx.lineWidth = 6;
+      /* Soft Feathered Cream Face Patch (alpha fades smoothly to 0 at edges -> ZERO seam!) */
+      if (bot.outfit !== 4) {
+        vctx.save();
+        vctx.translate(512, 260);
+        vctx.scale(1.95, 1.0);
+        const softFace = vctx.createRadialGradient(0, 0, 35, 0, 0, 205);
+        softFace.addColorStop(0, "rgba(255, 252, 246, 0.88)");
+        softFace.addColorStop(0.58, "rgba(255, 247, 235, 0.48)");
+        softFace.addColorStop(1, "rgba(255, 245, 230, 0)");
+        vctx.fillStyle = softFace;
         vctx.beginPath();
-        vctx.moveTo(160, 138);
-        vctx.lineTo(448, 206);
-        vctx.moveTo(864, 138);
-        vctx.lineTo(576, 206);
-        vctx.stroke();
-
-        const bx = lookX * 22;
-        const by = lookY * 14;
-        const squint = Math.max(0.2, 1 - blink * 0.85);
-        [[-1, 344 + bx, 258 + by], [1, 680 + bx, 258 + by]].forEach(function (pair) {
-          const dir = pair[0];
-          const cx = pair[1];
-          const cy = pair[2];
-          vctx.save();
-          vctx.translate(cx, cy);
-          vctx.scale(1, squint);
-          vctx.beginPath();
-          vctx.moveTo(-dir * 108, -20);
-          vctx.lineTo(dir * 92, 22);
-          vctx.lineTo(dir * 58, 56);
-          vctx.lineTo(-dir * 90, 26);
-          vctx.closePath();
-          vctx.fillStyle = "#F8FAFC";
-          vctx.shadowColor = "#67E8F9";
-          vctx.shadowBlur = 38;
-          vctx.fill();
-          vctx.restore();
-        });
-        visorTex.needsUpdate = true;
-        return;
+        vctx.arc(0, 0, 205, 0, Math.PI * 2);
+        vctx.fill();
+        vctx.restore();
+      } else {
+        // Cute plush muzzle lower glow under Batman mask
+        const batMuzzle = vctx.createRadialGradient(512, 370, 30, 512, 370, 250);
+        batMuzzle.addColorStop(0, "rgba(255, 246, 232, 0.96)");
+        batMuzzle.addColorStop(0.75, "rgba(245, 224, 198, 0.85)");
+        batMuzzle.addColorStop(1, "rgba(245, 224, 198, 0)");
+        vctx.fillStyle = batMuzzle;
+        vctx.beginPath();
+        vctx.ellipse(512, 375, 260, 125, 0, 0, Math.PI * 2);
+        vctx.fill();
       }
 
-      /* Standard OLED Glass Visor (Outfits 0, 1, 2) */
-      const bg = vctx.createLinearGradient(0, 0, 0, 512);
-      bg.addColorStop(0, "#141924");
-      bg.addColorStop(1, "#07090D");
-      vctx.fillStyle = bg;
-      vctx.fillRect(0, 0, 1024, 512);
+      /* Rosy Airbrushed Kawaii Plush Blush Cheeks */
+      const blushBoost = (mood === "love" || mood === "happy" || mood === "wave") ? 0.72 : 0.52;
+      [[188 + ox * 0.55, 344 + oy * 0.5], [836 + ox * 0.55, 344 + oy * 0.5]].forEach(function (pt) {
+        const bGrd = vctx.createRadialGradient(pt[0], pt[1], 6, pt[0], pt[1], 88);
+        bGrd.addColorStop(0, "rgba(251, 113, 133, " + blushBoost + ")");
+        bGrd.addColorStop(1, "rgba(251, 113, 133, 0)");
+        vctx.fillStyle = bGrd;
+        vctx.beginPath();
+        vctx.ellipse(pt[0], pt[1], 88, 52, 0, 0, Math.PI * 2);
+        vctx.fill();
 
-      /* Subtle OLED scanlines */
-      vctx.fillStyle = "rgba(103,232,249,0.025)";
-      for (let y = 0; y < 512; y += 8) {
-        vctx.fillRect(0, y, 1024, 2);
-      }
+        // Tiny white kawaii cheek sparkle dot
+        vctx.fillStyle = "rgba(255,255,255,0.75)";
+        vctx.beginPath();
+        vctx.arc(pt[0] - 18, pt[1] - 8, 7, 0, Math.PI * 2);
+        vctx.fill();
+      });
 
-      /* Upper curved specular highlight */
-      vctx.fillStyle = "rgba(255,255,255,0.075)";
-      vctx.beginPath();
-      vctx.ellipse(512, 70, 410, 58, 0, 0, Math.PI * 2);
-      vctx.fill();
-
-      const ox = lookX * 36;
-      const oy = lookY * 24;
-      const lx = 356 + ox;
-      const rx = 668 + ox;
-      const ey = 244 + oy;
-
-      /* Subtle warm cheek LEDs */
-      const cheekAlpha = mood === "love" || mood === "happy" ? 0.48 : 0.22;
-      vctx.fillStyle = "rgba(245, 158, 11, " + cheekAlpha + ")";
-      vctx.beginPath();
-      vctx.ellipse(238 + ox * 0.5, 326 + oy * 0.5, 48, 22, 0, 0, Math.PI * 2);
-      vctx.ellipse(786 + ox * 0.5, 326 + oy * 0.5, 48, 22, 0, 0, Math.PI * 2);
-      vctx.fill();
-
-      vctx.save();
-      vctx.shadowBlur = 36;
+      /* Expressive Big Pixar Eyes */
       if (mood === "love") {
-        vctx.fillStyle = "#F59E0B";
-        vctx.shadowColor = "#FACC15";
         [lx, rx].forEach(function (cx) {
+          drawKawaiiEye(cx, ey, 86, 94, 0, "normal");
           vctx.save();
-          vctx.translate(cx, ey);
+          vctx.translate(cx, ey + 6);
+          vctx.fillStyle = "#FB7185";
           vctx.beginPath();
-          vctx.moveTo(0, 46);
-          vctx.bezierCurveTo(-70, -12, -62, -74, 0, -28);
-          vctx.bezierCurveTo(62, -74, 70, -12, 0, 46);
+          vctx.moveTo(0, 34);
+          vctx.bezierCurveTo(-48, -8, -42, -52, 0, -18);
+          vctx.bezierCurveTo(42, -52, 48, -8, 0, 34);
           vctx.fill();
           vctx.restore();
         });
-        vctx.strokeStyle = "#67E8F9";
-        vctx.shadowColor = "#67E8F9";
-        vctx.lineWidth = 18;
-        vctx.lineCap = "round";
-        vctx.beginPath();
-        vctx.arc(512 + ox * 0.6, 338 + oy * 0.6, 48, 0.15 * Math.PI, 0.85 * Math.PI);
-        vctx.stroke();
-      } else if (mood === "sad") {
-        vctx.fillStyle = "#93C5FD";
-        vctx.shadowColor = "#60A5FA";
-        [lx, rx].forEach(function (cx) {
-          vctx.beginPath();
-          vctx.ellipse(cx, ey + 14, 48, 42, 0, 0, Math.PI * 2);
-          vctx.fill();
-          vctx.fillStyle = "#FFFFFF";
-          vctx.shadowBlur = 0;
-          vctx.beginPath();
-          vctx.arc(cx + 14, ey + 2, 13, 0, Math.PI * 2);
-          vctx.fill();
-          vctx.fillStyle = "#93C5FD";
-          vctx.shadowBlur = 32;
-        });
-        vctx.strokeStyle = "#93C5FD";
-        vctx.lineWidth = 18;
-        vctx.lineCap = "round";
-        vctx.beginPath();
-        vctx.moveTo(lx - 50, ey - 34);
-        vctx.lineTo(lx + 40, ey - 54);
-        vctx.moveTo(rx + 50, ey - 34);
-        vctx.lineTo(rx - 40, ey - 54);
-        vctx.stroke();
-        vctx.beginPath();
-        vctx.arc(512, 404, 38, Math.PI * 1.18, Math.PI * 1.82);
-        vctx.stroke();
       } else if (mood === "happy" || mood === "nod") {
-        vctx.strokeStyle = "#67E8F9";
-        vctx.shadowColor = "#22D3EE";
-        vctx.lineWidth = 28;
+        vctx.strokeStyle = bot.outfit === 4 ? "#FFFFFF" : "#241612";
+        vctx.lineWidth = 24;
         vctx.lineCap = "round";
         [lx, rx].forEach(function (cx) {
           vctx.beginPath();
-          vctx.arc(cx, ey + 26, 58, Math.PI * 1.15, Math.PI * 1.85);
+          vctx.arc(cx, ey + 28, 66, Math.PI * 1.15, Math.PI * 1.85);
           vctx.stroke();
         });
-        vctx.lineWidth = 18;
-        vctx.beginPath();
-        vctx.arc(512 + ox * 0.6, 334 + oy * 0.6, 48, 0.15 * Math.PI, 0.85 * Math.PI);
-        vctx.stroke();
-      } else if (mood === "shake") {
-        vctx.fillStyle = "#FCA5A5";
-        vctx.shadowColor = "#EF4444";
+      } else if (mood === "sad" || mood === "shake") {
         [lx, rx].forEach(function (cx) {
-          vctx.beginPath();
-          vctx.ellipse(cx, ey + 8, 48, 48, 0, 0, Math.PI * 2);
-          vctx.fill();
+          drawKawaiiEye(cx, ey + 6, 86, 92, blink * 0.4, "normal");
         });
-        vctx.strokeStyle = "#FCA5A5";
-        vctx.lineWidth = 20;
+        vctx.strokeStyle = bot.outfit === 4 ? "#FDE68A" : "#5C3D2E";
+        vctx.lineWidth = 14;
         vctx.lineCap = "round";
         vctx.beginPath();
-        vctx.moveTo(lx - 52, ey - 62);
-        vctx.lineTo(lx + 46, ey - 34);
-        vctx.moveTo(rx + 52, ey - 62);
-        vctx.lineTo(rx - 46, ey - 34);
-        vctx.stroke();
-        vctx.beginPath();
-        vctx.arc(512 + ox * 0.5, 396 + oy * 0.5, 38, Math.PI * 1.2, Math.PI * 1.8);
+        vctx.moveTo(lx - 56, ey - 84);
+        vctx.quadraticCurveTo(lx, ey - 100, lx + 46, ey - 112);
+        vctx.moveTo(rx + 56, ey - 84);
+        vctx.quadraticCurveTo(rx, ey - 100, rx - 46, ey - 112);
         vctx.stroke();
       } else if (mood === "surprised") {
-        vctx.fillStyle = "#FDE68A";
-        vctx.shadowColor = "#F59E0B";
         [lx, rx].forEach(function (cx) {
-          vctx.beginPath();
-          vctx.ellipse(cx, ey, 60, 68, 0, 0, Math.PI * 2);
-          vctx.fill();
-          vctx.fillStyle = "#FFFFFF";
-          vctx.beginPath();
-          vctx.arc(cx + 18, ey - 22, 18, 0, Math.PI * 2);
-          vctx.fill();
-          vctx.fillStyle = "#FDE68A";
+          drawKawaiiEye(cx, ey, 90, 100, 0, "surprised");
         });
-        vctx.strokeStyle = "#FDE68A";
-        vctx.lineWidth = 16;
+      } else {
+        if (bot.outfit === 4) {
+          // Cute glowing white Pixar Bat-eyes with big dark pupils!
+          [lx, rx].forEach(function (cx) {
+            vctx.fillStyle = "#FFFFFF";
+            vctx.beginPath();
+            vctx.ellipse(cx, ey, 80, Math.max(10, 72 * (1 - blink)), 0, 0, Math.PI * 2);
+            vctx.fill();
+            if (blink < 0.6) {
+              vctx.fillStyle = "#090B10";
+              vctx.beginPath();
+              vctx.arc(cx, ey, 36, 0, Math.PI * 2);
+              vctx.fill();
+              vctx.fillStyle = "#FFFFFF";
+              vctx.beginPath();
+              vctx.arc(cx + 14, ey - 14, 13, 0, Math.PI * 2);
+              vctx.fill();
+            }
+          });
+        } else {
+          [lx, rx].forEach(function (cx) {
+            drawKawaiiEye(cx, ey, 86, 96, blink, mood);
+          });
+        }
+      }
+
+      /* Cute Puppy/Teddy "ω" Smile positioned neatly under the 3D sculptural nose! */
+      const mx = 512 + ox * 0.5;
+      const my = 366 + oy * 0.5;
+      vctx.strokeStyle = "#3B231C";
+      vctx.lineWidth = 13;
+      vctx.lineCap = "round";
+      vctx.lineJoin = "round";
+      if (mood === "surprised") {
+        vctx.fillStyle = "#FB7185";
         vctx.beginPath();
-        vctx.arc(512 + ox * 0.6, 368 + oy * 0.6, 26, 0, Math.PI * 2);
+        vctx.ellipse(mx, my + 8, 18, 22, 0, 0, Math.PI * 2);
+        vctx.fill();
+        vctx.stroke();
+      } else if (mood === "sad" || mood === "shake") {
+        vctx.beginPath();
+        vctx.arc(mx, my + 26, 26, Math.PI * 1.2, Math.PI * 1.8);
         vctx.stroke();
       } else {
-        const ry = Math.max(6, 68 * (1 - blink));
-        vctx.fillStyle = "#67E8F9";
-        vctx.shadowColor = "#22D3EE";
-        [lx, rx].forEach(function (cx) {
+        if (mood === "happy" || mood === "love" || mood === "wave") {
+          vctx.fillStyle = "#FB7185";
           vctx.beginPath();
-          vctx.ellipse(cx, ey, 52, ry, 0, 0, Math.PI * 2);
+          vctx.arc(mx, my + 4, 22, 0, Math.PI);
           vctx.fill();
-          if (blink < 0.5) {
-            vctx.fillStyle = "#FFFFFF";
-            vctx.shadowBlur = 0;
-            vctx.beginPath();
-            vctx.arc(cx + 16, ey - 22, 17, 0, Math.PI * 2);
-            vctx.arc(cx - 14, ey + 18, 8, 0, Math.PI * 2);
-            vctx.fill();
-            vctx.fillStyle = "#67E8F9";
-            vctx.shadowBlur = 36;
-          }
-        });
-        vctx.strokeStyle = "#67E8F9";
-        vctx.lineWidth = 17;
-        vctx.lineCap = "round";
+        }
         vctx.beginPath();
-        vctx.arc(512 + ox * 0.6, 338 + oy * 0.6, 40, 0.2 * Math.PI, 0.8 * Math.PI);
+        vctx.moveTo(mx - 42, my - 2);
+        vctx.quadraticCurveTo(mx - 21, my + 22, mx, my - 2);
+        vctx.quadraticCurveTo(mx + 21, my + 22, mx + 42, my - 2);
         vctx.stroke();
       }
-      vctx.restore();
+
       visorTex.needsUpdate = true;
     }
 
     drawVisor("normal", 0, 0, 0);
 
-    /* Root Actor Group */
+    /* Root Actor Group — Chubby Adorable Baby-Cub Proportions */
     const actorRoot = new THREE.Group();
-    const baseScale = window.innerWidth < 640 ? 0.72 : 0.94;
+    const baseScale = window.innerWidth < 640 ? 0.78 : 1.02;
     actorRoot.scale.setScalar(baseScale);
     scene.add(actorRoot);
 
     const bodyRig = new THREE.Group();
     actorRoot.add(bodyRig);
 
-    /* Hover Floor Halo */
+    /* Warm Golden-Cream Soft Hover Halo */
     const hoverHaloMat = new THREE.MeshBasicMaterial({
-      color: 0x67E8F9,
+      color: 0xFCD34D,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.24,
       side: THREE.DoubleSide
     });
-    const hoverHalo = new THREE.Mesh(new THREE.RingGeometry(11, 18, 32), hoverHaloMat);
+    const hoverHalo = new THREE.Mesh(new THREE.RingGeometry(12, 19, 32), hoverHaloMat);
     hoverHalo.rotation.x = Math.PI / 2;
     hoverHalo.position.set(0, -48, 0);
     bodyRig.add(hoverHalo);
 
-    /* Torso + Cloned Dynamic Costume Materials */
-    const torsoGeo = new THREE.SphereGeometry(20, 36, 30, -Math.PI / 2, Math.PI * 2);
-    torsoGeo.scale(1, 1.08, 0.88);
-    const torsoMat = porcelainMat.clone();
-    const headMat = porcelainMat.clone();
-    const limbMat = porcelainMat.clone();
-    const accentMat = brushedGoldMat.clone();
-    const earPodMat = brushedGoldMat.clone();
-    const visorRimMat = obsidianMat.clone();
+    /* Plump Fluffy Plush Tummy + Soft Cream Belly Patch */
+    const torsoGeo = new THREE.SphereGeometry(21.4, 40, 34, -Math.PI / 2, Math.PI * 2);
+    torsoGeo.scale(1.05, 1.03, 0.95);
+    const torsoMat = plushFurMat.clone();
+    const headMat = plushFurMat.clone();
+    const limbMat = plushFurMat.clone();
+    const accentMat = honeyFurMat.clone();
+    const earPodMat = honeyFurMat.clone();
+    const visorRimMat = creamFluffMat.clone();
 
     const torsoMesh = new THREE.Mesh(torsoGeo, torsoMat);
     torsoMesh.position.set(0, -14, 0);
     bodyRig.add(torsoMesh);
 
-    /* Sculpted Collar Ring & Articulated Shoulder Rings */
-    const collarRing = new THREE.Mesh(new THREE.TorusGeometry(14.6, 2.35, 16, 36), brushedGoldMat);
+    const bellyPatch = new THREE.Mesh(new THREE.SphereGeometry(15.2, 30, 24), creamFluffMat);
+    bellyPatch.scale.set(0.96, 1.04, 0.42);
+    bellyPatch.position.set(0, -15.2, 16.5);
+    bodyRig.add(bellyPatch);
+
+    /* Tapered Fluffy Chest Fur-Ruff under Chin */
+    const chestFluffGroup = new THREE.Group();
+    chestFluffGroup.position.set(0, 0.8, 15.6);
+    [[-7.2, 0.5, -0.5, 0.45], [-3.6, -0.8, 0.8, 0.22], [0, -1.6, 1.6, 0], [3.6, -0.8, 0.8, -0.22], [7.2, 0.5, -0.5, -0.45]].forEach(function (t) {
+      const tuft = new THREE.Mesh(new THREE.ConeGeometry(4.6, 9.2, 14), creamFluffMat);
+      tuft.rotation.x = Math.PI + 0.35;
+      tuft.rotation.z = t[3];
+      tuft.scale.set(1.1, 1, 0.65);
+      tuft.position.set(t[0], t[1], t[2]);
+      chestFluffGroup.add(tuft);
+    });
+    bodyRig.add(chestFluffGroup);
+
+    const collarRing = new THREE.Mesh(new THREE.TorusGeometry(15.2, 1.9, 16, 36), leatherMat);
     collarRing.rotation.x = Math.PI / 2;
-    collarRing.position.set(0, 3.2, 0);
+    collarRing.position.set(0, 3.0, 0);
     bodyRig.add(collarRing);
 
-    const shoulderRingL = new THREE.Mesh(new THREE.TorusGeometry(5.6, 1.25, 12, 24), brushedGoldMat);
-    shoulderRingL.rotation.y = Math.PI / 2;
+    const shoulderRingL = new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16), plushFurMat);
     shoulderRingL.position.set(-19.5, -4, 1);
     bodyRig.add(shoulderRingL);
     const shoulderRingR = shoulderRingL.clone();
     shoulderRingR.position.x = 19.5;
     bodyRig.add(shoulderRingR);
 
-    /* JPA-360° Chest Reactor Core */
-    const chestBezel = new THREE.Mesh(new THREE.TorusGeometry(7.0, 1.45, 14, 28), brushedGoldMat);
-    chestBezel.position.set(0, -12, 18.2);
+    /* Tiny Polished Golden JPA Bell Charm on Collar */
+    const chestBezel = new THREE.Mesh(new THREE.SphereGeometry(4.4, 22, 20), brushedGoldMat);
+    chestBezel.position.set(0, -1.6, 19.2);
     bodyRig.add(chestBezel);
-    const chestInnerRing = new THREE.Mesh(new THREE.TorusGeometry(5.3, 0.6, 10, 24), obsidianMat);
-    chestInnerRing.position.set(0, -12, 18.5);
+    const chestInnerRing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.1, 1.4), obsidianMat);
+    chestInnerRing.position.set(0, -2.6, 22.8);
     bodyRig.add(chestInnerRing);
-    const chestCore = new THREE.Mesh(new THREE.CircleGeometry(5.1, 24), reactorCoreMat);
-    chestCore.position.set(0, -12, 18.7);
+    const chestCore = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), reactorCoreMat);
+    chestCore.position.set(0, -0.2, 23.4);
     bodyRig.add(chestCore);
 
-    /* Dual-Core Plasma Jetpack */
-    const jetpack = new THREE.Group();
-    jetpack.position.set(0, -13, -17);
-    bodyRig.add(jetpack);
-    jetpack.add(new THREE.Mesh(new THREE.BoxGeometry(19.5, 18.5, 9.2), obsidianMat));
-    const jetGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(20.2, 2.2, 9.6), brushedGoldMat);
-    jetGoldTrim.position.set(0, 5, 0);
-    jetpack.add(jetGoldTrim);
+    /* Cute Fluffy Pom-Pom Tail at the back */
+    const pomTail = new THREE.Group();
+    pomTail.position.set(0, -24, -19.5);
+    const mainPom = new THREE.Mesh(new THREE.SphereGeometry(7.8, 22, 20), creamFluffMat);
+    const subPomL = new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16), creamFluffMat);
+    subPomL.position.set(-3.5, 2.2, -1.5);
+    const subPomR = new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16), creamFluffMat);
+    subPomR.position.set(3.5, 2.2, -1.5);
+    pomTail.add(mainPom, subPomL, subPomR);
+    bodyRig.add(pomTail);
 
-    const nozzleL = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.5, 7.2, 18), brushedGoldMat);
-    nozzleL.position.set(-5.6, -10.2, 0);
+    /* Mini Cloud-Wing Boosters */
+    const jetpack = new THREE.Group();
+    jetpack.position.set(0, -11, -17.5);
+    bodyRig.add(jetpack);
+    [-9.8, 9.8].forEach(function (wx) {
+      const dir = wx < 0 ? -1 : 1;
+      const wing = new THREE.Group();
+      wing.position.set(wx, 3, 0);
+      wing.rotation.z = dir * -0.24;
+      const f1 = new THREE.Mesh(new THREE.CapsuleGeometry(3.6, 9.5, 10, 14), creamFluffMat);
+      f1.rotation.z = dir * 0.48;
+      const f2 = new THREE.Mesh(new THREE.CapsuleGeometry(3.0, 7.5, 10, 14), creamFluffMat);
+      f2.position.set(dir * 3.5, -3.5, 0);
+      f2.rotation.z = dir * 0.62;
+      wing.add(f1, f2);
+      jetpack.add(wing);
+    });
+
+    const nozzleL = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.2, 4.8, 16), brushedGoldMat);
+    nozzleL.position.set(-5.6, -9.2, 0);
     jetpack.add(nozzleL);
     const nozzleR = nozzleL.clone();
     nozzleR.position.x = 5.6;
     jetpack.add(nozzleR);
 
-    const flameOuterMat = new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.78 });
-    const flameInnerMat = new THREE.MeshBasicMaterial({ color: 0xFEF08A, transparent: true, opacity: 0.95 });
+    const flameOuterMat = new THREE.MeshBasicMaterial({ color: 0xFDE68A, transparent: true, opacity: 0.65 });
+    const flameInnerMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.9 });
     const flameL = new THREE.Group();
-    flameL.position.set(-5.6, -19.5, 0);
-    const flameOuterL = new THREE.Mesh(new THREE.ConeGeometry(3.8, 15.5, 16), flameOuterMat);
+    flameL.position.set(-5.6, -16.2, 0);
+    const flameOuterL = new THREE.Mesh(new THREE.ConeGeometry(3.0, 11.5, 16), flameOuterMat);
     flameOuterL.rotation.x = Math.PI;
-    const flameInnerL = new THREE.Mesh(new THREE.ConeGeometry(2.0, 10.5, 12), flameInnerMat);
+    const flameInnerL = new THREE.Mesh(new THREE.ConeGeometry(1.7, 7.8, 12), flameInnerMat);
     flameInnerL.rotation.x = Math.PI;
-    flameInnerL.position.y = 2;
+    flameInnerL.position.y = 1.5;
     flameL.add(flameOuterL, flameInnerL);
     jetpack.add(flameL);
-
     const flameR = flameL.clone();
     flameR.position.x = 5.6;
     jetpack.add(flameR);
 
-    /* Head + Physical Clearcoat Glass Visor Dome */
+    /* ========================================================================
+       SQUISHY PLUSH HEAD + TAPERED FUR CHEEK TUFTS + 3D SNOUT & NOSE + EARS
+       ======================================================================== */
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 21, 0);
+    headGroup.position.set(0, 22.5, 0);
     bodyRig.add(headGroup);
 
-    const headGeo = new THREE.SphereGeometry(26, 38, 32, -Math.PI / 2, Math.PI * 2);
-    headGeo.scale(1.12, 0.94, 0.98);
+    const headGeo = new THREE.SphereGeometry(27.5, 44, 38, -Math.PI / 2, Math.PI * 2);
+    headGeo.scale(1.16, 0.99, 1.03);
     headGroup.add(new THREE.Mesh(headGeo, headMat));
 
-    const visorBezelGeo = new THREE.SphereGeometry(26.55, 36, 28, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.25, Math.PI * 0.5);
-    visorBezelGeo.scale(1.12, 0.94, 0.995);
-    headGroup.add(new THREE.Mesh(visorBezelGeo, visorRimMat));
-
-    const visorScreenGeo = new THREE.SphereGeometry(27.0, 36, 28, Math.PI * 0.16, Math.PI * 0.68, Math.PI * 0.28, Math.PI * 0.44);
-    visorScreenGeo.scale(1.11, 0.93, 1);
-    headGroup.add(new THREE.Mesh(visorScreenGeo, new THREE.MeshBasicMaterial({ map: visorTex, toneMapped: false })));
-
-    const visorGlassGeo = new THREE.SphereGeometry(27.32, 36, 28, Math.PI * 0.16, Math.PI * 0.68, Math.PI * 0.28, Math.PI * 0.44);
-    visorGlassGeo.scale(1.11, 0.93, 1);
-    const visorGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xFFFFFF,
-      transparent: true,
-      opacity: 0.14,
-      roughness: 0.04,
-      metalness: 0.05,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04
+    // Tapered Pomeranian/Eevee Cheek Fur-Locks (soft outward fur tufts — zero earmuff balls!)
+    const cheekFluffGroup = new THREE.Group();
+    [-1, 1].forEach(function (dir) {
+      [
+        { y: -2.0, z: 7.0, rz: dir * -1.25, ry: dir * 0.28, r: 5.4, h: 12.5 },
+        { y: -6.8, z: 6.5, rz: dir * -1.48, ry: dir * 0.24, r: 5.8, h: 13.5 },
+        { y: -11.0, z: 5.5, rz: dir * -1.72, ry: dir * 0.20, r: 4.6, h: 10.5 }
+      ].forEach(function (tf) {
+        const lock = new THREE.Mesh(new THREE.CapsuleGeometry(tf.r * 0.58, tf.h * 0.42, 10, 16), headMat);
+        lock.scale.set(1.0, 1.0, 0.62);
+        lock.position.set(dir * 27.2, tf.y, tf.z);
+        lock.rotation.z = tf.rz;
+        lock.rotation.y = tf.ry;
+        cheekFluffGroup.add(lock);
+      });
     });
-    headGroup.add(new THREE.Mesh(visorGlassGeo, visorGlassMat));
+    headGroup.add(cheekFluffGroup);
 
-    /* Ear Pods with Glowing LED Accent Rings */
-    const earGeo = new THREE.CylinderGeometry(7.4, 7.4, 5.4, 24);
-    const earL = new THREE.Mesh(earGeo, earPodMat);
-    earL.rotation.z = Math.PI / 2;
-    earL.position.set(-29.6, 0, 0);
-    headGroup.add(earL);
-    const earR = earL.clone();
-    earR.position.x = 29.6;
-    headGroup.add(earR);
+    // Seamless Lit Fur-Blended Face Layer (transparent feathered edges + real fur bump!)
+    const visorScreenGeo = new THREE.SphereGeometry(27.85, 42, 34, Math.PI * 0.14, Math.PI * 0.72, Math.PI * 0.23, Math.PI * 0.54);
+    visorScreenGeo.scale(1.16, 0.99, 1.03);
+    const faceOverlayMat = new THREE.MeshPhysicalMaterial({
+      map: visorTex,
+      transparent: true,
+      bumpMap: furMaps.bumpTex,
+      bumpScale: 1.15,
+      roughness: 0.82,
+      metalness: 0.0,
+      sheen: 0.85,
+      sheenRoughness: 0.4,
+      sheenColor: new THREE.Color(0xFFF5E1),
+      depthWrite: false
+    });
+    headGroup.add(new THREE.Mesh(visorScreenGeo, faceOverlayMat));
 
-    const earGlowL = new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.65, 10, 24), reactorCoreMat);
-    earGlowL.rotation.y = Math.PI / 2;
-    earGlowL.position.set(-32.4, 0, 0);
-    headGroup.add(earGlowL);
-    const earGlowR = earGlowL.clone();
-    earGlowR.position.x = 32.4;
-    headGroup.add(earGlowR);
+    // Real 3D Protruding Plush Snout Puff + Glossy Chocolate-Heart Button Nose!
+    const snoutGroup = new THREE.Group();
+    const muzzlePuff = new THREE.Mesh(new THREE.SphereGeometry(7.2, 24, 20), creamFluffMat);
+    muzzlePuff.scale.set(1.26, 0.88, 0.52);
+    muzzlePuff.position.set(0, -4.4, 27.2);
+    snoutGroup.add(muzzlePuff);
 
-    /* Signature Antenna */
+    const nose3D = new THREE.Mesh(new THREE.SphereGeometry(2.45, 20, 18), softNoseMat);
+    nose3D.scale.set(1.28, 0.92, 0.78);
+    nose3D.position.set(0, -2.0, 30.8);
+    snoutGroup.add(nose3D);
+
+    // Cute 3D "ω" puppy-teddy smile & tiny pink tongue right on the 3D plush muzzle!
+    [-1.95, 1.95].forEach(function (mxPos) {
+      const smileArc = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.48, 10, 20, Math.PI), softNoseMat);
+      smileArc.rotation.z = Math.PI;
+      smileArc.position.set(mxPos, -4.6, 30.2);
+      snoutGroup.add(smileArc);
+    });
+    const tinyTongue = new THREE.Mesh(new THREE.SphereGeometry(1.45, 14, 12), pinkBeanMat);
+    tinyTongue.scale.set(1.05, 0.85, 0.45);
+    tinyTongue.position.set(0, -6.3, 29.8);
+    snoutGroup.add(tinyTongue);
+    headGroup.add(snoutGroup);
+
+    /* Ultra-Cute Round Plush Teddy/Puppy Ears with Fluffy Base & Rosy Pink Hollow */
+    function makeFluffyEar(dir) {
+      const earPivot = new THREE.Group();
+      earPivot.position.set(dir * 22.8, 19.8, -1.0);
+      earPivot.rotation.z = dir * -0.34;
+      earPivot.rotation.y = dir * -0.14;
+
+      const outerEar = new THREE.Mesh(new THREE.SphereGeometry(11.4, 28, 24), earPodMat);
+      outerEar.scale.set(1.08, 1.14, 0.64);
+      earPivot.add(outerEar);
+
+      const innerEar = new THREE.Mesh(new THREE.SphereGeometry(7.2, 22, 18), pinkBeanMat);
+      innerEar.scale.set(0.94, 1.0, 0.34);
+      innerEar.position.set(0, -0.6, 5.4);
+      earPivot.add(innerEar);
+
+      headGroup.add(earPivot);
+      return earPivot;
+    }
+    const earL = makeFluffyEar(-1);
+    const earR = makeFluffyEar(1);
+
+    /* Cute Soft Plump Cloud-Fur Forehead Floof on Top of Head */
     const antennaGroup = new THREE.Group();
-    antennaGroup.position.set(0, 24, 0);
+    antennaGroup.position.set(0, 25.8, 5.5);
     headGroup.add(antennaGroup);
-    const antStem = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.9, 10.5, 14), obsidianMat);
-    antStem.position.y = 4.2;
-    antennaGroup.add(antStem);
-    const antTip = new THREE.Mesh(new THREE.SphereGeometry(4.6, 20, 20), brushedGoldMat);
-    antTip.position.y = 11.4;
-    antennaGroup.add(antTip);
+    [
+      { x: 0.4, y: 2.2, z: 0.6, sx: 1.15, sy: 1.25, sz: 0.9, r: 4.4, rz: -0.28, mat: creamFluffMat },
+      { x: -3.4, y: 1.2, z: -0.4, sx: 1.05, sy: 1.1, sz: 0.85, r: 3.6, rz: 0.35, mat: honeyFurMat },
+      { x: 3.6, y: 1.0, z: -0.2, sx: 1.0, sy: 1.05, sz: 0.85, r: 3.4, rz: -0.42, mat: creamFluffMat }
+    ].forEach(function (ft) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(ft.r, 18, 16), ft.mat);
+      puff.scale.set(ft.sx, ft.sy, ft.sz);
+      puff.position.set(ft.x, ft.y, ft.z);
+      puff.rotation.z = ft.rz;
+      antennaGroup.add(puff);
+    });
 
     /* ========================================================================
        1024x1024 HIGH-RESOLUTION PROCEDURAL OUTFIT TEXTURES (ALL 5 UPGRADED)
@@ -1199,38 +1446,19 @@
       cx.fillStyle = grd;
       cx.fillRect(0, 0, 1024, 1024);
 
-      /* Subtle cotton fleece weave */
-      cx.fillStyle = "rgba(255,255,255,0.022)";
-      for (let y = 0; y < 1024; y += 6) {
-        cx.fillRect(0, y, 1024, 2);
-      }
+      cx.fillStyle = "rgba(255,255,255,0.025)";
+      for (let y = 0; y < 1024; y += 6) cx.fillRect(0, y, 1024, 2);
 
-      /* Kangaroo pocket & ribbed hem */
       cx.fillStyle = "#181C24";
       cx.strokeStyle = "rgba(245,158,11,0.35)";
       cx.lineWidth = 5;
       cx.beginPath();
-      cx.moveTo(356, 560);
-      cx.lineTo(668, 560);
-      cx.lineTo(712, 740);
-      cx.lineTo(312, 740);
+      cx.moveTo(356, 560); cx.lineTo(668, 560); cx.lineTo(712, 740); cx.lineTo(312, 740);
       cx.closePath();
-      cx.fill();
-      cx.stroke();
+      cx.fill(); cx.stroke();
 
-      /* Ribbed bottom waistband */
       cx.fillStyle = "#0D1016";
       cx.fillRect(0, 760, 1024, 96);
-      cx.strokeStyle = "rgba(255,255,255,0.06)";
-      cx.lineWidth = 3;
-      for (let x = 16; x < 1024; x += 20) {
-        cx.beginPath();
-        cx.moveTo(x, 760);
-        cx.lineTo(x, 856);
-        cx.stroke();
-      }
-
-      /* Brushed Gold JPA 360° Chest Stencil Tag */
       cx.fillStyle = "#F59E0B";
       cx.font = "900 54px Inter, sans-serif";
       cx.textAlign = "center";
@@ -1246,59 +1474,25 @@
 
     function makeTuxedoTex() {
       const cv = document.createElement("canvas");
-      cv.width = 1024;
-      cv.height = 1024;
+      cv.width = 1024; cv.height = 1024;
       const cx = cv.getContext("2d");
       cx.fillStyle = "#0B0D13";
       cx.fillRect(0, 0, 1024, 1024);
 
-      /* White pleated dress shirt V-bib */
       cx.fillStyle = "#F8FAFC";
       cx.beginPath();
-      cx.moveTo(392, 180);
-      cx.lineTo(632, 180);
-      cx.lineTo(542, 680);
-      cx.lineTo(482, 680);
+      cx.moveTo(392, 180); cx.lineTo(632, 180); cx.lineTo(542, 680); cx.lineTo(482, 680);
       cx.closePath();
       cx.fill();
 
-      /* Pleat lines */
-      cx.strokeStyle = "rgba(15,23,42,0.14)";
-      cx.lineWidth = 3;
-      for (let x = 442; x <= 582; x += 20) {
-        cx.beginPath();
-        cx.moveTo(x, 200);
-        cx.lineTo(512 + (x - 512) * 0.35, 670);
-        cx.stroke();
-      }
-
-      /* Satin peak lapels */
       cx.fillStyle = "#1A1F2B";
       cx.strokeStyle = "rgba(245,158,11,0.45)";
       cx.lineWidth = 4;
-      cx.beginPath();
-      cx.moveTo(392, 180);
-      cx.lineTo(316, 350);
-      cx.lineTo(476, 680);
-      cx.closePath();
-      cx.fill();
-      cx.stroke();
+      cx.beginPath(); cx.moveTo(392, 180); cx.lineTo(316, 350); cx.lineTo(476, 680); cx.closePath(); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.moveTo(632, 180); cx.lineTo(708, 350); cx.lineTo(548, 680); cx.closePath(); cx.fill(); cx.stroke();
 
-      cx.beginPath();
-      cx.moveTo(632, 180);
-      cx.lineTo(708, 350);
-      cx.lineTo(548, 680);
-      cx.closePath();
-      cx.fill();
-      cx.stroke();
-
-      /* Gold shirt studs & satin cummerbund */
       cx.fillStyle = "#F59E0B";
-      [340, 430, 520, 610].forEach(function (y) {
-        cx.beginPath();
-        cx.arc(512, y, 10, 0, Math.PI * 2);
-        cx.fill();
-      });
+      [340, 430, 520, 610].forEach(function (y) { cx.beginPath(); cx.arc(512, y, 10, 0, Math.PI * 2); cx.fill(); });
       cx.fillStyle = "#141821";
       cx.fillRect(0, 685, 1024, 90);
       cx.strokeStyle = "#F59E0B";
@@ -1312,36 +1506,21 @@
 
     function makeSpiderHeadTex() {
       const cv = document.createElement("canvas");
-      cv.width = 1024;
-      cv.height = 1024;
+      cv.width = 1024; cv.height = 1024;
       const cx = cv.getContext("2d");
       const grd = cx.createRadialGradient(512, 460, 60, 512, 512, 620);
-      grd.addColorStop(0, "#EF232A");
-      grd.addColorStop(1, "#A50F15");
+      grd.addColorStop(0, "#F43F5E");
+      grd.addColorStop(1, "#BE123C");
       cx.fillStyle = grd;
       cx.fillRect(0, 0, 1024, 1024);
 
-      /* Honeycomb micro-pattern */
-      cx.fillStyle = "rgba(0,0,0,0.08)";
-      for (let y = 0; y < 1024; y += 16) {
-        for (let x = (y % 32 === 0 ? 0 : 8); x < 1024; x += 16) {
-          cx.fillRect(x, y, 5, 5);
-        }
-      }
-
-      /* Shaded 3D raised gunmetal webbing */
-      cx.strokeStyle = "rgba(10,12,18,0.68)";
+      cx.strokeStyle = "rgba(10,12,18,0.52)";
       cx.lineWidth = 6;
       for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 10) {
-        cx.beginPath();
-        cx.moveTo(512, 512);
-        cx.lineTo(512 + Math.cos(ang) * 760, 512 + Math.sin(ang) * 760);
-        cx.stroke();
+        cx.beginPath(); cx.moveTo(512, 512); cx.lineTo(512 + Math.cos(ang) * 760, 512 + Math.sin(ang) * 760); cx.stroke();
       }
       for (let rad = 76; rad <= 720; rad += 82) {
-        cx.beginPath();
-        cx.arc(512, 512, rad, 0, Math.PI * 2);
-        cx.stroke();
+        cx.beginPath(); cx.arc(512, 512, rad, 0, Math.PI * 2); cx.stroke();
       }
       const tx = new THREE.CanvasTexture(cv);
       tx.colorSpace = THREE.SRGBColorSpace;
@@ -1350,75 +1529,23 @@
 
     function makeSpiderTorsoTex() {
       const cv = document.createElement("canvas");
-      cv.width = 1024;
-      cv.height = 1024;
+      cv.width = 1024; cv.height = 1024;
       const cx = cv.getContext("2d");
-
-      /* Deep metallic Spider-Blue flanks */
       const blueGrd = cx.createLinearGradient(0, 0, 0, 1024);
-      blueGrd.addColorStop(0, "#1D4ED8");
-      blueGrd.addColorStop(1, "#0F297A");
+      blueGrd.addColorStop(0, "#2563EB"); blueGrd.addColorStop(1, "#1E3A8A");
       cx.fillStyle = blueGrd;
       cx.fillRect(0, 0, 1024, 1024);
 
-      /* Red shoulders & sculpted V-chest panel */
-      cx.fillStyle = "#DC1F26";
+      cx.fillStyle = "#E11D48";
       cx.fillRect(0, 0, 1024, 290);
       cx.beginPath();
-      cx.moveTo(312, 280);
-      cx.lineTo(712, 280);
-      cx.lineTo(644, 790);
-      cx.lineTo(512, 875);
-      cx.lineTo(380, 790);
+      cx.moveTo(312, 280); cx.lineTo(712, 280); cx.lineTo(644, 790); cx.lineTo(512, 875); cx.lineTo(380, 790);
       cx.closePath();
       cx.fill();
 
-      /* Raised webbing across red chest & shoulders */
-      cx.strokeStyle = "rgba(11,13,18,0.55)";
-      cx.lineWidth = 5;
-      for (let y = 52; y < 850; y += 68) {
-        cx.beginPath();
-        cx.moveTo(295, y);
-        cx.quadraticCurveTo(512, y + 22, 729, y);
-        cx.stroke();
-      }
-      for (let x = 340; x <= 684; x += 56) {
-        cx.beginPath();
-        cx.moveTo(x, 0);
-        cx.lineTo(512 + (x - 512) * 0.62, 855);
-        cx.stroke();
-      }
-
-      /* Front 8-legged Black Spider Emblem (UV center x=512, y=470) */
-      function drawSpiderEmblem(cxPos, cyPos, color, scale) {
-        cx.save();
-        cx.translate(cxPos, cyPos);
-        cx.scale(scale, scale);
-        cx.fillStyle = color;
-        cx.strokeStyle = color;
-        cx.lineWidth = 8.5;
-        cx.lineCap = "round";
-        cx.beginPath();
-        cx.ellipse(0, 10, 22, 32, 0, 0, Math.PI * 2);
-        cx.fill();
-        cx.beginPath();
-        cx.arc(0, -34, 15, 0, Math.PI * 2);
-        cx.fill();
-        [
-          [-54, -56], [-72, -14], [-68, 36], [-46, 78],
-          [54, -56], [72, -14], [68, 36], [46, 78]
-        ].forEach(function (lg) {
-          cx.beginPath();
-          cx.moveTo(0, -4);
-          cx.quadraticCurveTo(lg[0], lg[1] * 0.35, lg[0] * 1.28, lg[1] * 1.35);
-          cx.stroke();
-        });
-        cx.restore();
-      }
-      drawSpiderEmblem(512, 470, "#090B10", 1.05);
-      /* Classic Red Back Spider Emblem (UV wrap edges x=48 & x=976) */
-      drawSpiderEmblem(32, 470, "#EF232A", 0.9);
-      drawSpiderEmblem(992, 470, "#EF232A", 0.9);
+      cx.fillStyle = "#090B10";
+      cx.beginPath(); cx.ellipse(512, 480, 22, 32, 0, 0, Math.PI * 2); cx.fill();
+      cx.beginPath(); cx.arc(512, 436, 15, 0, Math.PI * 2); cx.fill();
 
       const tx = new THREE.CanvasTexture(cv);
       tx.colorSpace = THREE.SRGBColorSpace;
@@ -1427,45 +1554,23 @@
 
     function makeBatmanTorsoTex() {
       const cv = document.createElement("canvas");
-      cv.width = 1024;
-      cv.height = 1024;
+      cv.width = 1024; cv.height = 1024;
       const cx = cv.getContext("2d");
-
       const armorGrd = cx.createLinearGradient(0, 0, 0, 1024);
-      armorGrd.addColorStop(0, "#323846");
-      armorGrd.addColorStop(1, "#171A22");
+      armorGrd.addColorStop(0, "#323846"); armorGrd.addColorStop(1, "#171A22");
       cx.fillStyle = armorGrd;
       cx.fillRect(0, 0, 1024, 1024);
 
-      /* Beveled Carbon-Kevlar Chest & Ab Armor Plates */
-      cx.strokeStyle = "#0B0D12";
-      cx.lineWidth = 10;
-      cx.fillStyle = "#262B36";
-      [[350, 500, 150, 86], [524, 500, 150, 86], [362, 602, 138, 80], [524, 602, 138, 80]].forEach(function (pl) {
-        cx.fillRect(pl[0], pl[1], pl[2], pl[3]);
-        cx.strokeRect(pl[0], pl[1], pl[2], pl[3]);
-      });
-
-      /* Gold-Rimmed Tactical Black Bat Emblem (UV center x=512, y=396) */
       cx.fillStyle = "#090B10";
       cx.strokeStyle = "#F59E0B";
       cx.lineWidth = 9;
       cx.beginPath();
-      cx.moveTo(512, 342);
-      cx.lineTo(528, 364);
-      cx.lineTo(540, 340);
-      cx.lineTo(554, 366);
-      cx.quadraticCurveTo(610, 348, 636, 396);
-      cx.quadraticCurveTo(588, 402, 574, 434);
-      cx.quadraticCurveTo(540, 414, 512, 444);
-      cx.quadraticCurveTo(484, 414, 450, 434);
-      cx.quadraticCurveTo(436, 402, 388, 396);
-      cx.quadraticCurveTo(414, 348, 470, 366);
-      cx.lineTo(484, 340);
-      cx.lineTo(496, 364);
-      cx.closePath();
-      cx.fill();
-      cx.stroke();
+      cx.moveTo(512, 342); cx.lineTo(528, 364); cx.lineTo(540, 340); cx.lineTo(554, 366);
+      cx.quadraticCurveTo(610, 348, 636, 396); cx.quadraticCurveTo(588, 402, 574, 434);
+      cx.quadraticCurveTo(540, 414, 512, 444); cx.quadraticCurveTo(484, 414, 450, 434);
+      cx.quadraticCurveTo(436, 402, 388, 396); cx.quadraticCurveTo(414, 348, 470, 366);
+      cx.lineTo(484, 340); cx.lineTo(496, 364); cx.closePath();
+      cx.fill(); cx.stroke();
 
       const tx = new THREE.CanvasTexture(cv);
       tx.colorSpace = THREE.SRGBColorSpace;
@@ -1479,86 +1584,60 @@
     const batTorsoTex = makeBatmanTorsoTex();
 
     /* ========================================================================
-       UPGRADED 3D COSTUME ACCESSORIES (OUTFITS 1, 2, 3, 4)
+       UPGRADED 3D COSTUME ACCESSORIES FOR OUR FLUFFY CUB (OUTFITS 1, 2, 3, 4)
        ======================================================================== */
-    /* Outfit 1: Gold Glasses with Tinted Lenses + Ribbed Beanie + Gold-Tipped Hoodie Cords */
     const glassesGroup = new THREE.Group();
     glassesGroup.visible = false;
-    const lensTintMat = new THREE.MeshPhysicalMaterial({
-      color: 0xF59E0B,
-      transparent: true,
-      opacity: 0.22,
-      roughness: 0.08,
-      metalness: 0.1
-    });
-    [-9.6, 9.6].forEach(function (gx) {
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(7.3, 1.2, 12, 28), brushedGoldMat);
-      rim.position.set(gx, 1, 27.8);
+    const lensTintMat = new THREE.MeshPhysicalMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.2, roughness: 0.08 });
+    [-10.2, 10.2].forEach(function (gx) {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(7.8, 1.15, 12, 28), brushedGoldMat);
+      rim.position.set(gx, 1.5, 29.2);
       glassesGroup.add(rim);
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(6.6, 24), lensTintMat);
-      lens.position.set(gx, 1, 27.9);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(7.1, 24), lensTintMat);
+      lens.position.set(gx, 1.5, 29.3);
       glassesGroup.add(lens);
-      const temple = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.2, 24), brushedGoldMat);
-      temple.position.set(gx > 0 ? 17.2 : -17.2, 1.5, 16);
-      glassesGroup.add(temple);
     });
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.3, 1.3), brushedGoldMat);
-    bridge.position.set(0, 1.4, 28.0);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.3, 1.3), brushedGoldMat);
+    bridge.position.set(0, 1.9, 29.4);
     glassesGroup.add(bridge);
     headGroup.add(glassesGroup);
 
     const hoodCollar = new THREE.Group();
     hoodCollar.visible = false;
-    const hoodTorus = new THREE.Mesh(new THREE.TorusGeometry(17.6, 4.4, 16, 32), new THREE.MeshStandardMaterial({ color: 0x1A1E27, roughness: 0.82 }));
+    const hoodTorus = new THREE.Mesh(new THREE.TorusGeometry(18.0, 4.2, 16, 32), new THREE.MeshStandardMaterial({ color: 0x1A1E27, roughness: 0.85 }));
     hoodTorus.rotation.x = Math.PI / 2;
     hoodTorus.position.set(0, 1.6, 0);
     hoodCollar.add(hoodTorus);
-    [-5.2, 5.2].forEach(function (cxPos) {
-      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 11.5, 10), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.7 }));
-      cord.position.set(cxPos, -5.8, 18.9);
-      hoodCollar.add(cord);
-      const aglet = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.85, 3.2, 10), brushedGoldMat);
-      aglet.position.set(cxPos, -12.2, 18.9);
-      hoodCollar.add(aglet);
-    });
     bodyRig.add(hoodCollar);
 
     const beanieGroup = new THREE.Group();
     beanieGroup.visible = false;
-    const beanieKnitMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.88 });
-    const beanieGoldRibMat = new THREE.MeshStandardMaterial({ color: 0xC8963E, roughness: 0.55, metalness: 0.35 });
-    const bCuff = new THREE.Mesh(new THREE.TorusGeometry(23.4, 3.8, 16, 36), beanieKnitMat);
-    bCuff.scale.set(1.1, 1, 0.96);
-    bCuff.rotation.x = Math.PI / 2 + 0.12;
-    bCuff.position.set(0, 15.5, -1);
+    const beanieKnitMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.9 });
+    const beanieGoldRibMat = new THREE.MeshStandardMaterial({ color: 0xD9A441, roughness: 0.55, metalness: 0.35 });
+    const bCuff = new THREE.Mesh(new THREE.TorusGeometry(17.5, 3.4, 16, 32), beanieKnitMat);
+    bCuff.rotation.x = Math.PI / 2 + 0.14;
+    bCuff.position.set(0, 22.0, -1);
     beanieGroup.add(bCuff);
-    const bStripe = new THREE.Mesh(new THREE.TorusGeometry(23.6, 1.1, 12, 36), beanieGoldRibMat);
-    bStripe.scale.set(1.1, 1, 0.96);
-    bStripe.rotation.x = Math.PI / 2 + 0.12;
-    bStripe.position.set(0, 18.2, -1.2);
-    beanieGroup.add(bStripe);
-    const bDome = new THREE.Mesh(new THREE.SphereGeometry(24.4, 30, 22, 0, Math.PI * 2, 0, Math.PI * 0.48), beanieKnitMat);
-    bDome.scale.set(1.1, 0.92, 0.98);
-    bDome.rotation.x = 0.12;
-    bDome.position.set(0, 13.6, -1);
+    const bDome = new THREE.Mesh(new THREE.SphereGeometry(18.0, 26, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), beanieKnitMat);
+    bDome.rotation.x = 0.14;
+    bDome.position.set(0, 20.5, -1);
     beanieGroup.add(bDome);
-    const bPom = new THREE.Mesh(new THREE.SphereGeometry(4.8, 18, 18), beanieGoldRibMat);
-    bPom.position.set(0, 36.6, -4);
+    const bPom = new THREE.Mesh(new THREE.SphereGeometry(5.2, 18, 18), beanieGoldRibMat);
+    bPom.position.set(0, 39.5, -3.5);
     beanieGroup.add(bPom);
     headGroup.add(beanieGroup);
 
-    /* Outfit 2: Executive Silk Top Hat + 3D Silk Bow-Tie */
     const topHatGroup = new THREE.Group();
     topHatGroup.visible = false;
     const silkHatMat = new THREE.MeshPhysicalMaterial({ color: 0x0B0D13, roughness: 0.26, clearcoat: 0.7 });
-    const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(19.2, 19.2, 2.2, 32), silkHatMat);
-    hatBrim.position.set(0, 25, 0);
+    const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(16.8, 16.8, 2.2, 32), silkHatMat);
+    hatBrim.position.set(0, 26.2, 0);
     topHatGroup.add(hatBrim);
-    const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(13.2, 12.2, 17.5, 32), silkHatMat);
-    hatCrown.position.set(0, 34, 0);
+    const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(11.6, 10.8, 16.5, 32), silkHatMat);
+    hatCrown.position.set(0, 34.8, 0);
     topHatGroup.add(hatCrown);
-    const hatRibbon = new THREE.Mesh(new THREE.CylinderGeometry(12.55, 12.4, 3.4, 32), brushedGoldMat);
-    hatRibbon.position.set(0, 27.6, 0);
+    const hatRibbon = new THREE.Mesh(new THREE.CylinderGeometry(11.1, 10.95, 3.2, 32), brushedGoldMat);
+    hatRibbon.position.set(0, 28.6, 0);
     topHatGroup.add(hatRibbon);
     headGroup.add(topHatGroup);
 
@@ -1566,52 +1645,62 @@
     bowTieGroup.visible = false;
     const leftBow = new THREE.Mesh(new THREE.ConeGeometry(5.2, 8.6, 12), brushedGoldMat);
     leftBow.rotation.z = -Math.PI / 2;
-    leftBow.position.set(-4.3, 2, 16.8);
+    leftBow.position.set(-4.3, 2, 17.6);
     bowTieGroup.add(leftBow);
     const rightBow = new THREE.Mesh(new THREE.ConeGeometry(5.2, 8.6, 12), brushedGoldMat);
     rightBow.rotation.z = Math.PI / 2;
-    rightBow.position.set(4.3, 2, 16.8);
+    rightBow.position.set(4.3, 2, 17.6);
     bowTieGroup.add(rightBow);
     const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(2.7, 14, 14), obsidianMat);
-    bowKnot.position.set(0, 2, 17.3);
+    bowKnot.position.set(0, 2, 18.1);
     bowTieGroup.add(bowKnot);
     bodyRig.add(bowTieGroup);
 
-    /* Arms, Legs & Outfit 3 Web-Shooters + Outfit 4 Batman Gauntlet Fins */
+    /* Chubby Plush Arms & Legs with Adorable Pink Toe-Bean Paws! */
     const webShooters = [];
     const batGauntletFins = [];
 
     function makeArm(dir) {
       const arm = new THREE.Group();
-      arm.position.set(dir * 22, -4, 1);
-      const upper = new THREE.Mesh(new THREE.CapsuleGeometry(4.6, 9, 12, 18), limbMat);
-      upper.position.set(dir * 2, -8, 0);
+      arm.position.set(dir * 22.5, -4, 1.5);
+      const upper = new THREE.Mesh(new THREE.CapsuleGeometry(5.4, 8.5, 14, 20), limbMat);
+      upper.position.set(dir * 2, -7.8, 0);
       arm.add(upper);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(5.3, 18, 18), accentMat);
-      hand.position.set(dir * 2.5, -16, 1);
+
+      // Plump fluffy round paw
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(6.0, 20, 20), creamFluffMat);
+      hand.scale.set(1.04, 0.95, 0.92);
+      hand.position.set(dir * 2.5, -15.5, 1.2);
       arm.add(hand);
 
-      /* Outfit 3: 3D Metallic Wrist Web-Shooters */
+      // Squishy Pink Paw Pad + 3 Tiny Toe Beans!
+      const mainPad = new THREE.Mesh(new THREE.SphereGeometry(2.5, 14, 12), pinkBeanMat);
+      mainPad.scale.set(1.1, 0.95, 0.45);
+      mainPad.position.set(dir * 2.5, -16.0, 6.2);
+      arm.add(mainPad);
+      [[-1.8, 2.3], [0, 2.8], [1.8, 2.3]].forEach(function (b) {
+        const bean = new THREE.Mesh(new THREE.SphereGeometry(1.05, 10, 10), pinkBeanMat);
+        bean.scale.set(1, 1.15, 0.45);
+        bean.position.set(dir * 2.5 + b[0], -15.8 + b[1], 6.1);
+        arm.add(bean);
+      });
+
       const shooter = new THREE.Group();
       shooter.visible = false;
-      const cuff = new THREE.Mesh(new THREE.TorusGeometry(4.7, 1.05, 10, 20), chromeMat);
+      const cuff = new THREE.Mesh(new THREE.TorusGeometry(5.3, 1.05, 10, 20), chromeMat);
       cuff.rotation.x = Math.PI / 2;
-      cuff.position.set(dir * 2.3, -12.6, 0.5);
+      cuff.position.set(dir * 2.3, -12.2, 0.5);
       shooter.add(cuff);
-      const barrel = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.2, 2.6), new THREE.MeshStandardMaterial({ color: 0xDC1F26, metalness: 0.5, roughness: 0.3 }));
-      barrel.position.set(dir * 2.3, -12.8, 5.2);
-      shooter.add(barrel);
       arm.add(shooter);
       webShooters.push(shooter);
 
-      /* Outfit 4: 3-Fin Tactical Dark-Knight Forearm Gauntlet Blades */
       const fins = new THREE.Group();
       fins.visible = false;
-      const finMat = new THREE.MeshPhysicalMaterial({ color: 0x0B0D12, roughness: 0.25, metalness: 0.45, clearcoat: 0.6 });
+      const finMat = new THREE.MeshPhysicalMaterial({ color: 0x0B0D12, roughness: 0.25, metalness: 0.45 });
       [-5.8, -8.6, -11.4].forEach(function (fy, idx) {
-        const fin = new THREE.Mesh(new THREE.ConeGeometry(1.4, 5.4 - idx * 0.5, 4), finMat);
+        const fin = new THREE.Mesh(new THREE.ConeGeometry(1.4, 5.2 - idx * 0.5, 4), finMat);
         fin.rotation.z = dir * -1.15;
-        fin.position.set(dir * 7.2, fy, -0.5);
+        fin.position.set(dir * 7.8, fy, -0.5);
         fins.add(fin);
       });
       arm.add(fins);
@@ -1623,29 +1712,36 @@
 
     const armL = makeArm(-1);
     const armR = makeArm(1);
-    const pointFinger = new THREE.Mesh(new THREE.CapsuleGeometry(1.75, 7.5, 8, 12), accentMat);
-    pointFinger.position.set(-4.5, -22, 2);
+    const pointFinger = new THREE.Mesh(new THREE.CapsuleGeometry(1.9, 6.5, 8, 12), creamFluffMat);
+    pointFinger.position.set(-4.5, -21, 2);
     pointFinger.rotation.z = 0.25;
     pointFinger.visible = false;
     armL.add(pointFinger);
 
     function makeLeg(dir) {
       const leg = new THREE.Group();
-      leg.position.set(dir * 8.5, -31, 0);
-      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(4.8, 5, 10, 16), limbMat);
-      shin.position.set(0, -6, 1);
+      leg.position.set(dir * 9.0, -31, 0);
+      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(5.5, 4.8, 12, 18), limbMat);
+      shin.position.set(0, -5.8, 1);
       leg.add(shin);
-      const boot = new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16), accentMat);
-      boot.scale.set(1, 0.56, 1.28);
-      boot.position.set(0, -11, 2.5);
+
+      // Plump fluffy foot paw + pink sole pad
+      const boot = new THREE.Mesh(new THREE.SphereGeometry(6.0, 18, 18), creamFluffMat);
+      boot.scale.set(1.05, 0.65, 1.28);
+      boot.position.set(0, -10.8, 2.8);
       leg.add(boot);
+
+      const footBean = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 12), pinkBeanMat);
+      footBean.scale.set(1.0, 0.35, 1.1);
+      footBean.position.set(0, -13.9, 3.2);
+      leg.add(footBean);
+
       bodyRig.add(leg);
       return leg;
     }
     const legL = makeLeg(-1);
     const legR = makeLeg(1);
 
-    /* Outfit 3: 3D Braided Spider-Web Rappel Line */
     const spWeb = new THREE.Mesh(
       new THREE.CylinderGeometry(1.15, 0.9, 980, 10),
       new THREE.MeshBasicMaterial({ color: 0xF8FAFC, transparent: true, opacity: 0.92 })
@@ -1653,64 +1749,47 @@
     spWeb.visible = false;
     scene.add(spWeb);
 
-    /* Outfit 4: Sculpted Cowl Ears + 3D Gold Utility Belt + Multi-Segment Billowing Bat-Cape */
     const batEars = new THREE.Group();
     batEars.visible = false;
-    const batCowlMat = new THREE.MeshPhysicalMaterial({ color: 0x11141B, roughness: 0.24, metalness: 0.28, clearcoat: 0.7 });
-    const earConeGeo = new THREE.ConeGeometry(4.4, 21, 4);
+    const batCowlMat = new THREE.MeshPhysicalMaterial({ color: 0x151821, roughness: 0.45 });
+    const earConeGeo = new THREE.ConeGeometry(4.6, 20, 12);
     const batEarL = new THREE.Mesh(earConeGeo, batCowlMat);
-    batEarL.position.set(-15.8, 28.5, -1);
-    batEarL.rotation.set(-0.1, 0.25, 0.07);
+    batEarL.position.set(-16.2, 29.5, -1);
+    batEarL.rotation.set(-0.1, 0.25, 0.12);
     const batEarR = new THREE.Mesh(earConeGeo, batCowlMat);
-    batEarR.position.set(15.8, 28.5, -1);
-    batEarR.rotation.set(-0.1, -0.25, -0.07);
+    batEarR.position.set(16.2, 29.5, -1);
+    batEarR.rotation.set(-0.1, -0.25, -0.12);
     batEars.add(batEarL, batEarR);
     headGroup.add(batEars);
 
     const batBelt3D = new THREE.Group();
     batBelt3D.visible = false;
     const beltGoldMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.24, metalness: 0.86 });
-    const beltRing = new THREE.Mesh(new THREE.TorusGeometry(17.8, 2.1, 14, 36), beltGoldMat);
-    beltRing.scale.set(1.02, 0.88, 1);
+    const beltRing = new THREE.Mesh(new THREE.TorusGeometry(18.5, 2.1, 14, 36), beltGoldMat);
+    beltRing.scale.set(1.04, 0.94, 1);
     beltRing.rotation.x = Math.PI / 2;
     beltRing.position.set(0, -23.5, 0);
     batBelt3D.add(beltRing);
     const beltBuckle = new THREE.Mesh(new THREE.BoxGeometry(7.2, 5.2, 3.2), beltGoldMat);
-    beltBuckle.position.set(0, -23.5, 16.5);
+    beltBuckle.position.set(0, -23.5, 17.8);
     batBelt3D.add(beltBuckle);
-    [-0.95, -0.55, 0.55, 0.95, -1.5, 1.5].forEach(function (ang) {
-      const pouch = new THREE.Mesh(new THREE.CapsuleGeometry(1.7, 2.8, 8, 12), beltGoldMat);
-      pouch.position.set(Math.sin(ang) * 18.2, -23.5, Math.cos(ang) * 16.0);
-      batBelt3D.add(pouch);
-    });
     bodyRig.add(batBelt3D);
 
     const batCapeGrp = new THREE.Group();
     batCapeGrp.visible = false;
-    batCapeGrp.position.set(0, 2, -15.5);
-    const capeMat = new THREE.MeshStandardMaterial({
-      color: 0x0A0C11,
-      roughness: 0.58,
-      metalness: 0.14,
-      side: THREE.DoubleSide
-    });
+    batCapeGrp.position.set(0, 2, -16.5);
+    const capeMat = new THREE.MeshStandardMaterial({ color: 0x0A0C11, roughness: 0.62, side: THREE.DoubleSide });
     const upperCape = new THREE.Mesh(new THREE.PlaneGeometry(34, 20, 8, 2), capeMat);
     upperCape.position.set(0, -10, 0);
     batCapeGrp.add(upperCape);
-
     const lowerCapePivot = new THREE.Group();
     lowerCapePivot.position.set(0, -19.5, 0);
     const scallopShape = new THREE.Shape();
-    scallopShape.moveTo(-17, 0);
-    scallopShape.lineTo(17, 0);
-    scallopShape.lineTo(29, -25);
-    scallopShape.quadraticCurveTo(21, -16, 14, -27);
-    scallopShape.quadraticCurveTo(7, -16, 0, -30);
-    scallopShape.quadraticCurveTo(-7, -16, -14, -27);
-    scallopShape.quadraticCurveTo(-21, -16, -29, -25);
+    scallopShape.moveTo(-17, 0); scallopShape.lineTo(17, 0); scallopShape.lineTo(29, -25);
+    scallopShape.quadraticCurveTo(21, -16, 14, -27); scallopShape.quadraticCurveTo(7, -16, 0, -30);
+    scallopShape.quadraticCurveTo(-7, -16, -14, -27); scallopShape.quadraticCurveTo(-21, -16, -29, -25);
     scallopShape.closePath();
-    const lowerCapeMesh = new THREE.Mesh(new THREE.ShapeGeometry(scallopShape), capeMat);
-    lowerCapePivot.add(lowerCapeMesh);
+    lowerCapePivot.add(new THREE.Mesh(new THREE.ShapeGeometry(scallopShape), capeMat));
     batCapeGrp.add(lowerCapePivot);
     bodyRig.add(batCapeGrp);
     const capeSegments = [batCapeGrp, lowerCapePivot];
@@ -1895,76 +1974,69 @@
     const dLegBL = makeDogLeg(-16, -9);
     const dLegBR = makeDogLeg(-16, 9);
 
-    /* Outfit Switcher Engine (0..4) */
+    /* Outfit Switcher Engine (0..4) — Preserves Fluffy Plush Fur Coat & Cute Ears! */
     function applyOutfit(idx) {
       bot.outfit = ((idx % 5) + 5) % 5;
-      if (outfitTagEl) outfitTagEl.textContent = OUTFIT_LABELS[bot.outfit];
 
-      /* Reset base materials */
-      headMat.map = null;
-      torsoMat.map = null;
-      headMat.color.setHex(0xF8FAFC);
-      torsoMat.color.setHex(0xF8FAFC);
-      limbMat.color.setHex(0xF8FAFC);
-      accentMat.color.setHex(0xD9A441);
-      earPodMat.color.setHex(0xD9A441);
-      visorRimMat.color.setHex(0x0D1017);
+      headMat.map = furMaps.colorTex;
+      headMat.bumpMap = furMaps.bumpTex;
+      headMat.normalMap = furMaps.normalTex;
+      torsoMat.map = furMaps.colorTex;
+      torsoMat.bumpMap = furMaps.bumpTex;
+      torsoMat.normalMap = furMaps.normalTex;
 
-      collarRing.visible = true;
-      shoulderRingL.visible = true;
-      shoulderRingR.visible = true;
-      chestBezel.visible = true;
-      chestInnerRing.visible = true;
-      chestCore.visible = true;
-      jetpack.visible = true;
+      headMat.color.setHex(0xFFFBF5);
+      torsoMat.color.setHex(0xFFFBF5);
+      limbMat.color.setHex(0xFFFBF5);
+      accentMat.color.setHex(0xE7C697);
+      earPodMat.color.setHex(0xE7C697);
+      visorRimMat.color.setHex(0xFFFDF9);
+
+      bellyPatch.visible = bot.outfit === 0;
+      snoutGroup.visible = bot.outfit !== 3;
+      torsoMat.bumpScale = bot.outfit === 0 ? 3.4 : 0.3;
+      torsoMat.normalMap = bot.outfit === 0 ? furMaps.normalTex : null;
+      headMat.bumpScale = bot.outfit === 3 || bot.outfit === 4 ? 0.35 : 3.4;
+      headMat.normalMap = bot.outfit === 3 || bot.outfit === 4 ? null : furMaps.normalTex;
+      chestFluffGroup.visible = bot.outfit === 0;
+      cheekFluffGroup.visible = bot.outfit !== 3;
+      earL.visible = bot.outfit !== 3 && bot.outfit !== 4;
+      earR.visible = bot.outfit !== 3 && bot.outfit !== 4;
+      pomTail.visible = bot.outfit !== 4;
+
+      collarRing.visible = bot.outfit === 0;
+      shoulderRingL.visible = bot.outfit === 0;
+      shoulderRingR.visible = bot.outfit === 0;
+      chestBezel.visible = bot.outfit === 0;
+      chestInnerRing.visible = bot.outfit === 0;
+      chestCore.visible = bot.outfit === 0;
+      jetpack.visible = bot.outfit !== 3 && bot.outfit !== 4;
 
       if (bot.outfit === 1) {
-        /* Outfit 1: Urban Store-Floor Streetwear */
+        /* Outfit 1: Fluffy Cub in Urban Store-Floor Hoodie & Beanie */
         torsoMat.color.setHex(0xFFFFFF);
         torsoMat.map = streetHoodieTex;
-        limbMat.color.setHex(0x1C202B);
-        accentMat.color.setHex(0xD9A441);
-        chestBezel.visible = false;
-        chestInnerRing.visible = false;
-        chestCore.visible = false;
+        limbMat.color.setHex(0x232732);
       } else if (bot.outfit === 2) {
-        /* Outfit 2: Boardroom Executive Tuxedo */
+        /* Outfit 2: Fluffy Cub in Boardroom Tuxedo & Top Hat */
         torsoMat.color.setHex(0xFFFFFF);
         torsoMat.map = tuxedoTex;
-        limbMat.color.setHex(0x0B0D13);
-        accentMat.color.setHex(0xD9A441);
-        chestBezel.visible = false;
-        chestInnerRing.visible = false;
-        chestCore.visible = false;
+        limbMat.color.setHex(0x141821);
       } else if (bot.outfit === 3) {
-        /* Outfit 3: Astro Spider-Man Pro */
+        /* Outfit 3: Fluffy Spider-Cub */
         headMat.color.setHex(0xFFFFFF);
         headMat.map = spHeadTex;
         torsoMat.color.setHex(0xFFFFFF);
         torsoMat.map = spTorsoTex;
-        limbMat.color.setHex(0x163FA8);
-        accentMat.color.setHex(0xDC1F26);
-        earPodMat.color.setHex(0xDC1F26);
-        visorRimMat.color.setHex(0x090B10);
-        collarRing.visible = false;
-        chestBezel.visible = false;
-        chestInnerRing.visible = false;
-        chestCore.visible = false;
-        jetpack.visible = false;
+        limbMat.color.setHex(0x2563EB);
+        visorRimMat.color.setHex(0x111318);
       } else if (bot.outfit === 4) {
-        /* Outfit 4: Astro Dark-Knight Batman Pro */
-        headMat.color.setHex(0x11141B);
+        /* Outfit 4: Fluffy Batman-Cub */
+        headMat.color.setHex(0x1A1E28);
         torsoMat.color.setHex(0xFFFFFF);
         torsoMat.map = batTorsoTex;
         limbMat.color.setHex(0x282D39);
-        accentMat.color.setHex(0x0B0D12);
-        earPodMat.color.setHex(0x11141B);
-        visorRimMat.color.setHex(0x090B10);
-        collarRing.visible = false;
-        chestBezel.visible = false;
-        chestInnerRing.visible = false;
-        chestCore.visible = false;
-        jetpack.visible = false;
+        visorRimMat.color.setHex(0x151821);
       }
 
       headMat.needsUpdate = true;
@@ -2342,7 +2414,11 @@
         headGroup.rotation.x = onLaptop || onBook ? 0.24 : lookY * 0.16;
         headGroup.rotation.y = onBook ? Math.sin(sec * 2.2) * 0.24 : lookX * 0.24;
         headGroup.rotation.z = Math.sin(sec * 2.1) * 0.04;
-        antennaGroup.rotation.z = -bodyRig.rotation.z * 1.35 + Math.sin(sec * 5.2) * 0.11;
+        antennaGroup.rotation.z = -bodyRig.rotation.z * 1.2 + Math.sin(sec * 5.2) * 0.14;
+        const earWiggle = (bot.mood === "happy" || bot.mood === "love" || bot.mood === "wave") ? Math.sin(sec * 13) * 0.16 : Math.sin(sec * 3.1) * 0.06;
+        earL.rotation.z = 0.34 + earWiggle;
+        earR.rotation.z = -0.34 - earWiggle;
+        pomTail.rotation.y = Math.sin(sec * (flyingFast ? 18 : 9.5)) * 0.28;
 
         let targetArmRZ = 0.22 + Math.sin(sec * 3.2) * 0.08;
         let targetArmLZ = -0.22 - Math.sin(sec * 3.2) * 0.08;
