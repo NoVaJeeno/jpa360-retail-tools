@@ -62,7 +62,7 @@
     '    <div class="lbl"><span>Durchschn. Rabatt</span><strong id="vDisc">15 %</strong></div>',
     '    <input type="range" id="rDisc" min="0" max="40" step="1" value="15" />',
     '    <div class="res"><span class="res-lbl">Verlorener Rohertrag<br/>pro Monat (DB I)</span><span class="res-val" id="vLoss">−6.750 €</span></div>',
-    '    <a class="cta" href="' + targetUrl + '" target="_blank" rel="noopener">Alle 10 Retail-Rechner öffnen (0 €) →</a>',
+    '    <a class="cta" href="' + targetUrl + '" target="_blank" rel="noopener noreferrer">Alle 10 Retail-Rechner öffnen (0 €) →</a>',
     '    <div class="foot">Frei verschiebbar · 0 Cookies · 100 % lokal</div>',
     '  </div>',
     '  <div class="pill-row" id="pillRow">',

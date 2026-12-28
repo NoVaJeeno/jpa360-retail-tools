@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
 <title>Retail Margin, UPT &amp; SaaS Replacement TCO Calculator | JPA 360° (International)</title>
 <meta name="description" content="Free interactive Retail Margin vs. Discount Calculator, Fitting-Room UPT Simulator &amp; 3-Year SaaS Replacement TCO Calculator. Replace recurring SaaS subscriptions with custom-owned software systems." />
 <link rel="canonical" href="https://rechner.jp-aring-advisory.de/en/" />
@@ -72,6 +73,7 @@
   footer a{color:var(--soft);text-decoration:none}
   @media (max-width:768px){.nav-links{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:65vw;padding-bottom:4px}}
 </style>
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(_){document.documentElement.style.display='none';}}</script>
 </head>
 <body>
 <header>
@@ -81,7 +83,7 @@
       <a href="#retail-calc">Retail Calculator</a>
       <a href="#saas-calc">SaaS TCO Calculator</a>
       <a href="../index.html">Deutsch (DE)</a>
-      <a href="https://www.jp-aring-advisory.de/en" target="_blank" rel="noopener">Main Site (EN)</a>
+      <a href="https://www.jp-aring-advisory.de/en" target="_blank" rel="noopener noreferrer">Main Site (EN)</a>
     </nav>
   </div>
 </header>
@@ -103,8 +105,8 @@
       <div class="out">
         <div>Monthly Gross Margin Lost to Discounts:</div>
         <div class="big bad" id="oLoss">−€6,750 / mo</div>
-        <div style="margin-top:10px">Annual Contribution Margin Gain (+UPT @ 50% GM):</div>
-        <div class="big ok" id="oGain">+€59,500 / yr</div>
+        <div style="margin-top:10px">Annual Contribution Margin Gain (+UPT @ €85 item · 52 wks · 50% GM):</div>
+        <div class="big ok" id="oGain">+€61,880 / yr</div>
       </div>
     </article>
 
@@ -129,7 +131,7 @@
       <p style="color:#CBD5E1;font-size:14.5px;max-width:600px">No agency fluff, no recurring retainers. Get an unbiased senior engineering &amp; retail operations roadmap delivered by Jeeno Paulo Aring.</p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn btn-gold" id="waEn" href="https://wa.me/491708957669?text=Hi%20Jeeno%2C%20I%20just%20used%20the%20JPA%20360%20international%20calculator%20and%20would%20like%20to%20discuss%20an%20audit%20or%20custom%20system." target="_blank" rel="noopener">Direct WhatsApp</a>
+      <a class="btn btn-gold" id="waEn" href="https://wa.me/491708957669?text=Hi%20Jeeno%2C%20I%20just%20used%20the%20JPA%20360%20international%20calculator%20and%20would%20like%20to%20discuss%20an%20audit%20or%20custom%20system." target="_blank" rel="noopener noreferrer">Direct WhatsApp</a>
       <a class="btn btn-ghost" href="../saas-abloesung-entwickler.html">Full German Breakdown (DE)</a>
     </div>
   </section>
@@ -140,8 +142,8 @@
   <span style="display:flex;gap:14px;flex-wrap:wrap">
     <a href="../index.html">Deutsch (DE)</a>
     <a href="../embed.html">Free Embed Widget</a>
-    <a href="https://www.jp-aring-advisory.de/en" target="_blank" rel="noopener">Main Website</a>
-    <a href="https://www.jp-aring-advisory.de/impressum" target="_blank" rel="noopener">Legal / Imprint</a>
+    <a href="https://www.jp-aring-advisory.de/en" target="_blank" rel="noopener noreferrer">Main Website</a>
+    <a href="https://www.jp-aring-advisory.de/impressum" target="_blank" rel="noopener noreferrer">Legal / Imprint</a>
   </span>
 </footer>
 
@@ -153,7 +155,7 @@
     const rev=+$('eRev').value, disc=+$('eDisc').value, bons=+$('eBons').value, upt=+$('eUpt').value;
     $('vRev').textContent=f(rev); $('vDisc').textContent=disc+' %'; $('vBons').textContent=bons; $('vUpt').textContent='+'+upt.toFixed(2)+' items';
     const loss = rev*(disc/100);
-    const gain = bons*upt*85*50*0.5;
+    const gain = bons*upt*85*52*0.5;
     $('oLoss').textContent='−'+f(loss)+' / mo';
     $('oGain').textContent='+'+f(gain)+' / yr';
 

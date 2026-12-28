@@ -53,8 +53,8 @@ test("Unified index.html integrates 4-Chapter Cinema Sticky-Story and native 60f
     "./assets/vendor/gsap.min.js",
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
-    "./assets/studio-scrolly.js?v=254",
-    "./astro-bot.js?v=260"
+    "./assets/studio-scrolly.js?v=262",
+    "./astro-bot.js?v=262"
   ]) {
     assert.ok(html.includes(required), `index.html missing Cinema Story asset: ${required}`);
   }

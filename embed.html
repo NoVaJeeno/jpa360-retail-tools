@@ -6,6 +6,7 @@
 <meta name="robots" content="index, follow" />
 <meta name="referrer" content="no-referrer" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';" />
 <title>Kostenloses Retail- &amp; Rabatt-Rechner Embed-Widget (DSGVO-sicher) | JPA 360°</title>
 <meta name="description" content="Hochsicheres, cookiefreies Rabatt-vs.-Marge-Rechner Embed-Widget von JPA 360° für Steuerberater, Verbände &amp; Fachportale (0 Cookies, 0 Tracker, 100 % DSGVO)." />
@@ -68,15 +69,16 @@
       var wLoss = document.getElementById('wLoss');
       var wNeed = document.getElementById('wNeed');
       function upd(){
-        var rev = Number(iRev.value) || 0;
-        var disc = Number(iDisc.value) || 0;
+        var rev = Math.max(0, Number(iRev.value) || 0);
+        var disc = Math.max(0, Number(iDisc.value) || 0);
         var loss = Math.round(rev * (disc / 100));
         var margin = 50;
-        var need = disc >= margin ? 999 : ((disc / (margin - disc)) * 100);
+        var impossible = disc >= margin;
+        var need = impossible ? Infinity : ((disc / (margin - disc)) * 100);
         wRev.textContent = rev.toLocaleString('de-DE') + ' €';
         wDisc.textContent = disc + ' %';
         wLoss.textContent = '−' + loss.toLocaleString('de-DE') + ' €';
-        wNeed.textContent = disc === 0 ? '0,0 %' : (need >= 999 ? '> 400 %' : '+' + need.toFixed(1).replace('.', ',') + ' %');
+        wNeed.textContent = disc === 0 ? '0,0 %' : (impossible ? 'Unmöglich (≤ EK)' : '+' + need.toFixed(1).replace('.', ',') + ' %');
       }
       iRev.addEventListener('input', upd);
       iDisc.addEventListener('input', upd);

@@ -80,7 +80,10 @@
     const el = document.getElementById(id);
     if (!el) return fallback;
     const v = parseFloat(el.value);
-    return Number.isFinite(v) ? v : fallback;
+    if (!Number.isFinite(v)) return fallback;
+    const min = Number.isFinite(parseFloat(el.min)) ? parseFloat(el.min) : 0;
+    const max = Number.isFinite(parseFloat(el.max)) ? parseFloat(el.max) : 1e9;
+    return Math.min(max, Math.max(min, v));
   }
 
   function fmtEur(v, plus) {
@@ -119,7 +122,7 @@
     const onePercentDiscountValue = ums * 0.01;
     const rentRatioPct = (miete / ums2) * 100;
     const uptRevenueUplift = bons * upt * preis * (52 / 12);
-    const uptYearlyDb = bons * upt * preis * 52 * 0.5;
+    const uptYearlyDb = bons * upt * preis * 52 * (mar / 100);
     const uptMonthlyDb = uptYearlyDb / 12;
     const progressEl = document.getElementById("jpaProgressText");
     const isComplete = !!(progressEl && /100\s*%/.test(progressEl.textContent || ""));

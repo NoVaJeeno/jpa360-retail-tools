@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
 <title>Teure SaaS-Abos durch eigene Systeme ersetzen — Entwickler buchen | Jeeno Paulo Aring (JPA 360°)</title>
 <meta name="description" content="Ersetzen Sie teure SaaS-Abos durch eigene, maßgeschneiderte Software- & KI-Systeme (0 € laufende Lizenzkosten). Berechnen Sie Ihre 3-Jahres-Ersparnis live und buchen Sie Jeeno Paulo Aring direkt als Senior-Entwickler & IT-Projektmanager." />
 <meta property="og:type" content="website" />
@@ -161,8 +162,9 @@ html,body{max-width:100%;overflow-x:clip}
 }
 @media print{.sticky-lead-bar,.scroll-progress,.preset-bar{display:none!important}}
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="./assets/vendor/gsap.min.js"></script>
+<script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(_){document.documentElement.style.display='none';}}</script>
 </head>
 <body>
 <header class="topbar">
@@ -196,7 +198,7 @@ html,body{max-width:100%;overflow-x:clip}
     <p style="color:var(--ink-soft);margin-bottom:20px;max-width:740px">Rechnen Sie sofort nach, wie viel Kapital Ihre laufenden Software-Abos in 36 Monaten binden — und wann sich der Wechsel auf ein eigenes, maßgeschneidertes System amortisiert.</p>
     <div class="preset-bar">
       <span class="preset-lbl">1-Klick-Teamgröße:</span>
-      <button type="button" class="preset-btn active" onclick="applySaasPreset(this,5,120,250,2900)">5 Personen (KMU)</button>
+      <button type="button" class="preset-btn" onclick="applySaasPreset(this,5,120,250,2900)">5 Personen (KMU)</button>
       <button type="button" class="preset-btn" onclick="applySaasPreset(this,12,155,490,5800)">12 Personen (Mittelstand)</button>
       <button type="button" class="preset-btn" onclick="applySaasPreset(this,30,165,950,9500)">30 Personen (Filialist)</button>
     </div>
@@ -226,7 +228,7 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="kpi-box">
           <div class="kpi-label">Netto-Ersparnis in 36 Monaten (nach Eigenbau)</div>
           <div class="kpi-val" id="outSave36">51.460 €</div>
-          <div style="font-size:13px;color:var(--ink-soft)" id="outBreakEven">Amortisation (Break-Even) nach 2,0 Monaten</div>
+          <div style="font-size:13px;color:var(--ink-soft)" id="outBreakEven">Amortisation (Break-Even) nach 1,9 Monaten</div>
         </div>
         <div style="margin-top:18px">
           <a id="ctaMail" class="btn-primary" href="mailto:info@jp-aring-advisory.de?subject=Anfrage%20SaaS-Abl%C3%B6sung%20%26%20Entwickler-Buchung">Ergebnis senden &amp; 490 € Audit anfragen →</a>
@@ -306,7 +308,7 @@ html,body{max-width:100%;overflow-x:clip}
     <a href="./index.html">Retail-Rechner</a>
     <a href="./jeeno-paulo-aring.html">Über Jeeno Paulo Aring</a>
     <a href="./ratgeber-saas-abos-ersetzen-eigenes-system.html">SaaS-Ratgeber</a>
-    <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">Hauptwebsite &amp; Impressum</a>
+    <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">Hauptwebsite &amp; Impressum</a>
   </div>
 </footer>
 
@@ -387,10 +389,10 @@ window.addEventListener('DOMContentLoaded', function(){
 <aside class="sticky-lead-bar" id="stickySaasBar">
   <div id="stickySaasText" style="font-size:13.5px;color:#E5E7EB">3-Jahres-Ersparnis berechnen…</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a id="stickySaasWa" class="sticky-cta-gold" href="https://wa.me/491708957669" target="_blank" rel="noopener">WhatsApp Entwickler-Anfrage →</a>
+    <a id="stickySaasWa" class="sticky-cta-gold" href="https://wa.me/491708957669" target="_blank" rel="noopener noreferrer">WhatsApp Entwickler-Anfrage →</a>
     <a href="#buchen" style="color:#F7F5F0;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:12.5px;border:1px solid rgba(255,255,255,.2)">490 € Audit</a>
   </div>
 </aside>
-<script defer src="./astro-bot.js"></script>
+<script defer src="./astro-bot.js?v=262"></script>
 </body>
 </html>

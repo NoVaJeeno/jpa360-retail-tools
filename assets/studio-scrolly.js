@@ -7,7 +7,10 @@
     const el = document.getElementById(id);
     if (!el) return fallback;
     const v = parseFloat(el.value);
-    return Number.isFinite(v) ? v : fallback;
+    if (!Number.isFinite(v)) return fallback;
+    const min = Number.isFinite(parseFloat(el.min)) ? parseFloat(el.min) : 0;
+    const max = Number.isFinite(parseFloat(el.max)) ? parseFloat(el.max) : 1e9;
+    return Math.min(max, Math.max(min, v));
   }
 
   function fmtEur(n, plus) {
@@ -30,8 +33,9 @@
   function syncStudioPreviews() {
     const ums = readNum("nUmsatz", 100000);
     const rab = readNum("nRabatt", 10);
+    const mar = Math.max(5, readNum("nMarge", 50));
     const miete = readNum("nMiete", 6500);
-    const ums2 = Math.max(1, readNum("nUmsatz2", 75000));
+    const ums2 = Math.max(1000, readNum("nUmsatz2", 75000));
     const bons = readNum("nBons", 280);
     const preis = readNum("nPreis", 69);
     const upt = readNum("nUpt", 0.3);
@@ -40,7 +44,7 @@
     const discLossYr = discLossMo * 12;
     const mq = (miete / ums2) * 100;
     const uptRevMo = bons * upt * preis * (52 / 12);
-    const uptDbYr = bons * upt * preis * 52 * 0.5;
+    const uptDbYr = bons * upt * preis * 52 * (mar / 100);
     const spreadYr = discLossYr + uptDbYr;
 
     const setTxt = function (id, txt) {

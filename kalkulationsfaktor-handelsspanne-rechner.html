@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <title>Kalkulationsfaktor, Kalkulationszuschlag &amp; Handelsspanne berechnen (Rechner) | JPA 360°</title>
 <meta name="description" content="Kostenloser Handelskalkulations-Rechner für Einzelhändler: Aus EK netto und Kalkulationsfaktor sofort VK brutto, Netto-VK, Kalkulationszuschlag (%) und echte Handelsspanne (%) berechnen." />
@@ -27,7 +30,7 @@
 <link rel="alternate" hreflang="en" href="https://rechner.jp-aring-advisory.de/en/" />
 <link rel="alternate" hreflang="x-default" href="https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html" />
 <link rel="alternate" type="application/rss+xml" href="https://rechner.jp-aring-advisory.de/feed.xml" title="JPA 360° Retail &amp; SaaS Rechner Feed" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:;" />
 <style>
 :root{
   --bg:#F7F5F0; --surface:#FFFFFF; --ink:#121316; --ink-soft:#4B505B;
@@ -210,6 +213,7 @@ footer a:hover{color:var(--ink); text-decoration:underline}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Kalkulationsfaktor, Kalkulationszuschlag & Handelsspanne berechnen (Rechner)", "url": "https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "de-DE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Jeeno Paulo Aring", "url": "https://rechner.jp-aring-advisory.de/jeeno-paulo-aring.html"}}, {"@type": "Article", "headline": "Kalkulationsfaktor, Kalkulationszuschlag & Handelsspanne berechnen (Rechner)", "description": "Kostenloser Handelskalkulations-Rechner für Einzelhändler: Aus EK netto und Kalkulationsfaktor sofort VK brutto, Netto-VK, Kalkulationszuschlag (%) und echte Handelsspanne (%) berechnen.", "datePublished": "2026-11-24", "dateModified": "2026-11-27", "inLanguage": "de-DE", "mainEntityOfPage": "https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html", "author": {"@type": "Person", "name": "Jeeno Paulo Aring", "jobTitle": "Store Operations Praktiker & IT-Systemarchitekt", "url": "https://www.jp-aring-advisory.de"}, "publisher": {"@type": "Organization", "name": "JPA 360° Retail Advisory", "url": "https://www.jp-aring-advisory.de"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Retail-Rechner Suite", "item": "https://rechner.jp-aring-advisory.de/"}, {"@type": "ListItem", "position": 2, "name": "Fach-Rechner Einzelhandel", "item": "https://rechner.jp-aring-advisory.de/#fachrechner"}, {"@type": "ListItem", "position": 3, "name": "Kalkulationsfaktor & Spanne", "item": "https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welchen Kalkulationsfaktor brauche ich für 50 % Handelsspanne bei 19 % MwSt.?", "acceptedAnswer": {"@type": "Answer", "text": "Sie benötigen exakt den Brutto-Kalkulationsfaktor 2,38 (Rechnung: 1,19 ÷ (1 − 0,50) = 2,38). Bei 100 € EK netto ergibt 2,38 einen Ladenpreis von 238,00 € brutto (= 200,00 € netto) und damit genau 100,00 € bzw. 50 % Rohertrag."}}, {"@type": "Question", "name": "Wie rechne ich die Handelsspanne in den Kalkulationszuschlag um?", "acceptedAnswer": {"@type": "Answer", "text": "Mit der kaufmännischen Umrechnungsformel: Kalkulationszuschlag (%) = [Handelsspanne % ÷ (100 − Handelsspanne %)] × 100. Aus 50 % Handelsspanne werden so 100 % Kalkulationszuschlag; aus 60 % Handelsspanne werden 150 % Kalkulationszuschlag."}}, {"@type": "Question", "name": "Wie berücksichtigt man Skonto und Bezugskosten beim Einkaufspreis?", "acceptedAnswer": {"@type": "Answer", "text": "Grundlage für den Faktor sollte kaufmännisch immer der tatsächliche Einstandspreis (Bezugspreis) sein: Listen-Einkaufspreis abzüglich Lieferantenrabatt und Lieferantenskonto zuzüglich Fracht, Verpackung und Transportversicherung."}}]}]}</script>
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(_){document.documentElement.style.display='none';}}</script>
 </head>
 <body>
 <header class="topbar">
@@ -226,7 +230,7 @@ footer a:hover{color:var(--ink); text-decoration:underline}
       <a href="./index.html#fachrechner">10 Fach-Rechner</a>
       <a href="./index.html#ratgeber">Praxis-Ratgeber</a>
       <a href="./saas-abloesung-entwickler.html">SaaS-Ablösung</a>
-      <a class="btn-primary" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">360° Quick-Check →</a>
+      <a class="btn-primary" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">360° Quick-Check →</a>
     </nav>
   </div>
 </header>
@@ -309,7 +313,7 @@ footer a:hover{color:var(--ink); text-decoration:underline}
         <p>Kein theoretischer Folien-Vortrag: Beim <strong>360° Store Quick-Check</strong> (490,00 € netto, klarer Festpreis ohne Bindung) prüfen wir Laufwege, Schaufenster, Team-Taktung, Kabinen-UPT und Ertragsbremsen gemeinsam im Geschäft.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn-light" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">360° Quick-Check ansehen →</a>
+        <a class="btn-light" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">360° Quick-Check ansehen →</a>
         <div class="social-bar">
           <a class="social-btn" href="https://wa.me/491708957669" target="_blank" rel="noopener noreferrer">Direkt per WhatsApp fragen</a>
         </div>
@@ -340,7 +344,7 @@ footer a:hover{color:var(--ink); text-decoration:underline}
     <a href="./index.html">Alle Live-Rechner</a>
     <a href="./jeeno-paulo-aring.html">Über Jeeno Paulo Aring</a>
     <a href="./saas-abloesung-entwickler.html">Eigene Software statt SaaS</a>
-    <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">Haupt-Website &amp; Impressum</a>
+    <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">Haupt-Website &amp; Impressum</a>
   </span>
   <div class="social-bar">
     <a class="social-btn" href="https://wa.me/491708957669" target="_blank" rel="noopener noreferrer">WhatsApp Direkt</a>
@@ -353,8 +357,8 @@ footer a:hover{color:var(--ink); text-decoration:underline}
           function fmt(n){return n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});}
           function calc(){
             var ek=Math.max(0.01,parseFloat(document.getElementById('kfEk').value)||0.01);
-            var fak=Math.max(1.01,parseFloat(document.getElementById('kfFaktor').value)||2.0);
-            var ust=Math.max(0,parseFloat(document.getElementById('kfUst').value)||0);
+            var fak=Math.max(0.1,parseFloat(document.getElementById('kfFaktor').value)||2.0);
+            var ust=Math.min(100,Math.max(0,parseFloat(document.getElementById('kfUst').value)||0));
             var vkB=ek*fak;
             var vkN=vkB/(1+(ust/100));
             var roh=vkN-ek;
@@ -362,8 +366,10 @@ footer a:hover{color:var(--ink); text-decoration:underline}
             var spanne=vkN>0?((vkN-ek)/vkN)*100:0;
             document.getElementById('kfOutVkBrutto').textContent=fmt(vkB)+' €';
             document.getElementById('kfOutVkNetto').textContent=fmt(vkN)+' €';
-            document.getElementById('kfOutRohertrag').textContent=fmt(roh)+' €';
-            document.getElementById('kfOutZuschlag').textContent='+'+fmt(zuschlag)+' %';
+            var rEl=document.getElementById('kfOutRohertrag');
+            rEl.textContent=fmt(roh)+' €';
+            rEl.className=roh>0?'kpi-good':'kpi-bad';
+            document.getElementById('kfOutZuschlag').textContent=(zuschlag>=0?'+':'')+fmt(zuschlag)+' %';
             var sEl=document.getElementById('kfOutSpanne');
             sEl.textContent=fmt(spanne)+' %';
             sEl.className=spanne>=50?'kpi-good':(spanne>=40?'kpi-warn':'kpi-bad');

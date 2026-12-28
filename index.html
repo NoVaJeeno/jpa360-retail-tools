@@ -6,15 +6,9 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self' https://cdn.jsdelivr.net https://jpa360-cloud-linux.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:; worker-src 'self' blob:;" />
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-  }
-}
-</script>
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://rechner.jp-aring-advisory.de; connect-src 'self' https://jpa360-cloud-linux.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:; worker-src 'self' blob:;" />
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href;}catch(_){document.documentElement.style.display='none';}}</script>
 <title>Retail Rechner &amp; Einzelhandel Rechner (DACH): Rabatt, DB I, Mietquote &amp; UPT | JPA 360°</title>
 <meta name="description" content="Kostenloser Retail Rechner &amp; Einzelhandel Rechner für Deutschland, Österreich &amp; Schweiz (DACH): Rabatt vs. Deckungsbeitrag I (DB I), Mietquote pro m² &amp; Kabinen-UPT (+0,30) inkl. PDF-Export." />
 <meta property="og:type" content="website" />
@@ -564,37 +558,85 @@ html,body{max-width:100%;overflow-x:clip}
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://rechner.jp-aring-advisory.de/#website",
+      "name": "JPA 360° Retail & IT Rechner-Suite",
+      "url": "https://rechner.jp-aring-advisory.de/",
+      "inLanguage": "de-DE",
+      "publisher": { "@id": "https://www.jp-aring-advisory.de/#organization" }
+    },
+    {
       "@type": "WebApplication",
-      "name": "JPA 360° Retail-Margen- & Kabinen-UPT-Rechner Suite (Deutschland & DACH)",
-      "url": "https://rechner.jp-aring-advisory.de",
+      "@id": "https://rechner.jp-aring-advisory.de/#webapp",
+      "name": "JPA 360° Einzelhandel- & Margen-Rechner Suite (DACH)",
+      "url": "https://rechner.jp-aring-advisory.de/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (Browser)",
       "inLanguage": "de-DE",
       "isAccessibleForFree": true,
+      "author": { "@id": "https://www.jp-aring-advisory.de/#person" },
+      "provider": { "@id": "https://www.jp-aring-advisory.de/#organization" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "featureList": [
-        "Rabatt-vs.-Deckungsbeitrag-I-Rechner",
-        "Mietquote- & Quadratmeter-Produktivitäts-Rechner",
-        "Kabinen-UPT-Potenzial-Rechner (+0,30 Teile / bis zu 88 % Netto-Rohertrag im EBITDA-Modell)",
-        "1-Klick-Szenarien (Boutique, Modehaus, Schuh-Handel, Filialist)",
-        "25 bundesweite & DACH-Standort-Guides"
+        "Rabatt-vs.-Deckungsbeitrag-I-Rechner (inkl. Stückzahl- & Warenvolumen-Ausgleich)",
+        "Mietquote- & Quadratmeter-Produktivitäts-Rechner (Raumleistung je m²)",
+        "Kabinen-UPT-Potenzial-Rechner (+0,30 Teile pro Bon / Vollpreis-Rohertrag)",
+        "12-Monats-Filial-Autopsie & Cashflow-Simulator inkl. 1-Seiten-PDF-Export",
+        "10 spezialisierte Einzelhandels-Fachrechner (Warenumschlag, Break-Even, PEP, Handelskalkulation, Inventurdifferenz, Conversion Rate)"
       ]
     },
     {
-      "@type": "Organization",
+      "@type": "ProfessionalService",
+      "@id": "https://www.jp-aring-advisory.de/#organization",
       "name": "JPA 360° Retail Advisory",
-      "url": "https://www.jp-aring-advisory.de",
+      "url": "https://www.jp-aring-advisory.de/",
+      "founder": { "@id": "https://www.jp-aring-advisory.de/#person" },
+      "image": "https://rechner.jp-aring-advisory.de/assets/flagship/jeeno-portrait.webp",
+      "priceRange": "490 € – 2.900 € (Festpreis netto)",
       "sameAs": [
-        "https://www.jp-aring-advisory.de",
-        "https://rechner.jp-aring-advisory.de",
+        "https://www.jp-aring-advisory.de/",
+        "https://rechner.jp-aring-advisory.de/",
+        "https://www.linkedin.com/in/jeeno-paulo-aring-retail-it-operations/",
         "https://www.instagram.com/jpa360retail/"
       ],
-      "areaServed": ["DE", "AT", "CH"]
+      "areaServed": [
+        { "@type": "Country", "name": "Deutschland" },
+        { "@type": "Country", "name": "Österreich" },
+        { "@type": "Country", "name": "Schweiz" }
+      ]
     },
     {
       "@type": "Person",
+      "@id": "https://www.jp-aring-advisory.de/#person",
       "name": "Jeeno Paulo Aring",
-      "jobTitle": "Retail Operations Advisor, Store Manager & Praktiker für Fläche, Team & Kennzahlen"
+      "url": "https://rechner.jp-aring-advisory.de/jeeno-paulo-aring.html",
+      "image": "https://rechner.jp-aring-advisory.de/assets/flagship/jeeno-portrait.webp",
+      "jobTitle": "Retail Operations Advisor, Store Manager (14 Jahre) & Entwickler eigener Unternehmenssoftware",
+      "knowsAbout": [
+        "Stationärer Einzelhandel",
+        "Deckungsbeitrag I & Handelskalkulation",
+        "Mietquote & Flächenproduktivität",
+        "Kabinen-UPT & Verkaufsflächen-Coaching",
+        "Personaleinsatzplanung (PEP)",
+        "Individuelle CRM-, BI- & KI-Systeme statt SaaS-Abos"
+      ],
+      "worksFor": { "@id": "https://www.jp-aring-advisory.de/#organization" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "10 Einzelhandels-Fachrechner von Jeeno Paulo Aring",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Mietquote-Rechner Einzelhandel", "url": "https://rechner.jp-aring-advisory.de/mietquote-einzelhandel-rechner.html" },
+        { "@type": "ListItem", "position": 2, "name": "Rabatt & Deckungsbeitrag I Rechner", "url": "https://rechner.jp-aring-advisory.de/rabatt-deckungsbeitrag-rechner.html" },
+        { "@type": "ListItem", "position": 3, "name": "UPT & Kabinen-Conversion Rechner", "url": "https://rechner.jp-aring-advisory.de/upt-kabinen-conversion-rechner.html" },
+        { "@type": "ListItem", "position": 4, "name": "Warenumschlag & Lagerdauer Rechner", "url": "https://rechner.jp-aring-advisory.de/warenumschlag-lagerdauer-rechner.html" },
+        { "@type": "ListItem", "position": 5, "name": "Flächenproduktivität & Umsatz pro m² Rechner", "url": "https://rechner.jp-aring-advisory.de/flaechenproduktivitaet-quadratmeterumsatz-rechner.html" },
+        { "@type": "ListItem", "position": 6, "name": "Personalkostenquote & Stundenleistung Rechner", "url": "https://rechner.jp-aring-advisory.de/personalkostenquote-stundenleistung-rechner.html" },
+        { "@type": "ListItem", "position": 7, "name": "Kalkulationsfaktor & Handelsspanne Rechner", "url": "https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html" },
+        { "@type": "ListItem", "position": 8, "name": "Inventurdifferenz & Schwundquote Rechner", "url": "https://rechner.jp-aring-advisory.de/inventurdifferenz-schwundquote-rechner.html" },
+        { "@type": "ListItem", "position": 9, "name": "Laden-Conversion-Rate Rechner", "url": "https://rechner.jp-aring-advisory.de/conversion-rate-laden-rechner.html" },
+        { "@type": "ListItem", "position": 10, "name": "Break-Even-Umsatz Einzelhandel Rechner", "url": "https://rechner.jp-aring-advisory.de/break-even-einzelhandel-rechner.html" }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -604,23 +646,23 @@ html,body{max-width:100%;overflow-x:clip}
           "name": "Wie viel Deckungsbeitrag vernichten 10 % Rabatt wirklich?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bei einer Kalkulation von 50 % Rohertrag sinkt der Deckungsbeitrag I um exakt 20 %. Um denselben Euro-Ertrag zu halten, müssten 25 % mehr Teile verkauft werden — bei voller Raum- und Personalbelastung."
+            "text": "Bei einer Kalkulation von 50 % Rohertragsspanne sinkt der Deckungsbeitrag I um exakt 20 %. Um denselben Euro-Rohertrag zu halten, müssen 25,0 % mehr Teile verkauft werden — bei voller Raum- und Personalbelastung."
           }
         },
         {
           "@type": "Question",
-          "name": "Arbeitet JPA 360° bundesweit vor Ort?",
+          "name": "Welche Mietquote gilt im stationären Mode- und Fachhandel als gesund?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Einsätze erfolgen bundesweit in ganz Deutschland (von Hamburg und Berlin über NRW/OWL und Rhein-Main bis München und Stuttgart) sowie im gesamten DACH-Raum."
+            "text": "Eine Warmmietquote inklusive Nebenkosten bis 8 % vom Netto-Umsatz gilt als wirtschaftlich stabil, 8 bis 12 % erfordern strikte Vollpreis- und UPT-Disziplin, und Werte über 12 % gelten als kritisches Ertragsrisiko."
           }
         },
         {
           "@type": "Question",
-          "name": "Wie gestaltet sich eine mögliche Zusammenarbeit?",
+          "name": "Arbeitet Jeeno Paulo Aring (JPA 360°) bundesweit und im DACH-Raum vor Ort?",
           "acceptedAnswer": {
-            "text": "Ganz unkompliziert, partnerschaftlich und zum vorab klar vereinbarten Festpreis (z. B. 360° Store Quick-Check ab 490,00 € netto zzgl. 19 % USt) — ohne lange Vertragsbindung, ohne Kleingedrucktes und mit ehrlicher Praxis-Einschätzung auf Augenhöhe.",
-            "@type": "Answer"
+            "@type": "Answer",
+            "text": "Ja. Einsätze auf der Verkaufsfläche erfolgen bundesweit in ganz Deutschland (mit Stammsitz in Ostwestfalen-Lippe) sowie in Österreich und der Schweiz zum vorab klar vereinbarten Festpreis (z. B. 360° Store Quick-Check ab 490,00 € netto zzgl. USt.) ohne langfristige Vertragsbindung."
           }
         }
       ]
@@ -628,7 +670,7 @@ html,body{max-width:100%;overflow-x:clip}
   ]
 }
 </script>
-<style id="jpa-webild-motion">
+<style id="jpa-motion-css">
   #jpaScrollBar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left center;z-index:9999;background:linear-gradient(90deg,#d4b16a,#f5d78e,#dc2626);pointer-events:none;will-change:transform}
   .jpa-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(212,177,106,.22);border-bottom:1px solid rgba(212,177,106,.22);background:linear-gradient(90deg,rgba(14,18,24,.96),rgba(24,28,36,.94),rgba(14,18,24,.96));padding:10px 0;position:relative;z-index:4}
   .jpa-marquee-track{display:inline-flex;gap:34px;align-items:center;animation:jpaMarquee 34s linear infinite;padding-left:16px}
@@ -685,13 +727,13 @@ html,body{max-width:100%;overflow-x:clip}
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>Kabinen-UPT &amp; Flächenleistung</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>Eigene IT statt SaaS-Abo</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>DACH-weit · 100 % Anonym</span>
-    <a class="jpa-mq-cta" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">Hauptseite: jp-aring-advisory.de →</a>
+    <a class="jpa-mq-cta" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">Hauptseite: jp-aring-advisory.de →</a>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>19+ Jahre Retail-Praxis</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>Rabatt vs. DB I · Sofort-Beweis</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>Kabinen-UPT &amp; Flächenleistung</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>Eigene IT statt SaaS-Abo</span>
     <span class="jpa-mq-item"><span class="jpa-mq-dot"></span>DACH-weit · 100 % Anonym</span>
-    <a class="jpa-mq-cta" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">Hauptseite: jp-aring-advisory.de →</a>
+    <a class="jpa-mq-cta" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">Hauptseite: jp-aring-advisory.de →</a>
   </div>
 </div>
 
@@ -716,7 +758,7 @@ html,body{max-width:100%;overflow-x:clip}
 
         <div class="cinema-s1-caption">
           <h1 class="cinema-s1-title">Marge entsteht in der Kabine — <em>nicht durch Rabatte.</em></h1>
-          <div class="cinema-s1-live">Live BWA-Check: aktuell <strong id="heroHangtagLoss">−240 € / Tag</strong> verschenkter Deckungsbeitrag</div>
+          <div class="cinema-s1-live">Live BWA-Check: aktuell <strong id="heroHangtagLoss">−451 € / Tag</strong> verschenkter Deckungsbeitrag</div>
         </div>
       </div>
 
@@ -969,7 +1011,7 @@ html,body{max-width:100%;overflow-x:clip}
 
         <div class="kpi-box">
           <div class="kpi-row"><span>DB-I-Verlust durch Rabatt</span><span class="kpi-bad" id="oDbVerlust">−10.000 €</span></div>
-          <div class="kpi-row"><span>Nötiger Mehrumsatz für gleichen €-DB I</span><span class="kpi-warn" id="oMehrUmsatz">+25.000 €</span></div>
+          <div class="kpi-row"><span>Nötiges Mehr-Warenvolumen (Listenwert)</span><span class="kpi-warn" id="oMehrUmsatz">+25.000 €</span></div>
           <div class="kpi-row"><span>Nötige Stückzahl-Steigerung</span><span class="kpi-warn" id="oMehrStueck">+25,0 %</span></div>
           <div class="bar-wrap">
             <div class="bar-lbl"><span>DB-I-Verlust am bisherigen Rohertrag</span><span id="oDbPct">20,0 %</span></div>
@@ -1044,10 +1086,10 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="kpi-box">
           <div class="kpi-row"><span>Zusätzliche Teile pro Woche</span><span class="kpi-good" id="oExtraTeile">+84 Teile / Wo.</span></div>
           <div class="kpi-row"><span>Zusätzlicher Vollpreis-Umsatz / Mo.</span><span class="kpi-good" id="oExtraUmsatz">+25.116 € / Mo.</span></div>
-          <div class="kpi-row"><span>Zusätzlicher DB I / Jahr (50 % Kalk.)</span><span class="kpi-good" id="oExtraJahr">+150.696 € / J.</span></div>
+          <div class="kpi-row"><span>Zusätzlicher DB I / Jahr (<span id="lblR3Marge">50</span> % Kalk.)</span><span class="kpi-good" id="oExtraJahr">+150.696 € / J.</span></div>
           <div class="bar-wrap">
             <div class="bar-lbl"><span>Vollpreis-Hebel ohne Rabattverlust (Modellwert)</span><span id="oUptNote">+0,30 UPT · bis 88 % EBITDA-Flow</span></div>
-            <div class="bar-track"><div class="bar-fill-good" id="bUpt" style="width:65%"></div></div>
+            <div class="bar-track"><div class="bar-fill-good" id="bUpt" style="width:37.5%"></div></div>
           </div>
         </div>
         <div class="calc-actions">
@@ -1146,15 +1188,15 @@ html,body{max-width:100%;overflow-x:clip}
           <div class="autopsie-kpis">
             <div class="autopsie-kpi">
               <span>12-Monats-Gewinn-Hebel</span>
-              <strong style="color:#6ee7b7" id="auJahresHebel">+0 €</strong>
+              <strong style="color:#6ee7b7" id="auJahresHebel">+135.348 € / J.</strong>
             </div>
             <div class="autopsie-kpi">
               <span>Verschenkter DB / Verkaufstag</span>
-              <strong style="color:#fca5a5" id="auTagVerlust">−0 € / Tag</strong>
+              <strong style="color:#fca5a5" id="auTagVerlust">−451 € / Tag</strong>
             </div>
             <div class="autopsie-kpi">
               <span>Aktueller DB II / Monat</span>
-              <strong style="color:#F7F5F0" id="auDb2Mo">0 €</strong>
+              <strong style="color:#F7F5F0" id="auDb2Mo">15.500 € / Mo.</strong>
             </div>
           </div>
 
@@ -1240,7 +1282,7 @@ html,body{max-width:100%;overflow-x:clip}
   <div id="jpa360-flagship-3d" data-flagship-mount style="margin:24px 0;padding:18px;border-radius:16px;border:1px solid rgba(245,158,11,.28);background:radial-gradient(120% 90% at 15% 0%,#1b1d21 0%,#090b10 72%);color:#f9fafb;box-shadow:0 20px 50px rgba(0,0,0,.45);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;letter-spacing:.02em;">
       <span>Fokus: <strong id="jpa360-flagship-focus" style="color:#f59e0b;">Kabinen-UPT</strong></span>
-      <span>Mietquote: <strong id="jpa360-flagship-rent" style="color:#f9fafb;">0,0 %</strong></span>
+      <span>Mietquote: <strong id="jpa360-flagship-rent" style="color:#f9fafb;">8,7 %</strong></span>
       <span>Renderer: <strong id="jpa360-flagship-renderer" style="color:#d1d5db;">Init</strong></span>
     </div>
     <canvas id="jpa360-flagship-canvas" aria-label="3D Brutalist Luxury Boutique" style="display:block;width:100%;height:360px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#090b10;"></canvas>
@@ -1462,7 +1504,7 @@ html,body{max-width:100%;overflow-x:clip}
     <div style="background:#121316;color:#e6c78b;border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-x:auto;margin-bottom:10px" id="jpaEmbedSnippet">&lt;iframe src="https://rechner.jp-aring-advisory.de/embed.html" width="100%" height="370" style="border:0;border-radius:18px;max-width:560px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" title="JPA 360° Rabatt-vs-Marge Rechner (0 Cookies, DSGVO)"&gt;&lt;/iframe&gt;</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button type="button" class="btn-mini" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('jpaEmbedSnippet').textContent).then(()=>{this.textContent='Embed-Code kopiert ✓';setTimeout(()=>this.textContent='Embed-Code kopieren',1800)})">Embed-Code kopieren</button>
-      <a class="btn-mini" style="text-decoration:none" href="https://rechner.jp-aring-advisory.de/embed.html" target="_blank" rel="noopener">Live-Vorschau öffnen →</a>
+      <a class="btn-mini" style="text-decoration:none" href="https://rechner.jp-aring-advisory.de/embed.html" target="_blank" rel="noopener noreferrer">Live-Vorschau öffnen →</a>
     </div>
   </section>
 </div>
@@ -1495,20 +1537,20 @@ html,body{max-width:100%;overflow-x:clip}
       <form id="jpaLeadForm" novalidate>
         <input type="text" id="jpaLeadHp" name="website_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
         <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Geschäftliche E-Mail *</label>
-        <input type="email" id="jpaLeadEmail" required placeholder="inhaber@mein-store.de" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px" />
+        <input type="email" id="jpaLeadEmail" required maxlength="120" autocomplete="email" placeholder="inhaber@mein-store.de" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
           <div>
             <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Laden / Unternehmen</label>
-            <input type="text" id="jpaLeadCompany" placeholder="z. B. Modehaus Muster" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13.5px" />
+            <input type="text" id="jpaLeadCompany" maxlength="120" autocomplete="organization" placeholder="z. B. Modehaus Muster" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13.5px" />
           </div>
           <div>
             <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Stadt / Ort</label>
-            <input type="text" id="jpaLeadCity" placeholder="z. B. Paderborn" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13.5px" />
+            <input type="text" id="jpaLeadCity" maxlength="80" autocomplete="address-level2" placeholder="z. B. Paderborn" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13.5px" />
           </div>
         </div>
         <label style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#334155;line-height:1.45;margin-bottom:10px;cursor:pointer">
           <input type="checkbox" id="jpaLeadConsent" required style="margin-top:2px" />
-          <span>Ich möchte meine kostenlose 1-Seiten-Auswertung erhalten und bin einverstanden, dass <b>JPA 360° Retail Advisory (Jeeno Paulo Aring)</b> meine Angaben zur Erstellung der PDF nutzt und mir einmalig eine persönliche Rückmeldung per E-Mail senden darf. Kein Newsletter-Spam, jederzeit formlos widerrufbar an <b>info@jp-aring-advisory.de</b>. (<a href="https://www.jp-aring-advisory.de/legal?section=datenschutz" target="_blank" rel="noopener" style="color:#9a7228;font-weight:700">Datenschutz</a> &amp; <a href="https://www.jp-aring-advisory.de/legal?section=impressum" target="_blank" rel="noopener" style="color:#9a7228;font-weight:700">Impressum</a>)</span>
+          <span>Ich möchte meine kostenlose 1-Seiten-Auswertung erhalten und bin einverstanden, dass <b>JPA 360° Retail Advisory (Jeeno Paulo Aring)</b> meine Angaben zur Erstellung der PDF nutzt und mir einmalig eine persönliche Rückmeldung per E-Mail senden darf. Kein Newsletter-Spam, jederzeit formlos widerrufbar an <b>info@jp-aring-advisory.de</b>. (<a href="https://www.jp-aring-advisory.de/legal?section=datenschutz" target="_blank" rel="noopener noreferrer" style="color:#9a7228;font-weight:700">Datenschutz</a> &amp; <a href="https://www.jp-aring-advisory.de/legal?section=impressum" target="_blank" rel="noopener noreferrer" style="color:#9a7228;font-weight:700">Impressum</a>)</span>
         </label>
         <div style="font-size:10.5px;color:#64748b;line-height:1.4;margin-bottom:12px">Freundlicher Hinweis: Unverbindliche Orientierungsrechnung auf Basis deiner eigenen Eingaben — als hilfreiche Gesprächsgrundlage gedacht (keine Steuer- oder Rechtsberatung und kein festes Ergebnisversprechen).</div>
         <div id="jpaLeadError" style="display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:10px"></div>
@@ -1534,18 +1576,41 @@ html,body{max-width:100%;overflow-x:clip}
   const fmtEur = n => new Intl.NumberFormat('de-DE', {maximumFractionDigits:0}).format(Math.round(n)) + ' €';
   const fmtDec = (n, d=1) => new Intl.NumberFormat('de-DE', {minimumFractionDigits:d, maximumFractionDigits:d}).format(n);
 
+  function clampInputVal(nEl, raw) {
+    const num = parseFloat(raw);
+    if (!Number.isFinite(num)) return null;
+    const min = Number.isFinite(parseFloat(nEl.min)) ? parseFloat(nEl.min) : 0;
+    const max = Number.isFinite(parseFloat(nEl.max)) ? parseFloat(nEl.max) : 1e9;
+    return Math.min(max, Math.max(min, num));
+  }
+
   function linkPair(rId, nId, vId, fmtFn, onChange){
     const r = document.getElementById(rId), n = document.getElementById(nId), v = document.getElementById(vId);
     if(!r || !n || !v) return;
-    function sync(val){
-      const num = parseFloat(val);
-      if(isNaN(num)) return;
-      r.value = num; n.value = num;
-      v.textContent = fmtFn(num);
+    function sync(val, commit){
+      const clamped = clampInputVal(n, val);
+      if(clamped === null) return;
+      const rMin = Number.isFinite(parseFloat(r.min)) ? parseFloat(r.min) : clamped;
+      const rMax = Number.isFinite(parseFloat(r.max)) ? parseFloat(r.max) : clamped;
+      r.value = Math.min(rMax, Math.max(rMin, clamped));
+      if (commit) n.value = clamped;
+      v.textContent = fmtFn(clamped);
       if(onChange) onChange();
     }
-    r.addEventListener('input', () => sync(r.value));
-    n.addEventListener('input', () => sync(n.value));
+    r.addEventListener('input', () => { n.value = r.value; sync(r.value, true); });
+    n.addEventListener('input', () => sync(n.value, false));
+    n.addEventListener('change', () => sync(n.value, true));
+    n.addEventListener('blur', () => {
+      if (!Number.isFinite(parseFloat(n.value))) n.value = r.value;
+      sync(n.value, true);
+    });
+  }
+
+  function readClamped(id, fallback) {
+    const el = document.getElementById(id);
+    if (!el) return fallback;
+    const c = clampInputVal(el, el.value);
+    return c === null ? fallback : c;
   }
 
   let touchedCalcs = { r1: true, r2: false, r3: false };
@@ -1560,19 +1625,19 @@ html,body{max-width:100%;overflow-x:clip}
   let diagSummaryText = '';
 
   function updateDwellBoosters(){
-    const ums = parseFloat(document.getElementById('nUmsatz')?.value) || 0;
-    const rab = parseFloat(document.getElementById('nRabatt')?.value) || 0;
-    const mar = Math.max(1, parseFloat(document.getElementById('nMarge')?.value) || 50);
-    const mi  = parseFloat(document.getElementById('nMiete')?.value) || 0;
-    const um2 = Math.max(1, parseFloat(document.getElementById('nUmsatz2')?.value) || 75000);
+    const ums = readClamped('nUmsatz', 100000);
+    const rab = readClamped('nRabatt', 10);
+    const mar = Math.max(5, readClamped('nMarge', 50));
+    const mi  = readClamped('nMiete', 6500);
+    const um2 = Math.max(1000, readClamped('nUmsatz2', 75000));
     const mq  = (mi / um2) * 100;
-    const bons  = parseFloat(document.getElementById('nBons')?.value) || 0;
-    const preis = parseFloat(document.getElementById('nPreis')?.value) || 0;
-    const upt   = parseFloat(document.getElementById('nUpt')?.value) || 0;
+    const bons  = readClamped('nBons', 280);
+    const preis = readClamped('nPreis', 69);
+    const upt   = readClamped('nUpt', 0.30);
 
-    // Hebel 3: 12-Monats-Kontrast (deterministische Modellrechnung)
+    // Hebel 3: 12-Monats-Kontrast (deterministische Modellrechnung mit aktiver Rohertragsspanne)
     const lossYear = Math.round(ums * (rab / 100) * 12);
-    const gainYear = Math.round(bons * upt * preis * 52 * 0.5);
+    const gainYear = Math.round(bons * upt * preis * 52 * (mar / 100));
     const deltaYear = lossYear + gainYear;
     const elLoss = document.getElementById('jpa12mLoss');
     const elGain = document.getElementById('jpa12mGain');
@@ -1620,26 +1685,44 @@ html,body{max-width:100%;overflow-x:clip}
   }
 
   function calcR1(){
-    const ums = parseFloat(document.getElementById('nUmsatz').value) || 0;
-    const rab = parseFloat(document.getElementById('nRabatt').value) || 0;
-    const mar = Math.max(1, parseFloat(document.getElementById('nMarge').value) || 50);
+    const ums = readClamped('nUmsatz', 100000);
+    const rab = readClamped('nRabatt', 10);
+    const mar = Math.max(5, readClamped('nMarge', 50));
     const mFrac = mar / 100, rFrac = rab / 100;
     const verlust = ums * rFrac;
-    const dbPct = Math.min(100, (rFrac / mFrac) * 100);
-    const mehrUms = (mFrac > rFrac && rFrac > 0) ? (ums * rFrac) / (mFrac - rFrac) : 0;
-    const mehrStk = (mFrac > rFrac && rFrac > 0) ? ((1 / (1 - rFrac / mFrac)) - 1) * 100 : 0;
+    const dbPctRaw = (rFrac / mFrac) * 100;
     document.getElementById('oDbVerlust').textContent = '−' + fmtEur(verlust);
-    document.getElementById('oMehrUmsatz').textContent = '+' + fmtEur(mehrUms);
-    document.getElementById('oMehrStueck').textContent = '+' + fmtDec(mehrStk, 1) + ' %';
-    document.getElementById('oDbPct').textContent = fmtDec(dbPct, 1) + ' %';
-    document.getElementById('bDb').style.width = Math.min(100, dbPct) + '%';
+    const elMehrUms = document.getElementById('oMehrUmsatz');
+    const elMehrStk = document.getElementById('oMehrStueck');
+    if (rFrac >= mFrac && rFrac > 0) {
+      elMehrUms.textContent = 'Nicht kompensierbar';
+      elMehrUms.className = 'kpi-bad';
+      elMehrStk.textContent = 'Verkauf ≤ EK (Verlust/Stk.)';
+      elMehrStk.className = 'kpi-bad';
+    } else {
+      const mehrUms = rFrac > 0 ? (ums * rFrac) / (mFrac - rFrac) : 0;
+      const mehrStk = rFrac > 0 ? (rFrac / (mFrac - rFrac)) * 100 : 0;
+      elMehrUms.textContent = '+' + fmtEur(mehrUms);
+      elMehrUms.className = mehrStk > 25 ? 'kpi-bad' : 'kpi-warn';
+      elMehrStk.textContent = '+' + fmtDec(mehrStk, 1) + ' %';
+      elMehrStk.className = mehrStk > 25 ? 'kpi-bad' : 'kpi-warn';
+    }
+    document.getElementById('oDbPct').textContent = fmtDec(dbPctRaw, 1) + ' %';
+    document.getElementById('bDb').style.width = Math.min(100, dbPctRaw) + '%';
+    const lblMarge = document.getElementById('lblR3Marge');
+    if (lblMarge) lblMarge.textContent = fmtDec(mar, 0);
+    const bons = readClamped('nBons', 280);
+    const preis = readClamped('nPreis', 69);
+    const upt = readClamped('nUpt', 0.30);
+    const extraJahrEl = document.getElementById('oExtraJahr');
+    if (extraJahrEl) extraJahrEl.textContent = '+' + fmtEur(bons * upt * preis * 52 * mFrac) + ' / J.';
     updateDwellBoosters();
   }
 
   function calcR2(){
-    const fl = Math.max(1, parseFloat(document.getElementById('nFlaeche').value) || 250);
-    const mi = parseFloat(document.getElementById('nMiete').value) || 0;
-    const um = Math.max(1, parseFloat(document.getElementById('nUmsatz2').value) || 75000);
+    const fl = Math.max(20, readClamped('nFlaeche', 250));
+    const mi = readClamped('nMiete', 6500);
+    const um = Math.max(1000, readClamped('nUmsatz2', 75000));
     const mq = (mi / um) * 100;
     const flJahr = (um * 12) / fl;
     const zielUms = mi / 0.08;
@@ -1649,6 +1732,8 @@ html,body{max-width:100%;overflow-x:clip}
     document.getElementById('oFlaechenleistung').textContent = fmtEur(flJahr) + ' / m²';
     document.getElementById('oZielUmsatz').textContent = fmtEur(zielUms) + ' / Mo.';
     document.getElementById('oMietPct').textContent = fmtDec(mq, 1) + ' %';
+    const flagshipRentEl = document.getElementById('jpa360-flagship-rent');
+    if (flagshipRentEl) flagshipRentEl.textContent = fmtDec(mq, 1) + ' %';
     const bar = document.getElementById('bMiete');
     bar.style.width = Math.min(100, (mq / 20) * 100) + '%';
     bar.className = mq > 12 ? 'bar-fill-bad' : 'bar-fill-good';
@@ -1656,12 +1741,15 @@ html,body{max-width:100%;overflow-x:clip}
   }
 
   function calcR3(){
-    const bons = parseFloat(document.getElementById('nBons').value) || 0;
-    const preis = parseFloat(document.getElementById('nPreis').value) || 0;
-    const upt = parseFloat(document.getElementById('nUpt').value) || 0;
+    const bons = readClamped('nBons', 280);
+    const preis = readClamped('nPreis', 69);
+    const upt = readClamped('nUpt', 0.30);
+    const mar = Math.max(5, readClamped('nMarge', 50));
     const extraWo = bons * upt;
     const extraMo = extraWo * preis * (52 / 12);
-    const extraJahrDb = extraMo * 12 * 0.5;
+    const extraJahrDb = extraWo * preis * 52 * (mar / 100);
+    const lblMarge = document.getElementById('lblR3Marge');
+    if (lblMarge) lblMarge.textContent = fmtDec(mar, 0);
     document.getElementById('oExtraTeile').textContent = '+' + fmtDec(extraWo, 0) + ' Teile / Wo.';
     document.getElementById('oExtraUmsatz').textContent = '+' + fmtEur(extraMo) + ' / Mo.';
     document.getElementById('oExtraJahr').textContent = '+' + fmtEur(extraJahrDb) + ' / J.';
@@ -1673,16 +1761,16 @@ html,body{max-width:100%;overflow-x:clip}
 
   function calcAutopsie(){
     if (!document.getElementById('auChart')) return;
-    const ums = Math.max(1, parseFloat(document.getElementById('nUmsatz').value) || 100000);
-    const rab = Math.max(0, parseFloat(document.getElementById('nRabatt').value) || 0);
-    const mar = Math.max(5, parseFloat(document.getElementById('nMarge').value) || 50);
-    const fl = Math.max(1, parseFloat(document.getElementById('nFlaeche').value) || 250);
-    const mi = Math.max(0, parseFloat(document.getElementById('nMiete').value) || 6500);
-    const um2 = Math.max(1, parseFloat(document.getElementById('nUmsatz2').value) || ums);
-    const bons = Math.max(0, parseFloat(document.getElementById('nBons').value) || 280);
-    const preis = Math.max(1, parseFloat(document.getElementById('nPreis').value) || 69);
-    const upt = Math.max(0, parseFloat(document.getElementById('nUpt').value) || 0.30);
-    const persPct = Math.max(0, parseFloat(document.getElementById('nPersonal').value) || 18);
+    const ums = Math.max(1000, readClamped('nUmsatz', 100000));
+    const rab = Math.max(0, readClamped('nRabatt', 10));
+    const mar = Math.max(5, readClamped('nMarge', 50));
+    const fl = Math.max(20, readClamped('nFlaeche', 250));
+    const mi = Math.max(0, readClamped('nMiete', 6500));
+    const um2 = Math.max(1000, readClamped('nUmsatz2', ums));
+    const bons = Math.max(0, readClamped('nBons', 280));
+    const preis = Math.max(5, readClamped('nPreis', 69));
+    const upt = Math.max(0, readClamped('nUpt', 0.30));
+    const persPct = Math.max(0, readClamped('nPersonal', 18));
 
     const dbVerlustMo = ums * (rab / 100);
     const dbBaseMo = ums * (mar / 100);
@@ -1949,20 +2037,23 @@ html,body{max-width:100%;overflow-x:clip}
     if (m) m.style.display = 'none';
   });
 
+  const EMAIL_STRICT_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,24}$/;
+  let lastLeadSubmitAt = 0;
+
   const leadForm = document.getElementById('jpaLeadForm');
   if (leadForm) {
     leadForm.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const errEl = document.getElementById('jpaLeadError');
       const submitBtn = document.getElementById('jpaLeadSubmitBtn');
-      const email = (document.getElementById('jpaLeadEmail')?.value || '').trim();
-      const company = (document.getElementById('jpaLeadCompany')?.value || '').trim();
-      const city = (document.getElementById('jpaLeadCity')?.value || '').trim();
+      const email = (document.getElementById('jpaLeadEmail')?.value || '').trim().slice(0, 120);
+      const company = (document.getElementById('jpaLeadCompany')?.value || '').trim().slice(0, 120);
+      const city = (document.getElementById('jpaLeadCity')?.value || '').trim().slice(0, 80);
       const consent = !!document.getElementById('jpaLeadConsent')?.checked;
       const website_hp = (document.getElementById('jpaLeadHp')?.value || '').trim();
-      const metrics = getMetricsSummary(activeCalcId);
+      const metrics = getMetricsSummary(activeCalcId).slice(0, 500);
 
-      if (!email || !email.includes('@')) {
+      if (!EMAIL_STRICT_RE.test(email)) {
         errEl.textContent = 'Bitte eine gültige geschäftliche E-Mail-Adresse eingeben.';
         errEl.style.display = 'block';
         return;
@@ -1972,6 +2063,13 @@ html,body{max-width:100%;overflow-x:clip}
         errEl.style.display = 'block';
         return;
       }
+      const nowMs = Date.now();
+      if (nowMs - lastLeadSubmitAt < 4000) {
+        errEl.textContent = 'Bitte einen kurzen Moment warten.';
+        errEl.style.display = 'block';
+        return;
+      }
+      lastLeadSubmitAt = nowMs;
       errEl.style.display = 'none';
       submitBtn.disabled = true;
       submitBtn.textContent = 'Wird freigeschaltet …';
@@ -2002,19 +2100,22 @@ html,body{max-width:100%;overflow-x:clip}
           return;
         }
         emailSent = !!data.email_sent;
-        if (data.pdf_base64) {
-          pdfFileName = data.pdf_filename || pdfFileName;
+        if (data.pdf_base64 && typeof data.pdf_base64 === 'string') {
+          const safeName = String(data.pdf_filename || pdfFileName).replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 80);
+          pdfFileName = safeName.endsWith('.pdf') ? safeName : (safeName + '.pdf');
           const bin = atob(data.pdf_base64);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          const blob = new Blob([bytes], { type: 'application/pdf' });
-          pdfBlobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = pdfBlobUrl;
-          a.download = pdfFileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          if (bin.startsWith('%PDF-')) {
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            pdfBlobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = pdfBlobUrl;
+            a.download = pdfFileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }
         }
       } catch (_e) {
         // Offline fallback: open print dialog so user still gets a PDF
@@ -2036,9 +2137,20 @@ html,body{max-width:100%;overflow-x:clip}
       }
       const statusMsg = document.getElementById('jpaLeadSuccessMsg');
       if (statusMsg) {
-        statusMsg.innerHTML = emailSent
-          ? `Deine persönliche 1-Seiten-PDF wurde <b>direkt heruntergeladen</b> und zusätzlich per E-Mail an <b>${email}</b> gesendet (inkl. kurzem Bestätigungslink nach DSGVO / § 7 UWG).`
-          : `Deine persönliche 1-Seiten-PDF-Auswertung (<b>${pdfFileName}</b>) wurde soeben <b>direkt erstellt und heruntergeladen</b>. Falls der Download nicht automatisch gestartet ist, nutze einfach den Button unten.`;
+        statusMsg.textContent = '';
+        if (emailSent) {
+          statusMsg.append('Deine persönliche 1-Seiten-PDF wurde ');
+          const b1 = document.createElement('b'); b1.textContent = 'direkt heruntergeladen';
+          statusMsg.append(b1, ' und zusätzlich per E-Mail an ');
+          const b2 = document.createElement('b'); b2.textContent = email;
+          statusMsg.append(b2, ' gesendet (inkl. kurzem Bestätigungslink nach DSGVO / § 7 UWG).');
+        } else {
+          statusMsg.append('Deine persönliche 1-Seiten-PDF-Auswertung (');
+          const b1 = document.createElement('b'); b1.textContent = pdfFileName;
+          statusMsg.append(b1, ') wurde soeben ');
+          const b2 = document.createElement('b'); b2.textContent = 'direkt erstellt und heruntergeladen';
+          statusMsg.append(b2, '. Falls der Download nicht automatisch gestartet ist, nutze einfach den Button unten.');
+        }
       }
 
       const waLink = document.getElementById('jpaLeadWaUpgrade');
@@ -2081,41 +2193,20 @@ html,body{max-width:100%;overflow-x:clip}
 <script defer src="./assets/vendor/gsap.min.js"></script>
 <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="./assets/vendor/three.min.js"></script>
-<script defer src="./assets/studio-scrolly.js?v=254"></script>
-<script defer src="./astro-bot.js?v=260"></script>
-<section id="jpa360-antwortkern" aria-label="Kennzahlen-Rechner und Flächen-Check für den Einzelhandel">
-  <h2>Kennzahlen-Rechner &amp; Flächen-Check für Modehäuser in Paderborn &amp; OWL</h2>
-  <p>
-    Mit dem Rechner von JPA 360 Retail Advisory lassen sich Flächenkosten, Bonstruktur,
-    Rabatteffekte sowie Lagerumschlag und Warenfluss für Einzelhandels- und Modeflächen
-    in Paderborn und Ostwestfalen-Lippe (OWL) nüchtern durchrechnen.
-  </p>
-  <p>
-    Die Berechnungen basieren auf praxisnahen Kennzahlen aus der Filial- und Flagship-Arbeit
-    und dienen als unverbindliche Modellrechnung ohne Erfolgsgarantie.
-  </p>
+<script defer src="./assets/studio-scrolly.js?v=262"></script>
+<script defer src="./astro-bot.js?v=262"></script>
+<section id="jpa360-antwortkern" class="wrap" style="padding:36px 24px 12px" aria-label="Über dieses Kennzahlen-Toolkit von Jeeno Paulo Aring">
+  <div style="background:#FFFFFF;border:1px solid rgba(18,19,22,.11);border-radius:18px;padding:24px 26px">
+    <div style="font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#9a7228;font-weight:700;margin-bottom:6px">Aus der Praxis entwickelt · Jeeno Paulo Aring (JPA 360° Retail Advisory)</div>
+    <h2 style="font-size:21px;margin:0 0 10px">Kaufmännische Einzelhandels-Rechner für Deutschland, Österreich &amp; Schweiz (DACH)</h2>
+    <p style="font-size:14px;color:#4B505B;margin:0 0 8px">
+      Ich habe diese Rechner-Suite aus 19+ Jahren operativer Arbeit im stationären Einzelhandel (davon 14 Jahre als Store Manager, IHK-Handelsfachwirt) selbst entwickelt, damit Ladeninhaber, Geschäftsführer und Filialleiter ihre wichtigsten Kennzahlen — Rabatt vs. Deckungsbeitrag I, Warmmietquote, Flächenproduktivität pro m², Kabinen-UPT, Warenumschlag, Personaleinsatzplanung und SaaS-Ablösung — in Sekunden ohne Anmeldung und ohne Cookies lokal im Browser gegenprüfen können.
+    </p>
+    <p style="font-size:12.5px;color:#6E737E;margin:0">
+      Hinweis: Alle Berechnungen arbeiten nach kaufmännischen Standardformeln (IHK-/BWA-Systematik) auf Basis Ihrer eigenen Eingaben und dienen als unverbindliche Orientierungsgrundlage (keine Steuer- oder Rechtsberatung, kein festes Ergebnisversprechen). Einsätze vor Ort erfolgen vom Stammsitz in Ostwestfalen-Lippe aus bundesweit sowie in Österreich und der Schweiz.
+    </p>
+  </div>
 </section>
-
-<script id="jpa360-webapplication-jsonld" type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "JPA 360 Kennzahlen-Rechner & Flächen-Check",
-  "url": "https://rechner.jp-aring-advisory.de/",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "areaServed": {
-    "@type": "Place",
-    "name": "Paderborn & OWL"
-  },
-  "provider": {
-    "@type": "Organization",
-    "name": "JPA 360 Retail Advisory",
-    "url": "https://www.jp-aring-advisory.de/"
-  },
-  "description": "Unverbindliche Modellrechnung zu Flächenkosten, Bonstruktur, Rabatteffekten, Lagerumschlag und Warenfluss für Modehäuser und Einzelhandel in Paderborn & OWL (ohne Erfolgsgarantie)."
-}
-</script>
 <script>
 (function initJpaFlagship3D() {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2278,7 +2369,7 @@ html,body{max-width:100%;overflow-x:clip}
 </script>
 <script type="module" src="./assets/flagship-3d.js?v=20261221-photowalk"></script>
 
-<!-- Webild-Style Hauptdomain-Conversion-Banner + Interactive 30s Rabatt-Hebel-Slider -->
+<!-- JPA 360° Hauptdomain-Banner & 30s Rabatt-Hebel-Check -->
 <section class="jpa-promo-band jpa-reveal" aria-label="JPA 360° Hauptdomain">
   <div class="jpa-promo-grid">
     <div>
@@ -2286,7 +2377,7 @@ html,body{max-width:100%;overflow-x:clip}
       <h2 style="margin:0 0 10px;font-size:clamp(22px,3vw,32px);line-height:1.15;color:#f7f5f0">Du hast die Zahlen gesehen — jetzt hol dir die <span style="color:#f0d48f">Umsetzung direkt auf der Fläche.</span></h2>
       <p style="margin:0 0 18px;color:rgba(247,245,240,.8);font-size:14.5px;line-height:1.55">Hands-on Retail Operations, Team-Training, eigene KMU-Tools ohne teure SaaS-Abos und KI-Automatisierung für Fachhandel, Studios &amp; Praxen. Direkt mit <strong>Jeeno Paulo Aring</strong>.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-        <a class="jpa-promo-btn" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">Zur Hauptdomain jp-aring-advisory.de →</a>
+        <a class="jpa-promo-btn" href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">Zur Hauptdomain jp-aring-advisory.de →</a>
         <a href="#rechner" style="color:#e5c685;font-weight:700;text-decoration:none;font-size:13.5px">Alle Rechner testen ↑</a>
       </div>
     </div>
@@ -2297,8 +2388,8 @@ html,body{max-width:100%;overflow-x:clip}
       <label for="jpaMiniDisc" style="display:flex;justify-content:space-between;font-size:12.5px;color:#e9dfc9;margin-bottom:4px"><span>Durchschnitts-Rabatt</span><strong id="jpaMiniDiscVal">10 %</strong></label>
       <input id="jpaMiniDisc" type="range" min="2" max="30" step="1" value="10" style="width:100%;accent-color:#dc2626;margin-bottom:12px" />
       <div style="padding:10px 12px;border-radius:10px;background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.35);display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:12px;color:#fca5a5">Direkter Jahres-Umsatzabfluss</span>
-        <strong id="jpaMiniLoss" style="font-size:17px;color:#fff">60.000 € / Jahr</strong>
+        <span style="font-size:12px;color:#fca5a5">Direkter Jahres-Rohertragsverlust (DB I)</span>
+        <strong id="jpaMiniLoss" style="font-size:17px;color:#fff">−60.000 € / Jahr</strong>
       </div>
       <div style="margin-top:8px;font-size:10.5px;color:rgba(247,245,240,.55)">Unverbindliche Modellrechnung: Umsatz × Rabatt × 12 Monate.</div>
     </div>
@@ -2308,11 +2399,11 @@ html,body{max-width:100%;overflow-x:clip}
 <div id="jpaMainDock" role="complementary" aria-label="Hauptdomain Hinweis">
   <span class="jpa-live-dot" aria-hidden="true"></span>
   <span>JPA 360° Live ·</span>
-  <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener">jp-aring-advisory.de →</a>
+  <a href="https://www.jp-aring-advisory.de" target="_blank" rel="noopener noreferrer">jp-aring-advisory.de →</a>
   <button type="button" id="jpaMainDockClose" aria-label="Hinweis schließen">×</button>
 </div>
 
-<script id="jpa-webild-motion-js">
+<script id="jpa-motion-js">
 (function(){
   const bar = document.getElementById('jpaScrollBar');
   let barRaf = false;
@@ -2362,7 +2453,7 @@ html,body{max-width:100%;overflow-x:clip}
     const dv = Number(disc.value || 10);
     document.getElementById('jpaMiniRevVal').textContent = fmt(rv);
     document.getElementById('jpaMiniDiscVal').textContent = dv + ' %';
-    document.getElementById('jpaMiniLoss').textContent = fmt(rv * (dv / 100) * 12) + ' / Jahr';
+    document.getElementById('jpaMiniLoss').textContent = '−' + fmt(rv * (dv / 100) * 12) + ' / Jahr';
   };
   if (rev && disc) { rev.addEventListener('input', upd); disc.addEventListener('input', upd); upd(); }
 

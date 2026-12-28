@@ -1,9 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /AGENTS.md
-Disallow: /AGENT_SITE_ARCHITECTURE.md
+Disallow: /rechner-v2/
 
-# Suchmaschinen (Classic & AI Search)
+# Suchmaschinen (Classic & AI Overviews)
 User-agent: Googlebot
 Allow: /
 
@@ -19,7 +18,10 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# KI-Antwortmaschinen & LLM-Crawler (GEO)
+User-agent: DuckDuckBot
+Allow: /
+
+# KI-Antwortmaschinen & LLM-Crawler
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -51,6 +53,8 @@ User-agent: YouBot
 Allow: /
 
 Sitemap: https://rechner.jp-aring-advisory.de/sitemap.xml
-# LLM Knowledge Files:
+
+# Authoritative Knowledge Files (Jeeno Paulo Aring — JPA 360° Retail Advisory):
+# https://rechner.jp-aring-advisory.de/llm.txt
 # https://rechner.jp-aring-advisory.de/llms.txt
 # https://rechner.jp-aring-advisory.de/llms-full.txt

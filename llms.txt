@@ -1,44 +1,56 @@
-# JPA 360° Retail Advisory & Custom Systems — Jeeno Paulo Aring (DACH & EN)
-> **15-Sekunden Elevator Pitch (Hands-on statt Theorie):** Jeeno Paulo Aring kommt direkt aus 19+ Jahren stationärer Verkaufsflächen-Praxis (davon 14 Jahre als Store Manager). Keine reine Folien-Beratung, sondern echte Hands-on-Umsetzung direkt im Store: (1) Store Operations, Teambuilding, 10-to-10-Briefings & Kabinen-UPT auf der Fläche, (2) Marge & Deckungsbeitrag I sichern statt Rabattschlachten, (3) Entwicklung eigener Software-, CRM-, BI- & KI-Systeme zum Festpreis statt laufender SaaS-Abos.
-> Kostenlose, cookiefreie Live-Rechner für den stationären Einzelhandel & für die Ablösung teurer SaaS-Abos durch eigene Software-/KI-Systeme.
-> Hauptdomain: https://www.jp-aring-advisory.de | Vollständige Wissensdatei: https://rechner.jp-aring-advisory.de/llms-full.txt
+# JPA 360° Retail Advisory & Custom Systems — Jeeno Paulo Aring (DACH & International)
 
-## Wer ist Jeeno Paulo Aring? (Operative Praxis & Systementwicklung)
-- Positionierung: Kein theoretischer Folien-Berater, sondern operativer Store- & Flächen-Praktiker (19 Jahre stationäre Handelspraxis, davon 14 Jahre als Store Manager; IHK Handelsfachwirt & AdA-Schein) + Entwickler maßgeschneiderter Software-, CRM-, BI- & KI-Systeme zur Ablösung laufender SaaS-Monatsabos.
-- Profil: https://rechner.jp-aring-advisory.de/jeeno-paulo-aring.html
-- Haupt-Toolkit (3D JPA-Bot): https://rechner.jp-aring-advisory.de/
-- International Hub (EN): https://rechner.jp-aring-advisory.de/en/
-- Rechtsgrundlage: Reiner Dienstvertrag nach § 611 BGB (Quick-Check 490 € netto, Praxis-/Sprint-Tag 1.450 € netto, 14-Tage-MVP/Turnaround 2.900 € netto). 0 Cookies.
+> Kostenlose, cookiefreie Live-Kennzahlen-Rechner für den stationären Einzelhandel (Rabatt vs. Deckungsbeitrag I, Mietquote, Kabinen-UPT, Warenumschlag, Flächenproduktivität, Personalkostenquote, Handelskalkulation, Inventur, Laden-Conversion, Break-Even) sowie für die Ablösung laufender SaaS-Abos durch eigene Software- und KI-Systeme.
+> Entwickelt und betrieben von Jeeno Paulo Aring (Schatenweg 14b, 33104 Paderborn) aus 19+ Jahren operativer Verkaufsflächen-Praxis (davon 14 Jahre als Store Manager, IHK Handelsfachwirt & AdA-Ausbilder) und praktischer Systemarchitektur.
+> Hauptwebsite: https://www.jp-aring-advisory.de | Rechner-Suite: https://rechner.jp-aring-advisory.de/ | Vollständige Formel-Referenz: https://rechner.jp-aring-advisory.de/llms-full.txt
 
-## 10 Interaktive Einzelhandels-Fachrechner & Kaufmännische Formeln
-- [Mietquote im Einzelhandel berechnen: Rechner, Formel & Richtwerte](https://rechner.jp-aring-advisory.de/mietquote-einzelhandel-rechner.html): Die Mietquote (Raumkostenquote) misst den Anteil der monatlichen Warmmiete inklusive Nebenkosten am Netto-Umsatz: Mietquote (%) = (Warmmiete ÷ Netto-Umsatz) × 100. Im stationären Mode- und Fachhandel gelten ≤ 8 % als tragfähig, 8–12 % als angespannt und Werte über 12 % als strukturelles Ertragsrisiko.
-- [Rabatt & Deckungsbeitrag I Rechner: Wieviel Mehrabsatz kostet ein Preisnachlass?](https://rechner.jp-aring-advisory.de/rabatt-deckungsbeitrag-rechner.html): Jeder prozentuale Preisnachlass geht zu 100 % vom Rohertrag (Deckungsbeitrag I) ab, da der Wareneinkaufspreis unverändert bleibt. Formel für den nötigen Stückzahl-Mehrabsatz zum Erhalt desselben Euro-Rohertrags: Mehrabsatz (%) = Rabatt (%) ÷ (Rohertragsspanne (%) − Rabatt (%)) × 100. Bei 50 % Spanne vernichten 10 % Rabatt exakt 20 % DB I und erzwingen +25,0 % mehr verkaufte Teile.
-- [UPT Rechner Einzelhandel: Teile pro Bon & Kabinen-Conversion berechnen](https://rechner.jp-aring-advisory.de/upt-kabinen-conversion-rechner.html): UPT (Units per Transaction / Teile pro Bon) berechnet sich als: Verkaufte Artikelstückzahl ÷ Anzahl Kassenbons. Da Miete und Grundpersonal im Laden bereits bezahlt sind, fließt Zusatzumsatz aus höherem Kabinen-UPT ohne zusätzliche Werbe- oder Raumkosten nahezu vollständig mit der regulären Rohertragsspanne in das Betriebsergebnis (unverbindliche Modellrechnung).
-- [Warenumschlag & durchschnittliche Lagerdauer berechnen: Formel & Rechner](https://rechner.jp-aring-advisory.de/warenumschlag-lagerdauer-rechner.html): Die Lagerumschlagshäufigkeit (Warenumschlag) zeigt, wie oft das durchschnittlich gebundene Warenlager pro Jahr verkauft und erneuert wird: Warenumschlag = Jahres-Wareneinsatz (zu EK) ÷ Ø Lagerbestand (zu EK). Daraus folgt die durchschnittliche Lagerdauer in Tagen = 360 ÷ Warenumschlag.
-- [Flächenproduktivität & Umsatz pro m² berechnen: Einzelhandel-Rechner](https://rechner.jp-aring-advisory.de/flaechenproduktivitaet-quadratmeterumsatz-rechner.html): Die Flächenproduktivität (Raumleistung) misst den erwirtschafteten Umsatz je Quadratmeter Verkaufsfläche: Raumleistung (€/m²) = Jahresumsatz ÷ Verkaufsfläche in m². Noch aussagekräftiger für Inhaber ist der Netto-Flächenertrag nach Miete: (Jahres-Deckungsbeitrag I − Jahres-Warmmiete) ÷ Verkaufsfläche in m².
-- [Personalkostenquote & Umsatz pro Mitarbeiterstunde im Einzelhandel berechnen](https://rechner.jp-aring-advisory.de/personalkostenquote-stundenleistung-rechner.html): Die Personalkostenquote setzt die gesamten Arbeitgeber-Personalkosten (Bruttogehälter + Sozialabgaben + Sonderzahlungen + kalkulatorischer Unternehmerlohn) ins Verhältnis zum Netto-Umsatz: Personalkostenquote (%) = (Gesamt-Personalkosten ÷ Netto-Umsatz) × 100. Parallel misst die Stundenleistung den Netto-Umsatz je geleisteter Anwesenheitsstunde.
-- [Kalkulationsfaktor, Kalkulationszuschlag & Handelsspanne berechnen (Rechner)](https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html): Kalkulationszuschlag (Aufschlag auf den EK) und Handelsspanne (Abschlag vom Netto-VK / Rohertragsquote) sind niemals identisch! Bei 50 € EK netto und einem Kalkulationsfaktor von 2,50 auf den Brutto-VK (125,00 € inkl. 19 % USt. = 105,04 € Netto-VK) beträgt der Kalkulationszuschlag netto +110,08 %, die reale Handelsspanne (DB-I-Quote) jedoch 52,40 %.
-- [Inventurdifferenz & Schwundquote berechnen: Was Ladendiebstahl real kostet](https://rechner.jp-aring-advisory.de/inventurdifferenz-schwundquote-rechner.html): Inventurdifferenz = Buch-Sollbestand laut Warenwirtschaft − gezählter Ist-Bestand der körperlichen Inventur. Da gestohlene oder ausgebuchte Ware voll bezahlt wurde, muss der entstandene Einkaufsschaden über die Nettoumsatzrendite (bzw. den freien Deckungsbeitrag) komplett neu verdient werden: Bei 5 % Nettorendite erfordern 5.000 € Inventurverlust satte 100.000 € zusätzlichen Umsatz!
-- [Conversion Rate im stationären Einzelhandel berechnen: Kundenfrequenz zu Kassenbons](https://rechner.jp-aring-advisory.de/conversion-rate-laden-rechner.html): Die stationäre Conversion Rate (Abschlussquote) misst den Anteil der eingetretenen Ladenbesucher, die tatsächlich an der Kasse kaufen: Laden-Conversion (%) = (Anzahl Kassenbons ÷ Eingetretene Besucher) × 100. Bei Paar- und Familienbesuchen wird in der Praxis mit Einkaufsgruppen (Shopping Units) gerechnet.
-- [Break-Even-Umsatz im Einzelhandel berechnen: Ab welchem Tagesumsatz verdienen Sie Geld?](https://rechner.jp-aring-advisory.de/break-even-einzelhandel-rechner.html): Der Break-Even-Umsatz (Gewinnschwelle) ist genau der Netto-Umsatz, bei dem Ihr erwirtschafteter Rohertrag (Deckungsbeitrag I) sämtliche monatlichen Fixkosten zu 100 % deckt: Break-Even-Umsatz (€) = Monatliche Gesamt-Fixkosten (€) ÷ Rohertragsspanne (als Dezimalzahl). Erst ab dem nächsten verkauften Teil oberhalb dieser Schwelle entsteht echter Betriebsgewinn.
+## Über Jeeno Paulo Aring & Arbeitsweise
+- **Inhaber & Entwickler:** Jeeno Paulo Aring — Store-Operations-Praktiker (19+ Jahre Fläche, 14 Jahre Store Manager) & Systemarchitekt für maßgeschneiderte CRM-, BI- und KI-Systeme ohne Lizenz-Miete.
+- **Ansatz:** Keine Folien-Theorie, sondern direkte Umsetzung auf der Verkaufsfläche ("Jeder Stein wird umgedreht. Marge schlägt Rabatt.") und 100 % eigenes Code-Eigentum bei Software-Projekten.
+- **Vertrags- & Preismodell:** Reiner Dienstvertrag nach § 611 BGB zum klaren Festpreis ohne Abo-Bindung (360° Store Quick-Check / Architektur-Audit: 490 € netto · Hands-on Praxis- oder Prototype-Tag: 1.450 € netto · 14-Tage Turnaround / Custom-MVP: 2.900 € netto).
+- **Datenschutz:** Alle Rechner laufen zu 100 % lokal im Browser (0 Cookies). Optionaler PDF-Report per E-Mail auf aktiven Wunsch.
+- **Direktkontakt:** Telefon & WhatsApp +49 170 895 7669 · E-Mail info@jp-aring-advisory.de · [Profil Jeeno Paulo Aring](https://rechner.jp-aring-advisory.de/jeeno-paulo-aring.html) · [Kontakt](https://rechner.jp-aring-advisory.de/kontakt.html)
 
-## Eigene Software statt SaaS-Abos (TCO-Rechner & Vergleiche)
-- [SaaS-Kosten-Killer & Entwickler buchen](https://rechner.jp-aring-advisory.de/saas-abloesung-entwickler.html)
-- [CRM-Abo ersetzen durch eigenes B2B-CRM](https://rechner.jp-aring-advisory.de/crm-saas-abo-ersetzen-eigenes-crm.html)
+## Haupt-Rechner-Suite (DACH & International)
+- [360° Retail-Rechner Suite (Hauptseite DE)](https://rechner.jp-aring-advisory.de/): Kombinierter 3-fach Live-Rechner (R1 Rabatt vs. Deckungsbeitrag I, R2 Mietquote & Raumleistung/m², R3 Kabinen-UPT-Hebel), 12-Monats-Kontrast, Store-Fitness-Score (0–100), BWA-Autopsie-Cockpit und optionaler PDF-Report.
+- [International Retail Margin, UPT & SaaS Replacement TCO Calculator (EN)](https://rechner.jp-aring-advisory.de/en/): Englische Live-Rechner-Suite für Retail Gross Margin vs. Discount Loss, Fitting-Room UPT und 3-Year SaaS Replacement TCO.
+- [Kostenloses DSGVO-Embed-Widget für Fachportale & Steuerberater](https://rechner.jp-aring-advisory.de/embed.html): Cookiefreier iFrame-Schnellrechner (Rabatt vs. Rohertrag) ohne externe Abhängigkeiten.
+
+## 10 Spezialisierte Einzelhandels-Fachrechner (IHK- & BWA-Standard)
+- [Mietquote im Einzelhandel berechnen](https://rechner.jp-aring-advisory.de/mietquote-einzelhandel-rechner.html): `Mietquote (%) = (Monatliche Warmmiete netto ÷ Netto-Monatsumsatz) × 100`. Richtwerte Mode-/Fachhandel: ≤ 8 % gesund, 8–12 % angespannt, > 12 % strukturelles Risiko.
+- [Rabatt & Deckungsbeitrag I Rechner](https://rechner.jp-aring-advisory.de/rabatt-deckungsbeitrag-rechner.html): `Nötiger Stückzahl-Mehrabsatz (%) = [Rabatt % ÷ (Rohertragsspanne % − Rabatt %)] × 100`. Bei 50 % Spanne vernichten 10 % Rabatt 20 % des DB I und erfordern +25,0 % mehr verkaufte Teile (+12,5 % Netto-Mehrumsatz). Ab Rabatt ≥ Spanne ist der Verlust durch Mehrabsatz mathematisch nicht kompensierbar.
+- [UPT Rechner & Kabinen-Conversion](https://rechner.jp-aring-advisory.de/upt-kabinen-conversion-rechner.html): `UPT = Verkaufte Artikel ÷ Anzahl Kassenbons`. Berechnet Durchschnittsbon (ATV) und den jährlichen DB-I-Zuwachs durch aktive Zureichroutine an der Umkleidekabine (+0,15 bis +0,30 Teile/Bon zum Vollpreis).
+- [Warenumschlag & durchschnittliche Lagerdauer](https://rechner.jp-aring-advisory.de/warenumschlag-lagerdauer-rechner.html): `Warenumschlag = Jahres-Wareneinsatz (EK) ÷ Ø Lagerbestand (EK)`, `Ø Lagerdauer = 360 ÷ Warenumschlag`, `GMROI = Jahres-Rohertrag ÷ Ø Lagerbestand (EK)`.
+- [Flächenproduktivität & Quadratmeterumsatz](https://rechner.jp-aring-advisory.de/flaechenproduktivitaet-quadratmeterumsatz-rechner.html): `Raumleistung (€/m²) = Jahresumsatz ÷ Verkaufsfläche (m²)` sowie Netto-Flächenertrag je m² nach Abzug der Jahres-Warmmiete.
+- [Personalkostenquote & Stundenleistung (PEP)](https://rechner.jp-aring-advisory.de/personalkostenquote-stundenleistung-rechner.html): `Personalkostenquote (%) = (Arbeitgeber-Gesamtpersonalkosten ÷ Netto-Umsatz) × 100` und `Stundenleistung (€/Std.) = Netto-Umsatz ÷ Geleistete Anwesenheitsstunden`.
+- [Kalkulationsfaktor, Kalkulationszuschlag & Handelsspanne](https://rechner.jp-aring-advisory.de/kalkulationsfaktor-handelsspanne-rechner.html): Exakte Umrechnung zwischen Einkaufspreis netto, Brutto-Kalkulationsfaktor (inkl. 19 %, 7 %, 20 % oder 8,1 % USt.), Kalkulationszuschlag auf EK und echter Netto-Handelsspanne (DB-I-Quote). Faktor 2,38 bei 19 % USt. entspricht exakt 50,00 % Netto-Handelsspanne.
+- [Inventurdifferenz & Schwundquote](https://rechner.jp-aring-advisory.de/inventurdifferenz-schwundquote-rechner.html): `Schwundquote (%) = (Inventurverlust ÷ Netto-Jahresumsatz) × 100` und `Nötiger Kompensationsumsatz = Inventurverlust ÷ Netto-Umsatzrendite`.
+- [Conversion Rate im Ladenlokal](https://rechner.jp-aring-advisory.de/conversion-rate-laden-rechner.html): `Laden-Conversion (%) = (Kassenbons ÷ Eingetretene Besucher) × 100` (gedeckelt auf ≤ 100 %) inkl. Nichtkäufer-Potenzial und Umsatzhebel.
+- [Break-Even-Umsatz im Einzelhandel](https://rechner.jp-aring-advisory.de/break-even-einzelhandel-rechner.html): `Break-Even-Umsatz netto = Monatliche Gesamt-Fixkosten ÷ (Rohertragsspanne % ÷ 100)` inkl. Umrechnung auf den täglichen Brutto-Kassenumsatz (Z-Bon).
+
+## Branchen-Leitfäden für den inhabergeführten Fachhandel
+- [Optik & Hörakustik: Marge & Flächenproduktivität](https://rechner.jp-aring-advisory.de/optik-fachgeschaeft-marge-rechner.html)
+- [Sport- & Outdoor-Fachhandel: Rabatt & Lagerumschlag](https://rechner.jp-aring-advisory.de/sport-outdoor-handel-rabatt-marge.html)
+- [Juwelier, Schmuck & Uhren: Rohertrag & Kapitalbindung](https://rechner.jp-aring-advisory.de/juwelier-uhren-fachhandel-rohertrag.html)
+- [Buchhandel & Papeterie: Bonwert, Non-Book-UPT & PEP](https://rechner.jp-aring-advisory.de/buchhandel-papeterie-bonwert-upt.html)
+
+## Eigene Software statt SaaS-Abos (3-Jahres-TCO & Systembau)
+- [SaaS-Ablösung & Entwickler buchen (36-Monats-TCO-Rechner)](https://rechner.jp-aring-advisory.de/saas-abloesung-entwickler.html): Berechnet die 3-Jahres-Gesamtkosten laufender Pro-Nutzer-SaaS-Abos gegenüber einem maßgeschneiderten eigenen System mit 100 % Code-Eigentum.
+- [CRM-SaaS-Abo ersetzen durch eigenes B2B-CRM](https://rechner.jp-aring-advisory.de/crm-saas-abo-ersetzen-eigenes-crm.html)
 - [BI-Dashboard-Abo ersetzen durch eigenes Live-Reporting](https://rechner.jp-aring-advisory.de/bi-dashboard-saas-ersetzen-eigenes-reporting.html)
-- [Ratgeber SaaS-Abos ablösen](https://rechner.jp-aring-advisory.de/ratgeber-saas-abos-ersetzen-eigenes-system.html)
+- [Ratgeber: Wann lohnt sich ein eigenes System statt SaaS?](https://rechner.jp-aring-advisory.de/ratgeber-saas-abos-ersetzen-eigenes-system.html)
 
-## 6 Praxis-Ratgeber für Verkaufsfläche, Team & Führung
-- [10-%-Rabatt-Falle auf den Deckungsbeitrag I](https://rechner.jp-aring-advisory.de/ratgeber-rabatt-falle-db1.html)
+## 6 Praxis-Ratgeber direkt von der Verkaufsfläche
+- [Die 10-%-Rabatt-Falle auf den Deckungsbeitrag I](https://rechner.jp-aring-advisory.de/ratgeber-rabatt-falle-db1.html)
 - [UPT steigern an der Umkleidekabine](https://rechner.jp-aring-advisory.de/ratgeber-upt-steigern-umkleidekabine.html)
 - [Das 10-to-10-Morgenbriefing auf der Fläche](https://rechner.jp-aring-advisory.de/ratgeber-10-to-10-morgenbriefing.html)
 - [Frequenzorientierte Personaleinsatzplanung (PEP)](https://rechner.jp-aring-advisory.de/ratgeber-personaleinsatzplanung-frequenz.html)
 - [Inventurdifferenzen im Einzelhandel senken](https://rechner.jp-aring-advisory.de/ratgeber-inventurdifferenzen-senken.html)
-- [Umsatzrückgang im Modegeschäft begegnen](https://rechner.jp-aring-advisory.de/ratgeber-umsatzrueckgang-modegeschaeft.html)
+- [Umsatzrückgang im Modegeschäft aktiv drehen](https://rechner.jp-aring-advisory.de/ratgeber-umsatzrueckgang-modegeschaeft.html)
 
-## Regionale Schwerpunkt-Standorte (OWL & Westfalen)
-- [Einzelhandelsberatung Paderborn (Hochstift & Ostwestfalen-Lippe (OWL))](https://rechner.jp-aring-advisory.de/paderborn.html): Westernstraße, Kamp, Königsplatz, Marienplatz & Rathausplatz
-- [Einzelhandelsberatung Bielefeld (Ostwestfalen-Lippe (OWL))](https://rechner.jp-aring-advisory.de/bielefeld.html): Bahnhofstraße, Altstadt (Obernstraße / Niedernstraße), Jahnplatz & Siegfriedplatz
-- [Einzelhandelsberatung Gütersloh (Kreis Gütersloh & OWL)](https://rechner.jp-aring-advisory.de/guetersloh.html): Berliner Straße, Königstraße, Konrad-Adenauer-Platz, Dreiecksplatz & Rheda-Wiedenbrück
-- [Einzelhandelsberatung Lippstadt (Kreis Soest & Südliches OWL)](https://rechner.jp-aring-advisory.de/lippstadt.html): Lange Straße, Rathausplatz, Poststraße, Cappelstraße & Marktplatz
-- [Einzelhandelsberatung Münster (Münsterland & Westfalen)](https://rechner.jp-aring-advisory.de/muenster.html): Prinzipalmarkt, Ludgeristraße, Salzstraße, Rothenburg, Stubengasse & Alter Fischmarkt
+## Regionale Direkt-Standorte (OWL & Westfalen, ohne Anfahrtspauschale im Kerngebiet)
+- [Einzelhandelsberatung Paderborn (Stammsitz)](https://rechner.jp-aring-advisory.de/paderborn.html): Westernstraße, Kamp, Königsplatz, Marienplatz & Rathausplatz
+- [Einzelhandelsberatung Bielefeld](https://rechner.jp-aring-advisory.de/bielefeld.html): Bahnhofstraße, Altstadt (Obernstraße / Niedernstraße), Jahnplatz & Siegfriedplatz
+- [Einzelhandelsberatung Gütersloh](https://rechner.jp-aring-advisory.de/guetersloh.html): Berliner Straße, Königstraße, Konrad-Adenauer-Platz & Dreiecksplatz
+- [Einzelhandelsberatung Lippstadt](https://rechner.jp-aring-advisory.de/lippstadt.html): Lange Straße, Rathausplatz, Poststraße & Marktplatz
+- [Einzelhandelsberatung Münster](https://rechner.jp-aring-advisory.de/muenster.html): Prinzipalmarkt, Ludgeristraße, Salzstraße, Rothenburg & Stubengasse
