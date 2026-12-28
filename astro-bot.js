@@ -669,7 +669,7 @@
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -753,8 +753,9 @@
 
     /* High-DPI 1024x512 OLED Visor CanvasTexture */
     const visorCanvas = document.createElement("canvas");
-    visorCanvas.width = 1024;
-    visorCanvas.height = 512;
+    visorCanvas.width = 512;
+    visorCanvas.height = 256;
+    vctx.scale(0.5, 0.5);
     const vctx = visorCanvas.getContext("2d");
     const visorTex = new THREE.CanvasTexture(visorCanvas);
     visorTex.colorSpace = THREE.SRGBColorSpace;
@@ -2028,6 +2029,7 @@
     let lastHeartAt = 0;
     let lastSparkAt = 0;
     let lastSteamAt = 0;
+    let lastVisorAt = 0;
 
     function animate(now) {
       requestAnimationFrame(animate);
@@ -2428,7 +2430,7 @@
 
       hitboxEl.style.transform = "translate3d(" + Math.round(bot.x) + "px," + Math.round(bot.y) + "px,0)";
       if (bubbleOpen) positionBubble();
-      drawVisor(bot.mood, blinkVal, lookX, lookY);
+      if (now - lastVisorAt > 55) { lastVisorAt = now; drawVisor(bot.mood, blinkVal, lookX, lookY); }
 
       for (let idx = particles.length - 1; idx >= 0; idx--) {
         const pt = particles[idx];

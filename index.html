@@ -49,7 +49,7 @@
   --crimson:#9B1C2E; --crimson-bg:#FDF0F2; --obsidian:#121316;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{
   background:var(--bg); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;
@@ -629,7 +629,7 @@ html,body{max-width:100%;overflow-x:clip}
 }
 </script>
 <style id="jpa-webild-motion">
-  #jpaScrollBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:9999;background:linear-gradient(90deg,#d4b16a,#f5d78e,#dc2626);box-shadow:0 0 12px rgba(212,177,106,.75);pointer-events:none;transition:width .08s linear}
+  #jpaScrollBar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left center;z-index:9999;background:linear-gradient(90deg,#d4b16a,#f5d78e,#dc2626);pointer-events:none;will-change:transform}
   .jpa-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(212,177,106,.22);border-bottom:1px solid rgba(212,177,106,.22);background:linear-gradient(90deg,rgba(14,18,24,.96),rgba(24,28,36,.94),rgba(14,18,24,.96));padding:10px 0;position:relative;z-index:4}
   .jpa-marquee-track{display:inline-flex;gap:34px;align-items:center;animation:jpaMarquee 34s linear infinite;padding-left:16px}
   .jpa-marquee:hover .jpa-marquee-track{animation-play-state:paused}
@@ -655,7 +655,7 @@ html,body{max-width:100%;overflow-x:clip}
   @keyframes jpaPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   @media(prefers-reduced-motion:reduce){.jpa-marquee-track,.jpa-promo-band::before,.jpa-live-dot{animation:none!important}.jpa-reveal{opacity:1!important;transform:none!important}}
 </style>
-<link rel="stylesheet" href="./assets/studio-scrolly.css?v=250" />
+<link rel="stylesheet" href="./assets/studio-scrolly.css?v=251" />
 </head>
 <body>
 <div id="jpaScrollBar" aria-hidden="true"></div>
@@ -696,139 +696,124 @@ html,body{max-width:100%;overflow-x:clip}
 </div>
 
 <div id="top" class="studio-walk" aria-label="JPA 360° Store Scrollytelling">
-  <!-- ACT 1: NERO MARQUINA DARK HERO (FLÄCHE) -->
-  <section class="studio-act studio-act--dark" id="studio-act-hero">
-    <div class="studio-bg-media" aria-hidden="true">
-      <img src="./assets/flagship/hero-flagship.webp" alt="" width="1376" height="768" fetchpriority="high" />
-    </div>
-    <div class="studio-bg-scrim" aria-hidden="true"></div>
-    <div class="studio-giant-type" aria-hidden="true">JEDER STEIN WIRD UMGEDREHT.</div>
+  <!-- BEAT 1: PURE WHITE ARCHITECTURAL STUDIO OPENING (QuickTime 00:00-00:02 DNA) -->
+  <section class="qt-beat1" id="studio-act-hero">
+    <div class="qt-giant-bg" aria-hidden="true">JPA 360° RETAIL</div>
 
-    <div class="studio-inner">
+    <div class="qt-top-meta">
+      <span class="qt-kicker"><span class="qt-kicker-dot" aria-hidden="true"></span>JPA 360° · Hands-on Retail Operations &amp; Live-Rechner (DACH)</span>
+      <span style="font-size:12px;font-weight:700;color:#52525B">19+ Jahre Praxis · 0 Cookies · PDF-Auswertung inklusive</span>
+    </div>
+
+    <div class="qt-hero-grid">
       <div>
-        <div class="studio-kicker">JPA 360° · Hands-on Retail Operations &amp; Live-Rechner (DACH)</div>
-        <h1 class="studio-h1">Marge entsteht in der Kabine — <em>nicht durch Rabatte.</em></h1>
-        <p class="studio-lead"><strong>In 15 Sekunden auf den Punkt:</strong> Ich bin <strong>Jeeno Paulo Aring</strong> — seit <strong>19+ Jahren direkt aus der stationären Retail-Praxis</strong> (14 Jahre Store Manager). Mit echter <strong>Hands-on-Mentalität</strong> stärke ich dein Team direkt auf der Verkaufsfläche (UPT, Kabine, 10-to-10, Frequenz-PEP), stoppe stille Rabatt- &amp; Margenverluste (DB I) und entwickle <strong>eigene IT- &amp; KI-Systeme statt teurer SaaS-Abos</strong>.</p>
-        <div class="studio-pillars">
-          <div class="studio-pillar"><strong>1. Direkt auf der Fläche</strong>Hands-on Store Operations, Teambuilding, Kabinen-UPT &amp; klare Routinen statt PowerPoint.</div>
-          <div class="studio-pillar"><strong>2. Marge &amp; Kennzahlen</strong>Rabatt vs. DB I, Mietquote &amp; Personaleinsatz in 60 Sek. anonym &amp; lokal berechnen (0 €).</div>
-          <div class="studio-pillar"><strong>3. Eigene IT statt SaaS-Abo</strong>Maßgeschneiderte Tools, CRM &amp; KI-Automatisierung für deinen Betrieb zum Festpreis.</div>
-        </div>
-        <div class="studio-ctas">
-          <a class="studio-btn-gold" href="#rechner">Direkt zum Rechner ↓</a>
-          <a class="studio-btn-glass" href="https://wa.me/491708957669?text=Hallo%20Jeeno%2C%20hier%20sind%202%20Fotos%20%28Schaufenster%20%2B%20Blick%20zur%20Kabine%29%20f%C3%BCr%20deine%20ehrliche%202-Minuten-Sprachnachricht%20aus%20Store-Manager-Sicht." target="_blank" rel="noopener noreferrer">2-Fotos-Check per WhatsApp (0 €) →</a>
-        </div>
-        <div class="studio-trust">
-          <span><b>19+ Jahre</b> stationäre Retail-Praxis</span>
-          <span><b>0 Cookies</b> · 100 % lokal</span>
-          <span><b>PDF-Report</b> inkl. BWA-Check</span>
-          <span><b>10 Spezial-Rechner</b> · DACH</span>
+        <h1 class="qt-h1">Jeder Stein wird <em>umgedreht.</em></h1>
+        <p class="qt-lead"><strong>In 15 Sekunden auf den Punkt:</strong> Ich bin <strong>Jeeno Paulo Aring</strong> — seit <strong>19+ Jahren direkt aus der stationären Retail-Praxis</strong> (14 Jahre Store Manager). Marge entsteht in der Kabine, nicht durch Rabatte. Rechne unten anonym in 60 Sekunden deine echten Zahlen durch.</p>
+        <div class="qt-ctas">
+          <a class="qt-btn-dark" href="#rechner">Direkt zum Rechner ↓</a>
+          <a class="qt-btn-outline" href="https://wa.me/491708957669?text=Hallo%20Jeeno%2C%20hier%20sind%202%20Fotos%20%28Schaufenster%20%2B%20Blick%20zur%20Kabine%29%20f%C3%BCr%20deine%20ehrliche%202-Minuten-Sprachnachricht%20aus%20Store-Manager-Sicht." target="_blank" rel="noopener noreferrer">2-Fotos-Check per WhatsApp (0 €) →</a>
         </div>
       </div>
 
-      <!-- 3D Pendel-Hangtag (live gekoppelt an den Rechner) -->
-      <div class="hangtag-scene">
-        <div class="hangtag-string" aria-hidden="true"></div>
-        <div class="hangtag-card tilt-3d" id="heroHangtag">
-          <div class="hangtag-hole" aria-hidden="true"></div>
-          <div class="hangtag-stamp">LIVE TAG // BWA-WARNUNG</div>
-          <div class="hangtag-label">Aktuell verschenkter DB / Tag</div>
-          <div class="hangtag-val" id="heroHangtagLoss">−240 € / Tag</div>
-          <div class="hangtag-sub">Schiebe unten die Regler für Umsatz, Rabatt &amp; Miete — dieses Tag rechnet live mit.</div>
-          <div class="hangtag-bar">
-            <span>#MARGIN-FIRST</span>
-            <span>300 TAGE / JAHR</span>
+      <div class="qt-focal-stage">
+        <div class="qt-focal-frame" id="heroHangtag">
+          <img src="./assets/flagship/hero-flagship.webp" alt="Luxury Retail Flagship Boutique" width="1376" height="768" fetchpriority="high" />
+          <div class="qt-focal-bar">
+            <div>
+              <div class="qt-focal-bar-label">LIVE BWA-CHECK // VERSCHENKTER DB / TAG</div>
+              <div style="font-size:12px;color:#CBD5E1;margin-top:2px">Live gekoppelt an deine Regler unten</div>
+            </div>
+            <div class="qt-focal-bar-val" id="heroHangtagLoss">−240 € / Tag</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 2: STUDIO-HELL KONTRAST-WECHSEL (KABINE & UPT) -->
-  <section class="studio-act studio-act--light" id="studio-act-kabine">
-    <div class="studio-bg-media" aria-hidden="true">
-      <img src="./assets/flagship/fitting-room.webp" alt="" loading="lazy" width="1376" height="768" />
-    </div>
-    <div class="studio-bg-scrim" aria-hidden="true"></div>
-    <div class="studio-giant-type" aria-hidden="true">KABINE SCHLÄGT SALE.</div>
-
-    <div class="studio-inner">
+  <!-- BEAT 2: HARD HORIZON SPLIT — PITCH-BLACK 3-PILLAR BAR (QuickTime 00:03-00:04 DNA) -->
+  <section class="qt-black-band" aria-label="Drei Säulen von JPA 360°">
+    <div class="qt-black-inner">
       <div>
-        <div class="studio-kicker">02 · Fläche &amp; Kabine · Kontrast-Check</div>
-        <h2 class="studio-h2">Jeder 1-Teil-Bon ist bezahlte Frequenz ohne Hebel.</h2>
-        <p class="studio-lead">Kein PowerPoint-Theoretiker, kein Abo-Verkäufer: 14 Jahre Store Manager auf echter Fläche. Schon <strong>+0,30 Teile pro Bon</strong> durch saubere Kabinen-Zureichung schlagen jede Rabatt-Schlacht und sichern vollen Rohertrag bei bestehenden Fixkosten.</p>
-        <div class="studio-ctas">
-          <a class="studio-btn-gold" href="#rechner">Kabinen-UPT live rechnen ↓</a>
+        <div class="qt-pillar-num">01 · FLÄCHE &amp; TEAM</div>
+        <h2 class="qt-pillar-title">Hands-on Store Operations</h2>
+        <p class="qt-pillar-desc">Teambuilding, 10-to-10-Briefing, Kabinen-UPT und Frequenz-PEP direkt auf deiner Verkaufsfläche statt PowerPoint.</p>
+      </div>
+      <div>
+        <div class="qt-pillar-num">02 · MARGE &amp; BWA</div>
+        <h2 class="qt-pillar-title">Rabatt vs. Deckungsbeitrag I</h2>
+        <p class="qt-pillar-desc">Mietquote, Flächenleistung und 12-Monats-Cashflow in 60 Sekunden lokal durchrechnen — inklusive 1-Seiten-PDF-Report.</p>
+      </div>
+      <div>
+        <div class="qt-pillar-num">03 · EIGENE IT</div>
+        <h2 class="qt-pillar-title">Eigene Systeme statt SaaS-Abo</h2>
+        <p class="qt-pillar-desc">Maßgeschneiderte Tools, CRM und KI-Automatisierung für deinen Betrieb zum transparenten Festpreis ohne laufende Seat-Gebühren.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 3: SIGNATURE 90° TOP-DOWN SPLIT CORRIDOR (QuickTime 00:05-00:06 DNA) -->
+  <section class="qt-corridor" id="studio-act-kabine" aria-label="90 Grad Draufsicht BWA-Split">
+    <div class="qt-corridor-grid">
+      <div class="qt-corridor-side">
+        <span class="qt-kicker" style="margin-bottom:12px"><span class="qt-kicker-dot" aria-hidden="true"></span>FLÄCHE &amp; KABINE</span>
+        <h2 class="qt-corridor-h2">Kabine schlägt Sale.</h2>
+        <p class="qt-corridor-text">Jeder 1-Teil-Bon ist bezahlte Frequenz ohne Hebel. Schon <strong>+0,30 Teile pro Bon</strong> durch aktive Zureichung schlagen jede Rabatt-Aktion.</p>
+        <div class="qt-corridor-stat">
+          <div class="qt-corridor-stat-lbl">Kabinen-Hebel (<span id="studioUptLabel">+0,30 Teile/Bon</span>)</div>
+          <div class="qt-corridor-stat-val pos" id="studioUptRevMo">+25.116 €</div>
+        </div>
+        <div class="qt-corridor-stat">
+          <div class="qt-corridor-stat-lbl">Zusatz-Rohertrag / Jahr</div>
+          <div class="qt-corridor-stat-val pos" id="studioUptDbYr">+150.696 €</div>
         </div>
       </div>
 
-      <div class="studio-scanner-card">
-        <div class="studio-scanner-media">
-          <img src="./assets/flagship/fitting-room.webp" alt="Boutique Umkleidekabine mit Messing-Spiegel" loading="lazy" width="1376" height="768" />
-          <div class="studio-scan-line" aria-hidden="true"></div>
-        </div>
-        <div class="studio-scanner-body">
-          <div class="studio-kpi-row">
-            <div class="studio-kpi-box">
-              <div class="studio-kpi-label">Kabinen-Hebel (<span id="studioUptLabel">+0,30 Teile/Bon</span>)</div>
-              <div class="studio-kpi-val pos" id="studioUptRevMo">+25.116 €</div>
-            </div>
-            <div class="studio-kpi-box">
-              <div class="studio-kpi-label">Zusatz-Rohertrag / Jahr</div>
-              <div class="studio-kpi-val pos" id="studioUptDbYr">+150.696 €</div>
-            </div>
+      <!-- Center Pitch-Black 90° Top-Down Vertical Spine -->
+      <div class="qt-corridor-spine">
+        <div class="qt-spine-line" aria-hidden="true"></div>
+        <div class="qt-topdown-bon" aria-label="Live BWA Kassenbon Draufsicht">
+          <div class="qt-bon-head">JPA 360° · BWA-BON LIVE</div>
+          <div class="qt-bon-row"><span>Umsatz / Mo.</span><strong id="studioRecRev">100.000 €</strong></div>
+          <div class="qt-bon-row"><span>Rabatt-Abfluss</span><strong class="neg" id="studioRecDisc">-10.000 €</strong></div>
+          <div class="qt-bon-row"><span>Mietquote</span><strong class="gold" id="studioRecRent">8,7 %</strong></div>
+          <div class="qt-bon-row"><span>Kabinen-Uplift</span><strong class="pos" id="studioRecUpt">+25.116 €</strong></div>
+          <div class="qt-bon-total">
+            <div class="qt-bon-total-lbl">12-Monats-Hebel</div>
+            <div class="qt-bon-total-val" id="studioRecSpread">+270.696 €</div>
           </div>
+        </div>
+      </div>
+
+      <div class="qt-corridor-side">
+        <span class="qt-kicker" style="margin-bottom:12px"><span class="qt-kicker-dot" aria-hidden="true"></span>BWA-FRÜHWARNUNG</span>
+        <h2 class="qt-corridor-h2">Marge vor Rabatt.</h2>
+        <p class="qt-corridor-text">4 Wochen bevor das Steuerbüro anruft: Prüfe unten Mietquote, Rabatt-Erosion und 12-Monats-Cashflow — und hol dir deine persönliche PDF-Auswertung.</p>
+        <div class="qt-corridor-stat">
+          <div class="qt-corridor-stat-lbl">Aktuelle Mietquote (R2)</div>
+          <div class="qt-corridor-stat-val" id="studioRentLive">8,7 %</div>
+        </div>
+        <div class="qt-ctas" style="margin-top:8px">
+          <a class="qt-btn-dark" href="#rechner">Alle 3 Rechner öffnen ↓</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 3: 90°-DRAUFSICHT MARMOR-TRESEN (LIVE BWA-BON) -->
-  <section class="studio-act studio-act--marble" id="studio-act-marmor">
-    <div class="studio-bg-media" aria-hidden="true">
+  <!-- BEAT 4: FULL-BLEED DARK LUXURY FINALE (QuickTime 00:07-00:09 DNA -> #rechner) -->
+  <section class="qt-finale" id="studio-act-marmor" aria-label="Marge schlägt Rabatt Finale">
+    <div class="qt-finale-bg" aria-hidden="true">
       <img src="./assets/flagship/marble-counter.webp" alt="" loading="lazy" width="1376" height="768" />
     </div>
-    <div class="studio-bg-scrim" aria-hidden="true"></div>
-    <div class="studio-giant-type" aria-hidden="true">MARGE SCHLÄGT RABATT.</div>
-
-    <div class="studio-inner">
-      <div>
-        <div class="studio-kicker">03 · Kasse &amp; BWA-Frühwarn-Check</div>
-        <h2 class="studio-h2">4 Wochen bevor das Steuerbüro anruft.</h2>
-        <p class="studio-lead">Stille Margen-Blutungen (Mietquote &gt; 12 %, 1-Teil-Bons, Rabatt-Falle) fallen meist erst in der BWA auf. Rechne unten anonym in 60 Sekunden deine echten Zahlen durch — und lade dir deine <strong>1-Seiten-PDF-Auswertung</strong> direkt herunter.</p>
-        <div class="studio-ctas">
-          <a class="studio-btn-gold" href="#rechner">Alle 3 Live-Rechner öffnen ↓</a>
-          <a class="studio-btn-glass" href="#fachrechner">Alle 10 Spezial-Rechner ↓</a>
-        </div>
+    <div class="qt-finale-scrim" aria-hidden="true"></div>
+    <div class="qt-finale-content">
+      <h2 class="qt-finale-h2">Marge entsteht in der <span>Kabine.</span></h2>
+      <p class="qt-finale-sub">Drehe jetzt unten an deinen echten Zahlen für Rabatt, Mietquote und Kabinen-UPT — inklusive 3D-Autopsie und kostenloser 1-Seiten-PDF-Auswertung per E-Mail.</p>
+      <div class="qt-finale-metrics">
+        <span class="qt-finale-pill">12-Monats-Hebel: <strong id="studioFinaleSpread">+270.696 €</strong></span>
+        <span class="qt-finale-pill">100 % Anonym · <strong>0 €</strong></span>
       </div>
-
-      <div class="studio-receipt-stage">
-        <div class="studio-receipt" aria-label="Live BWA Kassenbon Vorschau">
-          <div class="studio-receipt-head">
-            <span>JPA 360° BWA-BON</span>
-            <span>LIVE SYNC</span>
-          </div>
-          <div class="studio-receipt-line">
-            <span>Monatsumsatz (R1)</span>
-            <strong id="studioRecRev">100.000 €</strong>
-          </div>
-          <div class="studio-receipt-line">
-            <span>Rabatt-Abfluss / Monat</span>
-            <strong class="neg" id="studioRecDisc">-10.000 €</strong>
-          </div>
-          <div class="studio-receipt-line">
-            <span>Mietquote (R2)</span>
-            <strong class="gold" id="studioRecRent">8,7 %</strong>
-          </div>
-          <div class="studio-receipt-line">
-            <span>Kabinen-Uplift / Monat (R3)</span>
-            <strong class="pos" id="studioRecUpt">+25.116 €</strong>
-          </div>
-          <div class="studio-receipt-foot">
-            <span class="studio-receipt-foot-label">12-Monats-Hebel gesamt</span>
-            <span class="studio-receipt-foot-val" id="studioRecSpread">+270.696 €</span>
-          </div>
-        </div>
+      <div>
+        <a class="qt-btn-gold" href="#rechner">Jetzt deine Zahlen berechnen ↓</a>
       </div>
     </div>
   </section>
@@ -2079,12 +2064,11 @@ html,body{max-width:100%;overflow-x:clip}
   } catch (_e) {}
 })();
 </script>
-<script defer src="./assets/vendor/lenis.min.js"></script>
 <script defer src="./assets/vendor/gsap.min.js"></script>
 <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="./assets/vendor/three.min.js"></script>
-<script defer src="./assets/studio-scrolly.js?v=250"></script>
-<script defer src="./astro-bot.js?v=250"></script>
+<script defer src="./assets/studio-scrolly.js?v=251"></script>
+<script defer src="./astro-bot.js?v=251"></script>
 <section id="jpa360-antwortkern" aria-label="Kennzahlen-Rechner und Flächen-Check für den Einzelhandel">
   <h2>Kennzahlen-Rechner &amp; Flächen-Check für Modehäuser in Paderborn &amp; OWL</h2>
   <p>
@@ -2317,10 +2301,16 @@ html,body{max-width:100%;overflow-x:clip}
 <script id="jpa-webild-motion-js">
 (function(){
   const bar = document.getElementById('jpaScrollBar');
+  let barRaf = false;
   window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const max = (h.scrollHeight - h.clientHeight) || 1;
-    if (bar) bar.style.width = Math.min(100, (h.scrollTop / max) * 100).toFixed(2) + '%';
+    if (barRaf || !bar) return;
+    barRaf = true;
+    requestAnimationFrame(() => {
+      barRaf = false;
+      const h = document.documentElement;
+      const max = (h.scrollHeight - h.clientHeight) || 1;
+      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, h.scrollTop / max)).toFixed(4) + ')';
+    });
   }, { passive: true });
 
   // Staggered Scroll-Reveal (never hides tall sections!)

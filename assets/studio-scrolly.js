@@ -26,7 +26,7 @@
     return new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
   }
 
-  /* Live-Sync Studio Scrollytelling previews with real R1 / R2 / R3 inputs */
+  /* Live-Sync Studio Masterpiece readouts with real R1 / R2 / R3 inputs */
   function syncStudioPreviews() {
     const ums = readNum("nUmsatz", 100000);
     const rab = readNum("nRabatt", 10);
@@ -51,16 +51,18 @@
     setTxt("studioUptLabel", "+" + fmtDec2(upt) + " Teile/Bon");
     setTxt("studioUptRevMo", fmtEur(uptRevMo, true));
     setTxt("studioUptDbYr", fmtEur(uptDbYr, true));
+    setTxt("studioRentLive", fmtPct1(mq));
 
     setTxt("studioRecRev", fmtEur(ums));
     setTxt("studioRecDisc", "-" + fmtEur(discLossMo).replace(/^-/, ""));
     setTxt("studioRecRent", fmtPct1(mq));
     setTxt("studioRecUpt", fmtEur(uptRevMo, true));
     setTxt("studioRecSpread", fmtEur(spreadYr, true));
+    setTxt("studioFinaleSpread", fmtEur(spreadYr, true));
   }
 
   function bindSyncInputs() {
-    const ids = ["rUmsatz","nUmsatz","rRabatt","nRabatt","rMarge","nMarge","rMiete","nMiete","rUmsatz2","nUmsatz2","rBons","nBons","rPreis","nPreis","rUpt","nUpt"];
+    const ids = ["rUmsatz","nUmsatz","rRabatt","nRabatt","rMarge","nMarge","rFlaeche","nFlaeche","rMiete","nMiete","rUmsatz2","nUmsatz2","rBons","nBons","rPreis","nPreis","rUpt","nUpt"];
     ids.forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", syncStudioPreviews);
@@ -71,92 +73,9 @@
     syncStudioPreviews();
   }
 
-  /* Smooth Scroll (Lenis) + GSAP ScrollTrigger Choreography */
-  let lenisInstance = null;
-
-  function initScrollEngine() {
-    if (reducedMotion) return;
-
-    if (window.Lenis && window.gsap && window.ScrollTrigger) {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-
-      lenisInstance = new window.Lenis({
-        duration: 1.05,
-        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-        smoothWheel: true,
-        touchMultiplier: 1.5
-      });
-
-      lenisInstance.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add(function (time) {
-        lenisInstance.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
-
-      // Subtle parallax on giant background typography
-      document.querySelectorAll(".studio-giant-type").forEach(function (el) {
-        window.gsap.fromTo(
-          el,
-          { yPercent: -12, scale: 0.96 },
-          {
-            yPercent: 12,
-            scale: 1.04,
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: el.closest(".studio-act"),
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1
-            }
-          }
-        );
-      });
-
-      // Golden scanner line sweeping across Fitting Room card
-      const scanLine = document.querySelector(".studio-scan-line");
-      if (scanLine) {
-        window.gsap.fromTo(
-          scanLine,
-          { top: "10%" },
-          {
-            top: "88%",
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#studio-act-kabine",
-              start: "top 80%",
-              end: "bottom 20%",
-              scrub: 1
-            }
-          }
-        );
-      }
-
-      // Top-Down BWA Receipt gentle perspective unroll on Marble Counter
-      const receipt = document.querySelector(".studio-receipt");
-      if (receipt) {
-        window.gsap.fromTo(
-          receipt,
-          { y: 36, rotateX: 10, opacity: 0.85 },
-          {
-            y: 0,
-            rotateX: 0,
-            opacity: 1,
-            ease: "power2.out",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: "#studio-act-marmor",
-              start: "top 82%",
-              end: "center center",
-              scrub: 1
-            }
-          }
-        );
-      }
-    }
-
-    // Bind smooth anchor jumps (including "Direkt zum Rechner")
+  /* Pure Native Hardware Momentum Scroll + GPU-only GSAP ScrollTrigger (0% scroll hijacking, 0% lag) */
+  function initScrollChoreography() {
+    // Smooth anchor jumps without fighting native scroll
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
       anchor.addEventListener("click", function (ev) {
         const href = anchor.getAttribute("href");
@@ -164,18 +83,84 @@
         const target = document.querySelector(href);
         if (!target) return;
         ev.preventDefault();
-        if (lenisInstance) {
-          lenisInstance.scrollTo(target, { offset: -64, duration: 1.0 });
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
+        const top = target.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
       });
     });
+
+    if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const isDesktop = window.innerWidth >= 960;
+
+    // Beat 1: Subtle GPU horizontal glide of giant background typography behind focal object
+    const giantBg = document.querySelector(".qt-giant-bg");
+    if (giantBg) {
+      window.gsap.fromTo(
+        giantBg,
+        { xPercent: -4 },
+        {
+          xPercent: 4,
+          ease: "none",
+          force3D: true,
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#studio-act-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.4
+          }
+        }
+      );
+    }
+
+    // Beat 3: Signature 90° Top-Down BWA-Bon gliding smoothly down the pitch-black center spine
+    const bon = document.querySelector(".qt-topdown-bon");
+    if (bon && isDesktop) {
+      window.gsap.fromTo(
+        bon,
+        { y: -32 },
+        {
+          y: 32,
+          ease: "none",
+          force3D: true,
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#studio-act-kabine",
+            start: "top 80%",
+            end: "bottom 20%",
+            scrub: 0.45
+          }
+        }
+      );
+    }
+
+    // Beat 4: Finale image subtle zoom on scroll
+    const finaleImg = document.querySelector(".qt-finale-bg img");
+    if (finaleImg) {
+      window.gsap.fromTo(
+        finaleImg,
+        { scale: 1.0 },
+        {
+          scale: 1.08,
+          ease: "none",
+          force3D: true,
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: "#studio-act-marmor",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.5
+          }
+        }
+      );
+    }
   }
 
   function boot() {
     bindSyncInputs();
-    initScrollEngine();
+    initScrollChoreography();
   }
 
   if (document.readyState === "loading") {

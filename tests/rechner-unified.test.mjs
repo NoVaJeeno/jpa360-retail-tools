@@ -36,26 +36,28 @@ test("Unified index.html preserves all 3 calculators, Autopsie, and PDF-Email-CR
   }
 });
 
-test("Unified index.html integrates 3-Act Studio Scrollytelling and local zero-CDN vendor scripts", () => {
+test("Unified index.html integrates 4-Beat QuickTime Visual Masterpiece and native 60fps scroll (no Lenis conflict)", () => {
   const html = read("index.html");
   for (const required of [
     'id="studio-act-hero"',
     'id="studio-act-kabine"',
     'id="studio-act-marmor"',
-    "./assets/studio-scrolly.css?v=250",
-    "./assets/vendor/lenis.min.js",
+    'class="qt-corridor-spine"',
+    'class="qt-topdown-bon"',
+    "html{scroll-behavior:auto}",
+    "./assets/studio-scrolly.css?v=251",
     "./assets/vendor/gsap.min.js",
     "./assets/vendor/ScrollTrigger.min.js",
     "./assets/vendor/three.min.js",
-    "./assets/studio-scrolly.js?v=250",
-    "./astro-bot.js?v=250"
+    "./assets/studio-scrolly.js?v=251",
+    "./astro-bot.js?v=251"
   ]) {
     assert.ok(html.includes(required), `index.html missing Studio Scrollytelling asset: ${required}`);
   }
+  assert.ok(!html.includes("lenis.min.js"), "index.html must NOT load lenis.min.js to prevent mobile/desktop scroll hang");
   for (const file of [
     "assets/studio-scrolly.css",
     "assets/studio-scrolly.js",
-    "assets/vendor/lenis.min.js",
     "assets/vendor/gsap.min.js",
     "assets/vendor/ScrollTrigger.min.js",
     "assets/vendor/three.min.js",
